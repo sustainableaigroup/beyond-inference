@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this report, please cite the specific version you used."
+title: "Beyond Inference"
+authors:
+  - family-names: Gamazaychikov
+    given-names: Boris
+    affiliation: Sustainable AI Group
+  - family-names: Luccioni
+    given-names: Sasha
+    affiliation: Sustainable AI Group
+version: BI-1226
+date-released: 2026-12-03
+license: CC-BY-4.0
+url: "https://reports.sustainableaigroup.com/beyond-inference/1226/"
+repository-code: "https://github.com/sustainableaigroup/beyond-inference"
+preferred-citation:
+  type: report
+  title: "Beyond Inference: Accounting for the environmental impact of AI model training and development in the absence of provider disclosure"
+  authors:
+    - family-names: Gamazaychikov
+      given-names: Boris
+    - family-names: Luccioni
+      given-names: Sasha
+  institution:
+    name: Sustainable AI Group
+  year: 2026
+  month: 12
+  version: BI-1226
+  url: "https://reports.sustainableaigroup.com/beyond-inference/1226/"

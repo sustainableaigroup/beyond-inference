@@ -1,0 +1,17 @@
+{
+  "report": "Beyond Inference",
+  "series": "BI",
+  "latest": "1226",
+  "concept_doi": null,
+  "versions": [
+    {
+      "code": "1226",
+      "id": "BI-1226",
+      "date": "2026-12-03",
+      "url": "/beyond-inference/1226/",
+      "pdf": "/beyond-inference/1226/BI-1226.pdf",
+      "doi": null,
+      "changelog": null
+    }
+  ]
+}

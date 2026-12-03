@@ -1,0 +1,19 @@
+{
+  "title": "Beyond Inference: Accounting for the environmental impact of AI model training and development in the absence of provider disclosure",
+  "description": "Research note on counting AI model development (pre-training, post-training and reinforcement learning, research and failed runs, synthetic data, evaluation and red teaming, and inherited components) in the environmental footprint of AI outputs. Reviews disclosure across text, image, video and audio models, compares attribution methods, and recommends a provider-level annual development-to-serving ratio allocated in proportion to serving energy. Prepared with support from the GenAI Footprint Alliance. Interactive version: https://reports.sustainableaigroup.com/beyond-inference/",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "creators": [
+    {"name": "Gamazaychikov, Boris", "affiliation": "Sustainable AI Group"},
+    {"name": "Luccioni, Sasha", "affiliation": "Sustainable AI Group"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["AI", "model training", "model development", "energy", "carbon emissions", "greenhouse gas accounting", "generative AI", "disclosure"],
+  "related_identifiers": [
+    {"identifier": "https://reports.sustainableaigroup.com/ai-emissions/", "relation": "references", "resource_type": "publication-report"},
+    {"identifier": "https://reports.sustainableaigroup.com/beyond-inference/1226/", "relation": "isIdenticalTo", "resource_type": "publication-report"}
+  ],
+  "version": "BI-1226",
+  "publication_date": "2026-12-03",
+  "language": "eng"
+}
