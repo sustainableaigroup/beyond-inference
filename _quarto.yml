@@ -17,6 +17,8 @@ project:
     - figures/kolibri-disclosure.html
 
 bibliography: references.bib
+filters:
+  - filters/verdict.lua
 reference-section-title: Bibliography
 
 execute:

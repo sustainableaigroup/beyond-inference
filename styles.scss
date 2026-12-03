@@ -666,3 +666,29 @@ main.content h2 + p, main.content h3 + p { margin-top: 0; }
 .kf-tile .s::after { content: " →"; }
 @media (max-width: 760px) { .kf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .kf-tile { transition: none; } }
+
+/* Verdict badges in the assessment tables (marked in the source as [Credible]{.v-yes} etc.) */
+.v-yes, .v-partial, .v-no { font-weight: 600; white-space: nowrap; }
+.v-yes { color: var(--saig-teal); }
+.v-partial { color: #6f878d; }
+.v-no { color: var(--saig-orange); }
+.v-yes::before, .v-partial::before, .v-no::before {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.2em; height: 1.2em; margin-right: .32em; border-radius: 50%;
+  font-size: .8em; font-weight: 700; line-height: 1; color: #fff; vertical-align: .08em;
+}
+.v-yes::before { content: "✓"; background: var(--saig-teal); }
+.v-partial::before { content: "~"; background: #88A0A6; }
+.v-no::before { content: "✕"; background: var(--saig-orange); }
+
+/* Collapsible case boxes: closed by default, open with + */
+.callout-note .callout-header[data-bs-toggle] { cursor: pointer; padding-top: .55rem; padding-bottom: .55rem; }
+.callout-note .callout-header[data-bs-toggle]:hover { background: #eaf1f2 !important; }
+.callout-note .callout-toggle::before {
+  content: "+" !important; background-image: none !important; transform: none !important;
+  display: inline-flex; align-items: center; justify-content: center; width: 1.45rem; height: 1.45rem;
+  border-radius: 50%; border: 1px solid #4B9DA3; color: var(--saig-teal);
+  font: 500 1.05rem/1 "DM Mono", monospace;
+}
+.callout-note .callout-header[aria-expanded="true"] .callout-toggle::before { content: "−" !important; background: var(--saig-teal); color: #fff; border-color: var(--saig-teal); }
+.callout-note:has(> .callout-header.collapsed) { margin: .45rem 0 !important; }

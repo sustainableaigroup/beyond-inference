@@ -390,19 +390,19 @@ Ai2 published a complete development record for its OLMo 3 models [@morrison2026
 OLMo 3 GPU-hours by development stage, divided between final runs and experiments, failed runs and ablations. Source: @morrison2026hidden.
 :::
 
-::: {.callout-note title="Moshi: the only complete disclosure for a non-text model" icon=false}
+::: {.callout-note title="Moshi: complete development record for a speech model" collapse="true" icon=false}
 Moshi is a 7B-parameter speech model developed by Kyutai, a Paris-based laboratory. Independent researchers used Kyutai's training logs to document compute across the full research and development process [@lopezrauhut2026moshi]. Development used 3.26M GPU-hours and 5 GWh, resulting in 319 tCO2e. The final training run accounted for under 4% of compute. The authors estimate that total development for the main model required about 40 times the compute of the final run that would normally be reported. The 1,479 failed runs accounted for 11% of compute, while evaluation and validation together accounted for about 10%.
 :::
 
-::: {.callout-note title="Red teaming for a single model" icon=false}
+::: {.callout-note title="Red teaming for GPT-5.6 Sol" collapse="true" icon=false}
 OpenAI reported more than 700,000 A100-equivalent GPU-hours of automated red teaming for GPT-5.6 Sol [@openai2026sol]. At the A100's rated power of 400 W, 700,000 GPU-hours corresponds to about 280 MWh of accelerator energy. Applying the server-overhead and data center cooling adjustments used in Sustainable AI Group's existing research increases this estimate by a combined factor of approximately 2.18, to about 610 MWh. This corresponds to roughly 250 tCO2e.[^n28] This single safety activity represents close to two-thirds of Kolibri's reported energy for pre-training, mid-training and context extension combined.
 :::
 
-::: {.callout-note title="Inherited components in Llama 3.3 and Granite Speech" icon=false}
+::: {.callout-note title="Inherited components in Llama 3.3 and Granite Speech" collapse="true" icon=false}
 Meta's model card for Llama 3.3 70B reports 7.0M GPU-hours, the same as its parent model, Llama 3.1 70B, and a headline 11,390 tCO2e that equals the total for the entire Llama 3.1 family of 3 models [@meta2024llama33card; @meta2024llama31card]. The post-training that produced version 3.3 is not reported separately. IBM's Granite Speech 5.0 reports 40 days on 8 H100 GPUs, about 7,700 GPU-hours or 5 MWh of accelerator energy, for its speech encoder and adapters [@ibm2026granitespeech]. The figure excludes the Granite 4.0 1B language model it builds on. Image and video models similarly reuse existing text encoders.
 :::
 
-::: {.callout-note title="Continuous training in Cursor Composer 2" icon=false}
+::: {.callout-note title="Continuous training in Cursor Composer 2" collapse="true" icon=false}
 Cursor developed its Composer 2 coding model from an open base model provided by another developer. According to Cursor, the base model accounts for about a quarter of the final model's compute, with Cursor's own training accounting for the remainder [@robinson2026composer]. Cursor also trains Composer using live customer interactions, through a method it calls real-time reinforcement learning, and states that it can release an improved version "as often as every five hours" [@jackson2026realtime]. Development and serving therefore occur concurrently.
 :::
 
@@ -450,39 +450,39 @@ Final training compute can be estimated for more than half of open text models a
 A complete development footprint generally cannot be estimated reliably for an individual commercial model. Available evidence provides a stronger basis for estimating development across a provider’s operations and allocating it to outputs.
 :::
 
-The equation in [section 3](#allocation) requires development energy and lifetime output volumes for each model. The following tables assess these inputs against the public evidence. "Credible" indicates that an input can be estimated defensibly from public information; "partial" indicates that estimates are possible only for some models or require substantial assumptions; and "not estimable" indicates that no defensible basis currently exists at individual model level.
+The equation in [section 3](#allocation) requires development energy and lifetime output volumes for each model. The following tables assess these inputs against the public evidence. [Credible]{.v-yes} indicates that an input can be estimated defensibly from public information; [partial]{.v-partial} indicates that estimates are possible only for some models or require substantial assumptions; and [not estimable]{.v-no} indicates that no defensible basis currently exists at individual model level.
 
 ## Development energy {#development-energy}
 
 | Input | Text models | Image, video and audio models | Verdict |
 |---|---|---|---|
-| Final pre-training compute | Often estimable where model size and training data are disclosed. Epoch AI records compute for 45% of text models published since 2023 | Text-model estimation rules do not transfer to diffusion models, which repeat denoising over variable image sizes and frame counts. Epoch AI coverage is 11-20%; no leading commercial image, video or audio product has a figure | Partial for open models; not estimable for closed non-text models |
-| Training hardware and duration | Training time or GPU-hours are known for 15% of models | Known for 7-9% of models, primarily open research models | Partial |
-| Converting compute to energy | Standard factors cover utilization, server overhead and cooling. Final runs draw 15-85% of peak power, depending on phase [@morrison2025holistic]. RL occupies hardware beyond what operation counts imply: OLMo 3 trainer GPUs were idle about 75% of the time awaiting rollouts [@morrison2026hidden], so operation counts understate post-training GPU-hours and energy | The same factors apply; moving large image and video inputs can add GPU-hours beyond those implied by operation counts | Credible for final runs with standard assumptions; partial for post-training |
-| Post-training and RL | Recorded for 4 of 3,733 models in Epoch AI's database. Kolibri 1.1's model card is one of the few disclosures to break it out, with fine-tuning and RL making up 52% of the release's own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026 | Preference tuning for image and audio models has very limited documentation | Not estimable per model |
-| Research, experiments and failed runs | Not disclosed by commercial providers. Development-to-final-run ratios vary with scope: about 5 for OLMo 3, including experiments, failed runs and ablations; about 10 for OpenAI in 2024; and about 40 for Moshi's main model | The only complete audit, for Moshi, reports the largest multiplier | Not estimable per model; estimable as a share at provider level |
-| Evaluation, red teaming and safety testing | Occasional one-off figures, such as OpenAI's 700,000 GPU-hours | About 10% of compute for Moshi, including validation | Not estimable systematically |
-| Data work and synthetic data | Growing, and usually left out, even of careful audits. Generating synthetic data means running models, so any split of compute by workload type can count it as inference and hide it from training figures. Kolibri 1.1 is an exception: synthetic data generation was 11% of the release's own compute | Same | Not estimable |
-| Inherited components | Base models reused across releases; distillation from larger teacher models. Kolibri 1.1 reports its inherited energy (882 MWh) and its own (106 MWh) separately, while Llama 3.3's card reports a whole family's total under one model | A central issue: Granite Speech's figure excludes its language model, and image and video models reuse text encoders | Partial for open models; not estimable for closed. Rule: count the reuse step, leave the parent's development with the parent |
-| Location of development compute | Rarely disclosed; laboratories move workloads between regions as capacity permits | Same as text models | Not estimable; use the serving region or provider average |
-| Hardware manufacturing | Standard per-kWh factors apply | Same as text models | Credible with standard assumptions |
+| Final pre-training compute | Often estimable where model size and training data are disclosed. Epoch AI records compute for 45% of text models published since 2023 | Text-model estimation rules do not transfer to diffusion models, which repeat denoising over variable image sizes and frame counts. Epoch AI coverage is 11-20%; no leading commercial image, video or audio product has a figure | [Partial]{.v-partial} for open models; [not estimable]{.v-no} for closed non-text models |
+| Training hardware and duration | Training time or GPU-hours are known for 15% of models | Known for 7-9% of models, primarily open research models | [Partial]{.v-partial} |
+| Converting compute to energy | Standard factors cover utilization, server overhead and cooling. Final runs draw 15-85% of peak power, depending on phase [@morrison2025holistic]. RL occupies hardware beyond what operation counts imply: OLMo 3 trainer GPUs were idle about 75% of the time awaiting rollouts [@morrison2026hidden], so operation counts understate post-training GPU-hours and energy | The same factors apply; moving large image and video inputs can add GPU-hours beyond those implied by operation counts | [Credible]{.v-yes} for final runs with standard assumptions; [partial]{.v-partial} for post-training |
+| Post-training and RL | Recorded for 4 of 3,733 models in Epoch AI's database. Kolibri 1.1's model card is one of the few disclosures to break it out, with fine-tuning and RL making up 52% of the release's own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026 | Preference tuning for image and audio models has very limited documentation | [Not estimable]{.v-no} per model |
+| Research, experiments and failed runs | Not disclosed by commercial providers. Development-to-final-run ratios vary with scope: about 5 for OLMo 3, including experiments, failed runs and ablations; about 10 for OpenAI in 2024; and about 40 for Moshi's main model | The only complete audit, for Moshi, reports the largest multiplier | [Not estimable]{.v-no} per model; estimable as a share at provider level |
+| Evaluation, red teaming and safety testing | Occasional one-off figures, such as OpenAI's 700,000 GPU-hours | About 10% of compute for Moshi, including validation | [Not estimable]{.v-no} systematically |
+| Data work and synthetic data | Growing, and usually left out, even of careful audits. Generating synthetic data means running models, so any split of compute by workload type can count it as inference and hide it from training figures. Kolibri 1.1 is an exception: synthetic data generation was 11% of the release's own compute | Same | [Not estimable]{.v-no} |
+| Inherited components | Base models reused across releases; distillation from larger teacher models. Kolibri 1.1 reports its inherited energy (882 MWh) and its own (106 MWh) separately, while Llama 3.3's card reports a whole family's total under one model | A central issue: Granite Speech's figure excludes its language model, and image and video models reuse text encoders | [Partial]{.v-partial} for open models; [not estimable]{.v-no} for closed. Rule: count the reuse step, leave the parent's development with the parent |
+| Location of development compute | Rarely disclosed; laboratories move workloads between regions as capacity permits | Same as text models | [Not estimable]{.v-no}; use the serving region or provider average |
+| Hardware manufacturing | Standard per-kWh factors apply | Same as text models | [Credible]{.v-yes} with standard assumptions |
 : Development energy inputs assessed against public evidence. {#tbl-development-inputs tbl-colwidths="[18,30,30,22]"}
 
 ## Lifetime outputs {#lifetime-outputs}
 
 | Input | What is known | Verdict |
 |---|---|---|
-| Model lifetime | Known retrospectively from deprecation dates, unknown in advance. Releases are frequent: over 80% of Anthropic's Q3 2026 revenue came from models released in the preceding 6 months [@anthropic2026s1]. Cursor can deploy new Composer versions as often as every 5 hours [@jackson2026realtime] | Partial in hindsight; not estimable in advance |
-| Total outputs over that lifetime | Never disclosed per model. Providers publish company-wide usage milestones at most | Not estimable |
-| Sharing across a model family | One development effort supports a flagship, faster or distilled variants (such as Veo 3 and Veo 3 Fast), and later releases sharing a base. Their respective development shares are unknown | Not estimable |
+| Model lifetime | Known retrospectively from deprecation dates, unknown in advance. Releases are frequent: over 80% of Anthropic's Q3 2026 revenue came from models released in the preceding 6 months [@anthropic2026s1]. Cursor can deploy new Composer versions as often as every 5 hours [@jackson2026realtime] | [Partial]{.v-partial} in hindsight; [not estimable]{.v-no} in advance |
+| Total outputs over that lifetime | Never disclosed per model. Providers publish company-wide usage milestones at most | [Not estimable]{.v-no} |
+| Sharing across a model family | One development effort supports a flagship, faster or distilled variants (such as Veo 3 and Veo 3 Fast), and later releases sharing a base. Their respective development shares are unknown | [Not estimable]{.v-no} |
 : Lifetime output inputs assessed against public evidence. {#tbl-lifetime-inputs tbl-colwidths="[22,53,25]"}
 
 ## Provider-level quantities {#provider-level-quantities}
 
 | Input | What is known | Verdict |
 |---|---|---|
-| Split of compute between development and serving | Anthropic's S-1/A covers 2024, 2025 and the first 9 months of 2026. Independent estimates from SemiAnalysis and Epoch AI differ by about 20% or less where coverage overlaps | Credible |
-| Serving energy per output | Measurable for open models and estimable for closed models through benchmarking, including image and video generation | Credible |
+| Split of compute between development and serving | Anthropic's S-1/A covers 2024, 2025 and the first 9 months of 2026. Independent estimates from SemiAnalysis and Epoch AI differ by about 20% or less where coverage overlaps | [Credible]{.v-yes} |
+| Serving energy per output | Measurable for open models and estimable for closed models through benchmarking, including image and video generation | [Credible]{.v-yes} |
 : Provider-level inputs assessed against public evidence. {#tbl-provider-inputs tbl-colwidths="[25,55,20]"}
 
 Beyond the final training run of open text models, few inputs to the model-level equation can be estimated for closed models. The evidence gap is largest for image, video and audio. At provider level, 2 inputs can be estimated defensibly: the allocation of compute between development and serving, and serving energy per output. [Section 7](#attribution) compares attribution approaches using these inputs.
