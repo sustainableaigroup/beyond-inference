@@ -267,7 +267,7 @@ th { font: 500 10.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: up
   });
 
   if (params.has('embed') && window.parent !== window) {
-    const post = () => window.parent.postMessage({ saigFigure: location.pathname, height: Math.ceil(document.documentElement.scrollHeight) }, '*');
+    const post = () => window.parent.postMessage({ saigFigure: location.pathname, height: Math.ceil(document.getElementById('card').getBoundingClientRect().height) + 2 }, '*');
     new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
   }
   let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 60); }).observe($('chart'));

@@ -10,6 +10,11 @@ project:
     - assets/SAIGFavicon.svg
     - assets/pdf-cover-bg.png
     - figures/disclosure.html
+    - figures/image-energy.html
+    - figures/compute-split.html
+    - figures/ratio-evidence.html
+    - figures/olmo-development.html
+    - figures/kolibri-disclosure.html
 
 bibliography: references.bib
 reference-section-title: Bibliography

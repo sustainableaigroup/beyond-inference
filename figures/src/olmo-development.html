@@ -1,0 +1,91 @@
+@page-title: OLMo 3 Development Figure
+@source: Source: <a href="https://arxiv.org/abs/2605.01158" target="_blank" rel="noopener">Morrison, Smith and Strubell (2026)</a>, Tables 3 and 5; OLMo 3 7B and 32B models, Instruct and Think variants.
+@body
+  <div class="head">
+    <div>
+      <h1>Where OLMo 3's development compute went</h1>
+      <p class="meta">Ai2's complete development record · 8.34M GPU-hours across all stages</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Measure shown" id="view"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div>
+    <div class="axis-title" id="axis-title"></div>
+    <div class="chart" id="chart" role="img"></div>
+  </div>
+@script
+(() => {
+  const { el, css, $, fmt, bindTip, seg, legend, onResize } = SAIG;
+  const STAGES = [
+    ['Pre-training', 1284762, 2789689, 'Training the 7B and 32B base models on 6T tokens.'],
+    ['Mid-training and data mix', 62183, 2418870, 'Follow-on training on curated data, including experiments to choose the data mix.'],
+    ['Supervised fine-tuning', 21293, 278342, 'Instruction and reasoning fine-tuning.'],
+    ['Preference tuning (DPO)', 1947, 65322, 'Direct preference optimization.'],
+    ['RL: trainer', 35605, 467444, 'Reinforcement learning updates to the model.'],
+    ['RL: generating rollouts', 79537, 830044, 'Running the model to produce practice outputs for reinforcement learning.'],
+  ];
+  const TOTAL = ['All stages', 1485329, 6849711, 'Final runs are the figure usually reported; development covers experiments, failed runs and ablations.'];
+  const DATAGEN = 4866064;
+  const state = { view: 'abs' };
+  legend('legend', [
+    { label: 'Final runs (usually reported)', color: css('--teal'), kind: 'bar' },
+    { label: 'Experiments, failed runs and ablations', color: css('--copper'), kind: 'bar' },
+  ]);
+
+  function draw() {
+    const abs = state.view === 'abs';
+    $('axis-title').textContent = abs ? 'GPU-hours (millions)' : 'Share of each stage (%)';
+    const rows = [TOTAL, ...STAGES];
+    const box = $('chart'), W = Math.max(300, box.clientWidth), narrow = W < 600;
+    const labelW = narrow ? 0 : 186, valueW = narrow ? 0 : 112, barH = 16, gap = narrow ? 28 : 10, head = narrow ? 17 : 0, top = 2;
+    const max = abs ? 8.5 : 100, plotW = W - labelW - valueW, x = v => labelW + plotW * v / max;
+    const totalGap = 14;
+    const ys = rows.map((_, i) => top + i * (head + barH + gap) + (i ? totalGap : 0));
+    let plotB = ys[ys.length - 1] + head + barH;
+    const dgY = plotB + gap + 12;
+    if (abs) plotB = dgY + head + barH;
+    const H = plotB + 22;
+    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    const ticks = abs ? [0, 2, 4, 6, 8] : [0, 25, 50, 75, 100];
+    for (const t of ticks) {
+      svg.append(el('line', { x1: x(t), x2: x(t), y1: 0, y2: plotB + 4, stroke: css('--line') }));
+      svg.append(el('text', { x: x(t), y: plotB + 17, 'text-anchor': t === 0 ? 'start' : 'middle', 'font-size': 10.5, fill: css('--muted') }, abs ? t + 'M' : t + '%'));
+    }
+    svg.append(el('line', { x1: 0, x2: W, y1: ys[1] - totalGap / 2 - gap / 2, y2: ys[1] - totalGap / 2 - gap / 2, stroke: css('--line-2') }));
+    const label = (y0, y, text, bold) => {
+      if (narrow) svg.append(el('text', { x: 0, y: y0 + 12, class: 'sans', 'font-size': 12.5, 'font-weight': bold ? 700 : 600, fill: css('--ocean') }, text));
+      else svg.append(el('text', { x: 0, y: y + barH / 2 + 4.5, class: 'sans', 'font-size': 13, 'font-weight': bold ? 700 : 500, fill: css('--ocean') }, text));
+    };
+    rows.forEach(([name, fin, dev, desc], i) => {
+      const y0 = ys[i], y = y0 + head, tot = fin + dev, share = dev / tot;
+      const f = abs ? fin / 1e6 : fin / tot * 100, d = abs ? dev / 1e6 : dev / tot * 100;
+      label(y0, y, name, i === 0);
+      const g = el('g', { role: 'listitem' });
+      g.append(el('rect', { x: x(0), y, width: Math.max(2, plotW * f / max), height: barH, rx: 3, fill: css('--teal') }));
+      g.append(el('rect', { x: x(f) + 1, y, width: Math.max(2, plotW * d / max - 1), height: barH, rx: 3, fill: css('--copper') }));
+      const val = abs ? `${fmt(tot / 1e6, 2)}M · ${Math.round(share * 100)}% dev.` : `${Math.round(share * 100)}% development`;
+      if (narrow) g.append(el('text', { x: W, y: y0 + 12, 'text-anchor': 'end', 'font-size': 10.5, fill: css('--muted') }, val));
+      else g.append(el('text', { x: W, y: y + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: i === 0 ? css('--ocean') : css('--muted'), 'font-weight': i === 0 ? 500 : 400 }, val));
+      g.append(el('rect', { x: 0, y: y0 - gap / 2, width: W, height: head + barH + gap, fill: 'transparent' }));
+      bindTip(g, `<b>${name}</b><br><span class="k">Final runs ${fmt(fin)} GPU-h<br>Development ${fmt(dev)} GPU-h (${Math.round(share * 100)}%)</span><div class="n">${desc}</div>`);
+      svg.append(g);
+    });
+    if (abs) {
+      const y = dgY + head;
+      label(dgY, y, 'Data generation');
+      const g = el('g', { role: 'listitem' });
+      g.append(el('rect', { x: x(0), y, width: plotW * DATAGEN / 1e6 / max, height: barH, rx: 3, fill: css('--gray') }));
+      const val = `${fmt(DATAGEN / 1e6, 2)}M · not in total`;
+      g.append(el('text', narrow ? { x: W, y: dgY + 12, 'text-anchor': 'end', 'font-size': 10.5, fill: css('--muted') } : { x: W, y: y + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: css('--muted') }, val));
+      g.append(el('rect', { x: 0, y: dgY - gap / 2, width: W, height: head + barH + gap, fill: 'transparent' }));
+      bindTip(g, `<b>Data generation</b><br><span class="k">${fmt(DATAGEN)} GPU-h</span><div class="n">Generating synthetic training data. The paper reports it separately from the 8.34M GPU-hours of training and development.</div>`);
+      svg.append(g);
+    }
+    box.setAttribute('aria-label', rows.map(r => `${r[0]}: ${fmt(r[1])} final, ${fmt(r[2])} development GPU-hours`).join('; '));
+    box.replaceChildren(svg);
+  }
+  seg('view', [['abs', 'GPU-hours'], ['pct', 'Share of each stage']], state.view, v => { state.view = v; draw(); });
+  onResize($('chart'), draw); draw();
+})();

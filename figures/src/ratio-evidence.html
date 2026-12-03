@@ -1,0 +1,89 @@
+@page-title: Ratio Evidence Figure
+@source: Sources: Anthropic Form S-1/A (2026); SemiAnalysis (Xie et al. 2026); Epoch AI (Denain and Wu 2026; You 2025; Emberson and Edelman 2026); Google (Patterson et al. 2022). See Table 7.
+@body
+  <div class="head">
+    <div>
+      <h1>Development compute per unit of serving compute at frontier providers</h1>
+      <p class="meta">Each point is one estimate of the development-to-serving ratio</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="legend" id="legend"></div>
+    <div class="seg" role="group" aria-label="Reference" id="ref"></div>
+  </div>
+  <div>
+    <div class="axis-title">Units of development compute for each unit used to serve customers</div>
+    <div class="chart" id="chart" role="img"></div>
+  </div>
+@script
+(() => {
+  const { el, css, $, fmt, bindTip, seg, legend, onResize } = SAIG;
+  const ROWS = [
+    { label: 'Anthropic filing', sub: 'audited accounts', kind: 'filing', pts: [
+      { v: 2.35, t: '2024', a: true, n: 'Total compute expense less customer-serving cost of revenue, audited.' },
+      { v: 1.64, t: '2025', a: true, n: 'Audited. The basis for the central value of 1.6.' },
+      { v: 2.91, t: '9M 2026', a: false, n: 'First 9 months of 2026, unaudited. Free-tier compute sits in sales and marketing.' }] },
+    { label: 'SemiAnalysis', sub: 'OpenAI and Anthropic', kind: 'est', pts: [
+      { v: 1.90, t: '2024', n: 'Modeled share of combined compute capacity; simple average of quarterly shares.' },
+      { v: 1.82, t: '2025', n: 'Modeled share of combined compute capacity; simple average of quarterly shares.' },
+      { v: 1.82, t: 'H1 2026', n: 'Modeled share of combined compute capacity; first half of 2026.' }] },
+    { label: 'Epoch AI', sub: 'OpenAI', kind: 'est', pts: [
+      { v: 2.5, t: '2024', n: 'About $5 billion of compute for research and development and $2 billion for inference.' }] },
+    { label: 'Epoch AI', sub: 'Anthropic', kind: 'est', pts: [
+      { v: 1.52, t: '2025', n: 'Compute spending estimated from press reports.' }] },
+    { label: 'Google', sub: 'ML fleet, 2019-2021', kind: 'old', ref: true, pts: [
+      { v: 0.67, t: '2019-21', n: 'Training only, for a machine learning fleet serving search and advertising, before generative AI.' }] },
+  ];
+  const state = { ref: false };
+  legend('legend', [
+    { label: 'Company filing, audited', color: css('--copper') },
+    { label: 'Company filing, unaudited', color: css('--copper'), kind: 'ring' },
+    { label: 'Independent estimate', color: css('--teal') },
+  ]);
+
+  function draw() {
+    const rows = ROWS.filter(r => !r.ref || state.ref);
+    const box = $('chart'), W = Math.max(300, box.clientWidth), narrow = W < 600;
+    const labelW = narrow ? 0 : 150, rowH = narrow ? 64 : 52, top = narrow ? 44 : 30, max = 3.2;
+    const plotW = W - labelW - 12, x = v => labelW + plotW * v / max;
+    const plotB = top + rows.length * rowH;
+    const H = plotB + 22;
+    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    svg.append(el('rect', { x: x(1.5), y: top - 6, width: x(2.9) - x(1.5), height: plotB - top + 6, fill: css('--amber-tint') }));
+    svg.append(el('text', { x: (x(1.5) + x(2.9)) / 2, y: 11, 'text-anchor': 'middle', 'font-size': 10.5, fill: css('--copper') }, 'Range of evidence: 1.5-2.9'));
+    for (let t = 0; t <= 3; t += 0.5) {
+      svg.append(el('line', { x1: x(t), x2: x(t), y1: top - 6, y2: plotB + 4, stroke: css('--line') }));
+      svg.append(el('text', { x: x(t), y: plotB + 17, 'text-anchor': t === 0 ? 'start' : 'middle', 'font-size': 10.5, fill: css('--muted') }, fmt(t, 1)));
+    }
+    svg.append(el('line', { x1: x(1.6), x2: x(1.6), y1: top - 12, y2: plotB + 4, stroke: css('--ocean'), 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+    svg.append(el('text', { x: narrow ? x(1.6) + 4 : x(1.6) - 4, y: narrow ? top - 16 : top - 15, 'text-anchor': narrow ? 'start' : 'end', 'font-size': 10.5, 'font-weight': 500, fill: css('--ocean') }, '1.6 central value'));
+    rows.forEach((r, i) => {
+      const y0 = top + i * rowH, cy = y0 + (narrow ? 38 : rowH / 2 + 2);
+      if (i) svg.append(el('line', { x1: 0, x2: W, y1: y0, y2: y0, stroke: css('--line'), 'stroke-opacity': .6 }));
+      if (narrow) svg.append(el('text', { x: 0, y: y0 + 15, class: 'sans', 'font-size': 12.5, 'font-weight': 600, fill: css('--ocean') }, `${r.label} · ${r.sub}`));
+      else {
+        svg.append(el('text', { x: 0, y: cy - 2, class: 'sans', 'font-size': 13.5, 'font-weight': 600, fill: css('--ocean') }, r.label));
+        svg.append(el('text', { x: 0, y: cy + 13, 'font-size': 10.5, fill: css('--muted') }, r.sub));
+      }
+      const color = r.kind === 'filing' ? css('--copper') : r.kind === 'old' ? css('--gray') : css('--teal');
+      const groups = {};
+      r.pts.forEach(p => (groups[p.v] = groups[p.v] || []).push(p));
+      let lastX = -1e9, below = false;
+      for (const [v, ps] of Object.entries(groups).sort((a, b) => a[0] - b[0])) {
+        const g = el('g', { role: 'listitem' });
+        const px = x(+v), lab = ps.map(p => p.t).join(', ');
+        below = px - lastX < 8 * lab.length + 10 ? !below : false; lastX = px;
+        const hollow = ps.every(p => p.a === false);
+        g.append(el('circle', { cx: x(+v), cy, r: 7, fill: hollow ? css('--white') : color, stroke: hollow ? color : css('--white'), 'stroke-width': hollow ? 2.2 : 2 }));
+        g.append(el('text', { x: px, y: below ? cy + 22 : cy - 12, 'text-anchor': 'middle', 'font-size': 10.5, fill: css('--muted') }, lab));
+        g.append(el('circle', { cx: x(+v), cy, r: 14, fill: 'transparent' }));
+        bindTip(g, `<b>${r.label} · ${r.sub}</b><br>` + ps.map(p => `<span class="k">${p.t}: ratio ${fmt(p.v, 2)}</span><div class="n">${p.n}</div>`).join(''));
+        svg.append(g);
+      }
+    });
+    box.setAttribute('aria-label', rows.map(r => `${r.label} (${r.sub}): ` + r.pts.map(p => `${p.t} ${p.v}`).join(', ')).join('; '));
+    box.replaceChildren(svg);
+  }
+  seg('ref', [[false, 'Generative AI providers'], [true, 'Add pre-generative AI reference']], state.ref, v => { state.ref = v; draw(); });
+  onResize($('chart'), draw); draw();
+})();

@@ -1,0 +1,109 @@
+@page-title: Kolibri Disclosure Figure
+@source: Sources: Aleph Alpha, <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1" target="_blank" rel="noopener">Kolibri</a> and <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1.1" target="_blank" rel="noopener">Kolibri 1.1</a> model cards and Kolibri technical report (2026). Stage shares are of Kolibri 1.1's training compute (FLOP).
+@body
+  <div class="head">
+    <div>
+      <h1>What Kolibri's reported energy covers</h1>
+      <p class="meta">Energy from the 2 model cards, including data center overhead · Kolibri 1.1 continues from a Kolibri 1 checkpoint</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="legend" id="legend"></div>
+  </div>
+  <div>
+    <div class="axis-title">Energy reported on the model card (MWh)</div>
+    <div class="chart" id="chart" role="img"></div>
+  </div>
+  <div>
+    <div class="axis-title">Kolibri 1.1's own training (106 MWh): share of compute by stage</div>
+    <div class="chart" id="stages" role="img"></div>
+  </div>
+@script
+(() => {
+  const { el, css, $, fmt, bindTip, legend, onResize } = SAIG;
+  const ROWS = [
+    { label: 'Kolibri 1', sub: 'model card: 950 MWh', parts: [
+        { v: 950, c: '--teal', name: 'Pre-training, mid-training and long context', tip: 'Covered by the 950 MWh figure. GPU-hours on 768 B200 GPUs: pre-training 392k, mid-training 90k, long context 10k.' }],
+      gap: 'Not covered: fine-tuning, RL, proxy and ablation runs, idle time. The technical report lists 23,100 B300-equivalent GPU-hours of RL runs (16,900 for the final run and 6,200 for earlier setups); fine-tuning and ablations are not quantified.' },
+    { label: 'Kolibri 1.1', sub: 'model card: 988 MWh', parts: [
+        { v: 882, c: '--gray', name: 'Inherited from Kolibri 1', tip: 'Energy used up to and including dense mid-training of Kolibri 1, the checkpoint Kolibri 1.1 continues from.' },
+        { v: 106, c: '--copper', name: "Kolibri 1.1's own training", tip: 'Sparse mid-training, long context, synthetic data generation, fine-tuning and RL.' }],
+      gap: 'Not covered: proxy and ablation runs, idle and low-load time.' },
+  ];
+  const STAGES = [
+    ['Fine-tuning (SFT)', 2.08e22], ['Sparse mid-training', 1.66e22], ['RL', 7.77e21], ['Synthetic data generation', 5.91e21], ['Long context', 4.16e21],
+  ];
+  legend('legend', [
+    { label: 'Covered by Kolibri 1 card', color: css('--teal'), kind: 'bar' },
+    { label: 'Inherited by Kolibri 1.1', color: css('--gray'), kind: 'bar' },
+    { label: "Kolibri 1.1's own training", color: css('--copper'), kind: 'bar' },
+    { label: 'Not covered by the figure', kind: 'dash' },
+  ]);
+
+  function drawEnergy() {
+    const box = $('chart'), W = Math.max(300, box.clientWidth), narrow = W < 600;
+    const labelW = narrow ? 0 : 150, valueW = narrow ? 0 : 84, barH = 26, gap = narrow ? 34 : 18, head = narrow ? 18 : 0, gapW = 54;
+    const plotW = W - labelW - valueW - gapW - 6, max = 1000, x = v => labelW + plotW * v / max;
+    const plotB = ROWS.length * (head + barH) + (ROWS.length - 1) * gap;
+    const H = plotB + 22;
+    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    for (let t = 0; t <= 1000; t += 250) {
+      svg.append(el('line', { x1: x(t), x2: x(t), y1: 0, y2: plotB + 4, stroke: css('--line') }));
+      svg.append(el('text', { x: x(t), y: plotB + 17, 'text-anchor': t === 0 ? 'start' : 'middle', 'font-size': 10.5, fill: css('--muted') }, fmt(t)));
+    }
+    ROWS.forEach((r, i) => {
+      const y0 = i * (head + barH + gap), y = y0 + head;
+      const total = r.parts.reduce((s, p) => s + p.v, 0);
+      if (narrow) {
+        svg.append(el('text', { x: 0, y: y0 + 12, class: 'sans', 'font-size': 13, 'font-weight': 600, fill: css('--ocean') }, r.label));
+        svg.append(el('text', { x: W, y: y0 + 12, 'text-anchor': 'end', 'font-size': 10.5, fill: css('--muted') }, `${fmt(total)} MWh`));
+      } else {
+        svg.append(el('text', { x: 0, y: y + 10, class: 'sans', 'font-size': 13.5, 'font-weight': 600, fill: css('--ocean') }, r.label));
+        svg.append(el('text', { x: 0, y: y + 24, 'font-size': 10.5, fill: css('--muted') }, r.sub));
+        svg.append(el('text', { x: W, y: y + barH / 2 + 4.5, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 500, fill: css('--ocean') }, `${fmt(total)} MWh`));
+      }
+      let acc = 0;
+      for (const p of r.parts) {
+        const g = el('g', { role: 'listitem' }), w = plotW * p.v / max;
+        g.append(el('rect', { x: x(acc) + (acc ? 1.5 : 0), y, width: w - (acc ? 1.5 : 0), height: barH, rx: 3, fill: css(p.c) }));
+        if (w > 34) g.append(el('text', { x: x(acc) + (w > 90 ? 10 : w / 2), 'text-anchor': w > 90 ? 'start' : 'middle', y: y + barH / 2 + 4.5, 'font-size': 11.5, fill: p.c === '--gray' ? css('--ocean') : '#fff' }, w > 90 ? `${fmt(p.v)} MWh` : fmt(p.v)));
+        bindTip(g, `<b>${r.label} · ${p.name}</b><br><span class="k">${fmt(p.v)} MWh</span><div class="n">${p.tip}</div>`);
+        svg.append(g); acc += p.v;
+      }
+      const g = el('g', { role: 'listitem' });
+      g.append(el('rect', { x: x(acc) + 3, y: y + 1, width: gapW, height: barH - 2, rx: 3, fill: 'url(#hatch)', stroke: css('--faint'), 'stroke-dasharray': '3 2' }));
+      g.append(el('text', { x: x(acc) + 3 + gapW / 2, y: y + barH / 2 + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 500, fill: css('--muted') }, '+ ?'));
+      bindTip(g, `<b>${r.label} · not covered</b><div class="n">${r.gap}</div>`);
+      svg.append(g);
+    });
+    const defs = el('defs'), pat = el('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    pat.append(el('rect', { width: 6, height: 6, fill: css('--white') }), el('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: css('--line-2'), 'stroke-width': 3 }));
+    defs.append(pat); svg.prepend(defs);
+    box.setAttribute('aria-label', 'Kolibri 1 model card: 950 MWh covering pre-training, mid-training and long context. Kolibri 1.1 model card: 988 MWh, of which 882 inherited and 106 its own training.');
+    box.replaceChildren(svg);
+  }
+
+  function drawStages() {
+    const box = $('stages'), W = Math.max(300, box.clientWidth), narrow = W < 600;
+    const total = STAGES.reduce((s, d) => s + d[1], 0);
+    const labelW = narrow ? 0 : 190, valueW = 46, barH = 13, gap = narrow ? 24 : 8, head = narrow ? 15 : 0;
+    const plotW = W - labelW - valueW, max = 40, x = v => labelW + plotW * v / max;
+    const H = STAGES.length * (head + barH + gap) - gap + 4;
+    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    STAGES.forEach(([name, flop], i) => {
+      const y0 = i * (head + barH + gap), y = y0 + head, share = flop / total * 100;
+      const g = el('g', { role: 'listitem' });
+      g.append(el('text', narrow ? { x: 0, y: y0 + 10, class: 'sans', 'font-size': 12, fill: css('--ocean') } : { x: 0, y: y + barH / 2 + 4.5, class: 'sans', 'font-size': 12.5, fill: css('--ocean') }, name));
+      g.append(el('rect', { x: x(0), y, width: plotW, height: barH, rx: 3, fill: css('--track') }));
+      g.append(el('rect', { x: x(0), y, width: plotW * share / max, height: barH, rx: 3, fill: css('--copper') }));
+      g.append(el('text', { x: W, y: y + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 11, fill: css('--ocean') }, Math.round(share) + '%'));
+      g.append(el('rect', { x: 0, y: y0 - gap / 2, width: W, height: head + barH + gap, fill: 'transparent' }));
+      bindTip(g, `<b>${name}</b><br><span class="k">${Math.round(share)}% of Kolibri 1.1's own training compute</span><div class="n">${flop.toExponential(2).replace('e+', ' × 10^')} FLOP</div>`);
+      svg.append(g);
+    });
+    box.setAttribute('aria-label', STAGES.map(s => `${s[0]} ${Math.round(s[1] / total * 100)}%`).join('; '));
+    box.replaceChildren(svg);
+  }
+  const draw = () => { drawEnergy(); drawStages(); };
+  onResize($('chart'), draw); draw();
+})();

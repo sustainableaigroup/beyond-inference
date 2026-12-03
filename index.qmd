@@ -117,7 +117,7 @@ format:
     #set par(justify: false, leading: 0.25em)
     #align(left)[
       #text(font: "Inter", size: 54pt, weight: "medium", tracking: -0.035em,
-            hyphenate: false, fill: rgb("#023845"))[
+            hyphenate: false, fill: rgb("#161616"))[
         {{< meta report.title >}}
       ]
     ]
@@ -181,10 +181,10 @@ format:
 
 #pagebreak()
 
-#show heading.where(level: 1): it => block(above: 22pt, below: 8pt, sticky: true)[
+#show heading.where(level: 1): it => block(above: 22pt, below: 5pt, sticky: true)[
   #text(font: "Inter", size: 21pt, weight: "regular", hyphenate: false, fill: rgb("#B8663B"))[#it.body]
 ]
-#show heading.where(level: 2): it => block(above: 16pt, below: 7pt, sticky: true)[
+#show heading.where(level: 2): it => block(above: 16pt, below: 4pt, sticky: true)[
   #text(font: "Inter", size: 15pt, weight: "medium", hyphenate: false, fill: rgb("#2B6572"))[#it.body]
 ]
 #show heading.where(level: 3): it => block(above: 12pt, below: 4pt, sticky: true)[
@@ -205,6 +205,31 @@ Most estimates of AI's environmental footprint count only the energy used to gen
 This research note assesses the public evidence on development energy, shows how far it can be estimated for individual models, and sets out a method for allocating it to outputs in the absence of provider disclosure. It is intended for organizations that account for the footprint of their AI use, the developers that supply AI models, policymakers, and the analysts and standard setters who develop estimation methods. Its examples emphasize image, video and audio, the focus of the GenAI Footprint Alliance, which supported this work; the method applies equally to text. [Section 10](#recommendations) sets out recommendations for each group.
 
 # 1. Key findings {#key-findings}
+
+```{=html}
+<div class="kf-tiles">
+  <a class="kf-tile" href="#ratio"><span class="v">1.6&times;</span><span class="l">development compute for every unit used to serve customers, in Anthropic's audited 2025 accounts</span><span class="s">Section 8</span></a>
+  <a class="kf-tile" href="#allocation"><span class="v">62%</span><span class="l">of an AI-generated image's energy footprint is development, at that ratio</span><span class="s">Section 3</span></a>
+  <a class="kf-tile" href="#scope"><span class="v">27%</span><span class="l">of Anthropic's compute expense served paying customers in the first half of 2026</span><span class="s">Section 2</span></a>
+  <a class="kf-tile" href="#disclosure"><span class="v">4</span><span class="l">of 3,733 models in Epoch AI's database have post-training compute recorded</span><span class="s">Section 5</span></a>
+</div>
+```
+
+```{=typst}
+#let kf-tile(value, label, c) = block(width: 100%, fill: rgb("#F5F1E9"), stroke: (top: 2.5pt + c), radius: (bottom: 5pt), inset: (x: 9pt, top: 9pt, bottom: 9pt))[
+  #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[#value]
+  #v(3pt)
+  #set par(justify: false, leading: 0.5em)
+  #text(font: "DM Sans", size: 8.2pt, fill: rgb("#4F747D"))[#label]
+]
+#block(above: 8pt, below: 12pt)[
+#grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,
+  kf-tile([1.6×], [development compute for every unit used to serve customers, in Anthropic's audited 2025 accounts], rgb("#2B6572")),
+  kf-tile([62%], [of an AI-generated image's energy footprint is development, at that ratio], rgb("#B8663B")),
+  kf-tile([27%], [of Anthropic's compute expense served paying customers in the first half of 2026], rgb("#4B9DA3")),
+  kf-tile([4], [of 3,733 models in Epoch AI's database have post-training compute recorded], rgb("#F2A74C")),
+)]
+```
 
 ## Energy use {#kf-energy}
 
@@ -275,8 +300,18 @@ The allocation depends heavily on model lifetime. Earlier studies estimated that
 
 Period matching expresses development as a ratio to serving energy. If a provider uses 1.6 kWh for model development for every 1 kWh used to serve customers in a given year, each output served that year is allocated development energy equal to 1.6 times its serving energy. This requires no assumption about model lifetime and can be checked against company-level data. [Section 8](#ratio) presents the evidence used to estimate the ratio.
 
-::: {.callout-note title="One generated image" icon=false}
-Image generation averaged 2.9 Wh per image across the models tested by @luccioni2024power. Applying the development ratio of 1.5 to 2.9 identified for frontier providers in [section 8](#ratio) adds 4.4-8.4 Wh of development energy, giving a total of 7.3-11.3 Wh per image. Development accounts for 60-74% of this footprint. At Anthropic's audited 2025 ratio of 1.6, development adds 4.6 Wh, or 62% of a 7.5 Wh total. The serving estimate is based on open models measured in 2023 and is used here solely for illustration.
+@fig-image-energy applies the ratio to a single generated image. Image generation averaged 2.9 Wh per image across the models tested by @luccioni2024power. At Anthropic's audited 2025 ratio of 1.6, development adds 4.6 Wh, or 62% of a 7.5 Wh total. Across the range of evidence in [section 8](#ratio), from 1.5 to 2.9, it adds 4.4-8.4 Wh, or 60-74% of the footprint. The serving estimate is based on open models measured in 2023 and is used here for illustration.
+
+::: {#fig-image-energy}
+```{=html}
+<iframe class="report-figure" src="figures/image-energy.html?embed" title="Energy per AI-generated image, with and without model development" loading="lazy" scrolling="no" style="height:520px"></iframe>
+```
+
+```{=typst}
+#image("figures/image-energy.png", width: 100%)
+```
+
+Energy per AI-generated image with development allocated at the provider-level ratio. Serving energy from @luccioni2024power.
 :::
 
 # 4. Anatomy of model development {#anatomy}
@@ -303,7 +338,19 @@ The remaining development activities are rarely covered by public disclosure.
 
 ## Trends over time {#trends-over-time}
 
-At frontier laboratories, development activities beyond pre-training have grown fastest. SemiAnalysis estimates that, in early 2024, development accounted for 71% of OpenAI and Anthropic's combined compute capacity, with pre-training accounting for 67 percentage points, or 94% of development. By mid-2026, pre-training accounted for 13 of the 63 percentage points allocated to development, or 21%. Over the same period, post-training and RL increased from about 4% of total compute to 50%; SemiAnalysis projects a share of 55% by the end of 2026 [@xie2026semianalysis]. The analysts describe post-training as "a major vector for model scaling." A pre-training figure therefore now captures about a fifth or less of these laboratories' model development compute.
+At frontier laboratories, development activities beyond pre-training have grown fastest (@fig-compute-split). SemiAnalysis estimates that pre-training accounted for 94% of OpenAI and Anthropic's combined development compute in early 2024 and 21% by mid-2026, while post-training and RL rose from about 4% of total compute to 50%, with 55% projected by the end of 2026 [@xie2026semianalysis]. The analysts describe post-training as "a major vector for model scaling." A pre-training figure therefore now captures about a fifth or less of these laboratories' model development compute.
+
+::: {#fig-compute-split}
+```{=html}
+<iframe class="report-figure" src="figures/compute-split.html?embed" title="How frontier laboratories divide their compute" loading="lazy" scrolling="no" style="height:440px"></iframe>
+```
+
+```{=typst}
+#image("figures/compute-split.png", width: 100%)
+```
+
+Shares of OpenAI and Anthropic's combined compute capacity, early 2024 and mid-2026. Source: @xie2026semianalysis.
+:::
 
 The shift is consistent with laboratories getting more of each release from new rounds of post-training on an existing base model than from new pre-training runs. Aleph Alpha's Kolibri 1.1 shows the pattern at a smaller laboratory: it adds about 12% training energy on top of the Kolibri 1 base model. Releases are also becoming more frequent. Anthropic's S-1 filing states that model versions released in the 6 months ended September 30, 2026 accounted for over 80% of its revenue in the quarter ended on that date [@anthropic2026s1].
 
@@ -312,11 +359,35 @@ The following examples show how development extends beyond the final training ru
 ::: {.callout-note title="Scope of Kolibri's disclosure" icon=false}
 Aleph Alpha's model card for Kolibri reports 950 MWh for pre-training, mid-training and long-context extension [@alephalpha2026kolibricard; @alephalpha2026kolibrireport]. It excludes fine-tuning, RL, idle time and the proxy and ablation runs used to choose the training recipe. The technical report shows that RL setups tested before the final run used compute equal to 37% of that run, before any experiments it does not tabulate.
 
-Kolibri 1.1, released 7 weeks later from a Kolibri 1 checkpoint, reports 988 MWh: 882 MWh inherited from Kolibri 1 and 106 MWh for its own training, which this time includes fine-tuning and RL [@alephalpha2026kolibri11card; @alephalpha2026kolibri11blog]. Ablation runs and idle time are still excluded.
+Kolibri 1.1, released 7 weeks later from a Kolibri 1 checkpoint, reports 988 MWh: 882 MWh inherited from Kolibri 1 and 106 MWh for its own training, which this time includes fine-tuning and RL [@alephalpha2026kolibri11card; @alephalpha2026kolibri11blog]. Ablation runs and idle time are still excluded (@fig-kolibri).
+:::
+
+::: {#fig-kolibri}
+```{=html}
+<iframe class="report-figure" src="figures/kolibri-disclosure.html?embed" title="What Kolibri's reported energy covers" loading="lazy" scrolling="no" style="height:600px"></iframe>
+```
+
+```{=typst}
+#image("figures/kolibri-disclosure.png", width: 100%)
+```
+
+Energy reported on the Kolibri and Kolibri 1.1 model cards, and Kolibri 1.1's own training compute by stage. Sources: Aleph Alpha [@alephalpha2026kolibricard; @alephalpha2026kolibri11card; @alephalpha2026kolibrireport].
 :::
 
 ::: {.callout-note title="OLMo 3 development record" icon=false}
-Ai2 published a complete development record for its OLMo 3 models [@morrison2026hidden]. Experiments, failed runs and ablations accounted for 82% of 8.34M GPU-hours. The authors estimate that reporting final runs alone would understate the impact by a factor of about 5. Post-training the reasoning variant used 17 times as much energy as post-training the standard variant, with RL rollout generation accounting for 87% of that energy. Total development energy was approximately 12.3 GWh.
+Ai2 published a complete development record for its OLMo 3 models [@morrison2026hidden]. Experiments, failed runs and ablations accounted for 82% of 8.34M GPU-hours. The authors estimate that reporting final runs alone would understate the impact by a factor of about 5. Post-training the reasoning variant used 17 times as much energy as post-training the standard variant, with RL rollout generation accounting for 87% of that energy. Total development energy was approximately 12.3 GWh (@fig-olmo).
+:::
+
+::: {#fig-olmo}
+```{=html}
+<iframe class="report-figure" src="figures/olmo-development.html?embed" title="OLMo 3 development record" loading="lazy" scrolling="no" style="height:600px"></iframe>
+```
+
+```{=typst}
+#image("figures/olmo-development.png", width: 100%)
+```
+
+OLMo 3 GPU-hours by development stage, divided between final runs and experiments, failed runs and ablations. Source: @morrison2026hidden.
 :::
 
 ::: {.callout-note title="Moshi: the only complete disclosure for a non-text model" icon=false}
@@ -347,7 +418,7 @@ Estimating development energy requires an assessment of the available disclosure
 
 Text models have the most extensive documentation, although coverage remains limited. Epoch AI records training compute for 45% of text models, compared with 11% of image models, 15% of video models and 20% of audio and speech models. Most figures are Epoch AI estimates based on hardware counts, training duration or model size. Direct developer disclosures cover 4% of text models and 0-2% of image, video and audio models.
 
-Disclosure is more limited for closed models.
+Disclosure is more limited for closed models (@fig-disclosure).
 
 ::: {#fig-disclosure}
 ```{=html}
@@ -461,9 +532,21 @@ The following 5 sources describe the division of frontier providers' compute bet
 | Google [@patterson2022plateau] | Machine learning fleet energy before generative AI: 60% inference and 40% training | 2019-2021 | 0.67; training only, for a fleet including search and advertising |
 : Evidence on the division of frontier providers' compute between development and serving. {#tbl-ratio-evidence tbl-colwidths="[18,42,22,18]"}
 
+::: {#fig-ratio-evidence}
+```{=html}
+<iframe class="report-figure" src="figures/ratio-evidence.html?embed" title="Development compute per unit of serving compute at frontier providers" loading="lazy" scrolling="no" style="height:560px"></iframe>
+```
+
+```{=typst}
+#image("figures/ratio-evidence.png", width: 100%)
+```
+
+Estimates of the development-to-serving ratio for frontier providers, by source and period. Sources as in @tbl-ratio-evidence.
+:::
+
 Anthropic's filing provides the strongest evidence. Its financial statements classify operating expenses by function. The notes state that "substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads," while research and development includes compute for "model development, research, and internal usage workloads." Subtracting serving compute expense from total compute expense therefore yields the development-to-serving breakdown. Full-year figures are audited; interim figures are unaudited.
 
-Evidence for OpenAI and Anthropic spanning 2024 to September 2026 indicates a ratio of 1.5-2.9 units of development compute for each unit used to serve customers, with different periods covered by each source. The upper end comes from Anthropic's unaudited figures for the first 9 months of 2026; the audited 2025 figure of 1.6 is the most reliable single value. No full-year estimate for a frontier provider in the generative AI period is below 1.5.
+Evidence for OpenAI and Anthropic spanning 2024 to September 2026 indicates a ratio of 1.5-2.9 units of development compute for each unit used to serve customers, with different periods covered by each source (@fig-ratio-evidence). The upper end comes from Anthropic's unaudited figures for the first 9 months of 2026; the audited 2025 figure of 1.6 is the most reliable single value. No full-year estimate for a frontier provider in the generative AI period is below 1.5.
 
 The sources broadly agree where their coverage overlaps. For 2025, Anthropic's filing gives a ratio of 1.64, Epoch AI's independent reconstruction gives 1.52, and SemiAnalysis gives 1.82, using different methods and measurement bases. The 2024 estimates differ more widely, at 2.35 and 1.90, but all remain above 1.5. Anthropic's ratio is lowest in 2025 and rises again in its unaudited 2026 figures, despite the company describing its operations as compute-constrained. The available evidence therefore does not indicate a declining ratio. The 2026 figure nevertheless calls for caution. Anthropic's sales and marketing expense, which includes the compute behind its free tier, rose from \$911 million in 2025 to \$6,619 million in the first 9 months of 2026, so part of what the calculation counts as development in 2026 may be free-tier serving. Growth in internal model use points the other way. Anthropic records internal usage compute under research and development, and the value of that usage grew more than 250 times between January and September 2026 [@anthropic2026s1a]. Part of the 2026 increase therefore reflects development activity. The ratio will be revisited when audited full-year 2026 figures are published. Annual matching means that a 2025 inventory uses evidence for 2025; subsequent evidence does not require restatement of previously reported figures.
 

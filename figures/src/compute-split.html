@@ -1,0 +1,69 @@
+@page-title: Compute Split Figure
+@source: Source: <a href="https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi" target="_blank" rel="noopener">SemiAnalysis (Xie et al. 2026)</a>, modeled shares of OpenAI and Anthropic's combined compute capacity.
+@body
+  <div class="head">
+    <div>
+      <h1>How frontier laboratories divide their compute</h1>
+      <p class="meta">OpenAI and Anthropic combined · early 2024 compared with mid-2026</p>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Measure shown" id="view"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div>
+    <div class="axis-title" id="axis-title"></div>
+    <div class="chart" id="chart" role="img"></div>
+  </div>
+@script
+(() => {
+  const { el, css, $, bindTip, seg, legend, onResize } = SAIG;
+  const PERIODS = [
+    { label: 'Early 2024', parts: { serving: 29, pre: 67, post: 4 } },
+    { label: 'Mid-2026', parts: { serving: 37, pre: 13, post: 50 } },
+  ];
+  const CATS = [
+    ['serving', 'Serving customers', '--gray', 'Running models for users and customers.'],
+    ['pre', 'Pre-training', '--teal', 'Training base models on large datasets.'],
+    ['post', 'Post-training and RL', '--copper', 'Fine-tuning, preference tuning and reinforcement learning on existing base models.'],
+  ];
+  const state = { view: 'all' };
+
+  function draw() {
+    const cats = state.view === 'all' ? CATS : CATS.filter(c => c[0] !== 'serving');
+    legend('legend', cats.map(c => ({ label: c[1], color: css(c[2]), kind: 'bar' })));
+    $('axis-title').textContent = state.view === 'all' ? 'Share of total compute (%)' : 'Share of development compute (%)';
+    const box = $('chart'), W = Math.max(300, box.clientWidth), narrow = W < 560;
+    const labelW = narrow ? 0 : 118, barH = 38, gap = narrow ? 40 : 26, head = narrow ? 20 : 0;
+    const plotW = W - labelW, x = v => labelW + plotW * v / 100;
+    const plotB = 14 + PERIODS.length * (head + barH) + (PERIODS.length - 1) * gap;
+    const H = plotB + 22;
+    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    for (const t of [0, 25, 50, 75, 100]) {
+      svg.append(el('line', { x1: x(t), x2: x(t), y1: 0, y2: plotB + 4, stroke: css('--line') }));
+      svg.append(el('text', { x: x(t), y: plotB + 17, 'text-anchor': t === 0 ? 'start' : t === 100 ? 'end' : 'middle', 'font-size': 10.5, fill: css('--muted') }, t + '%'));
+    }
+    const summary = [];
+    PERIODS.forEach((p, i) => {
+      const y0 = 14 + i * (head + barH + gap), y = y0 + head;
+      const total = cats.reduce((s, c) => s + p.parts[c[0]], 0);
+      if (narrow) svg.append(el('text', { x: 0, y: y0 + 13, class: 'sans', 'font-size': 13, 'font-weight': 600, fill: css('--ocean') }, p.label));
+      else svg.append(el('text', { x: 0, y: y + barH / 2 + 5, class: 'sans', 'font-size': 14, 'font-weight': 600, fill: css('--ocean') }, p.label));
+      let acc = 0;
+      for (const [key, name, color, desc] of cats) {
+        const v = p.parts[key] / total * 100, x0 = x(acc), w = plotW * v / 100;
+        const g = el('g', { role: 'listitem' });
+        g.append(el('rect', { x: x0 + (acc ? 1 : 0), y, width: Math.max(1, w - (acc ? 1 : 0)), height: barH, rx: 3, fill: css(color) }));
+        if (w > 34) g.append(el('text', { x: x0 + w / 2, y: y + barH / 2 + 4.5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 500, fill: key === 'serving' ? css('--ocean') : '#fff' }, Math.round(v) + '%'));
+        else g.append(el('text', { x: Math.min(x0 + w / 2, W - 2), y: y - 5, 'text-anchor': x0 + w / 2 > W - 14 ? 'end' : 'middle', 'font-size': 11.5, 'font-weight': 500, fill: css(color) }, Math.round(v) + '%'));
+        bindTip(g, `<b>${p.label} · ${name}</b><br><span class="k">${Math.round(v)}% of ${state.view === 'all' ? 'total' : 'development'} compute</span><div class="n">${desc}</div>`);
+        svg.append(g); summary.push(`${p.label} ${name} ${Math.round(v)}%`);
+        acc += v;
+      }
+    });
+    box.setAttribute('aria-label', summary.join('; '));
+    box.replaceChildren(svg);
+  }
+  seg('view', [['all', 'Share of all compute'], ['dev', 'Share of development only']], state.view, v => { state.view = v; draw(); });
+  onResize($('chart'), draw); draw();
+})();

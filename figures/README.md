@@ -1,5 +1,21 @@
 # Figures
 
+The report's interactive figures are built from `figures/src/` with:
+
+    python3 scripts/build_figures.py --png
+
+Each source file becomes `figures/<name>.html` (embedded on the web page) and `figures/<name>.png` (used in the PDF). Edit the files in `figures/src/`, not the built files. All figures share `figures/src/_frame.html`.
+
+| Figure | Source file | Data |
+|---|---|---|
+| Energy per AI-generated image | `image-energy.html` | Luccioni, Jernite and Strubell (2024); ratios from section 8 |
+| Frontier compute split | `compute-split.html` | SemiAnalysis (Xie et al. 2026) |
+| Kolibri disclosure | `kolibri-disclosure.html` | Aleph Alpha Kolibri and Kolibri 1.1 model cards; Kolibri technical report |
+| OLMo 3 development | `olmo-development.html` | Morrison, Smith and Strubell (2026), Tables 3 and 5 |
+| Ratio evidence | `ratio-evidence.html` | Table 7 sources |
+
+## Training-disclosure figure
+
 `disclosure.html` is Figure 1 (section 5): the share of AI models published 2023-2026 with recorded training compute, training time or GPU-hours, training hardware and post-training compute, by output and release type. The report embeds it on the web page; the PDF uses `disclosure-compute.png`.
 
 Rebuild both from a fresh Epoch AI download:
