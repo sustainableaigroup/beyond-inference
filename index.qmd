@@ -181,13 +181,13 @@ format:
 
 #pagebreak()
 
-#show heading.where(level: 1): it => block(above: 16pt, below: 10pt)[
+#show heading.where(level: 1): it => block(above: 16pt, below: 10pt, sticky: true)[
   #text(font: "Inter", size: 21pt, weight: "regular", hyphenate: false, fill: rgb("#B8663B"))[#it.body]
 ]
-#show heading.where(level: 2): it => block(above: 13pt, below: 10pt)[
+#show heading.where(level: 2): it => block(above: 13pt, below: 10pt, sticky: true)[
   #text(font: "Inter", size: 15pt, weight: "medium", hyphenate: false, fill: rgb("#2B6572"))[#it.body]
 ]
-#show heading.where(level: 3): it => block(above: 13pt, below: 10pt)[
+#show heading.where(level: 3): it => block(above: 13pt, below: 10pt, sticky: true)[
   #text(font: "Inter", size: 11.5pt, weight: "bold", hyphenate: false, fill: rgb("#DD784F"))[#it.body]
 ]
 
@@ -197,6 +197,12 @@ format:
 )[#it]
 ```
 
+
+# About this report {#about}
+
+Most estimates of AI's environmental footprint count only the energy used to generate an output. They leave out the energy used to develop the model, which at frontier providers uses more computing than serving customers. Providers do not disclose development energy, so organizations reporting the footprint of their AI use have no common way to account for it.
+
+This research note assesses the public evidence on development energy, shows how far it can be estimated for individual models, and sets out a method for allocating it to outputs in the absence of provider disclosure. It is intended for organizations that account for the footprint of their AI use, the developers that supply AI models, policymakers, and the analysts and standard setters who develop estimation methods. Its examples emphasize image, video and audio, the focus of the GenAI Footprint Alliance, which supported this work; the method applies equally to text. [Section 10](#recommendations) sets out recommendations for each group.
 
 # 1. Key findings {#key-findings}
 
@@ -216,8 +222,7 @@ format:
 
 -   **More evidence is becoming available.** Anthropic has published audited financial data, and Mistral is preparing a new environmental assessment. Training energy figures required under the EU AI Act remain unpublished.
 
-## Recommendations {#kf-recommendations}
-
+::: {.callout-tip title="Recommendations" icon=false}
 -   **Organizations using AI should report 2 footprints.** One covers generating the output alone. The other adds a share of model development, allocated each year in proportion to serving energy using a provider-level ratio. State the ratio used and its source.
 
 -   **AI developers should disclose development energy alongside serving energy.** Annual figures for both, and per-output figures that either include development or are labeled inference-only, would allow customers to replace estimates with provider data.
@@ -227,6 +232,7 @@ format:
 -   **Analysts should add a development share to inference-only estimates.** At the audited 2025 ratio, this adds 1.6 times serving energy; available evidence ranges from 1.5 to 2.9.
 
 -   **Standard setters should specify a common allocation method.** Annual allocation in proportion to serving energy, with dual reporting and an order of preference for evidence, would make footprints comparable across providers.
+:::
 
 # 2. Scope of AI environmental accounting {#scope}
 
@@ -244,8 +250,6 @@ Frontier laboratories now devote most of their compute to model development. Ant
 
 This report uses "model development" to encompass these activities. The final training run is now a small part of the overall energy requirement. An inference-only footprint for an AI-generated image, video or voice track therefore excludes most of the energy associated with making that output possible.
 
-This report is intended for organizations that account for the footprint of their AI use, the developers that supply AI models, policymakers, and the analysts and standard setters who develop estimation methods. Its examples emphasize image, video and audio, the focus of the GenAI Footprint Alliance, which supported this work. The method applies equally to text. [Section 10](#recommendations) sets out recommendations for each group.
-
 # 3. Energy allocation per output {#allocation}
 
 ::: {.callout-important title="Key takeaway" icon=false}
@@ -262,12 +266,14 @@ The allocation depends heavily on model lifetime. Earlier studies estimated that
 
 ## Approaches to the denominator {#approaches-to-the-denominator}
 
+::: {.column-page-right}
 | Approach | How it works | Example | Limitation |
 |---|---|---|---|
 | Forecast the lifetime | Estimate the total outputs served before model retirement | Academic break-even studies; some corporate frameworks | External users cannot verify the forecast, which must change if a model is retired early |
 | Fixed-date snapshot | Assess cumulative development and use at a specified date | Mistral Large 2, assessed in January 2025 after “18 months of use” [@mistral2025contribution]. A new assessment of 3 models covering the past 2 years is planned for publication by the end of 2026 | Requires updates and a separate assessment for each model |
 | Period matching | Allocate a provider's annual development energy across outputs served in the same year | Sustainable AI Group's existing research [@saig2026caiec] | Applies a common ratio to all models from a provider |
 : Approaches to estimating lifetime outputs. {#tbl-denominator tbl-colwidths="[16,26,30,28]"}
+:::
 
 Period matching expresses development as a ratio to serving energy. If a provider uses 1.6 kWh for model development for every 1 kWh used to serve customers in a given year, each output served that year is allocated development energy equal to 1.6 times its serving energy. This requires no assumption about model lifetime and can be checked against company-level data. [Section 8](#ratio) presents the evidence used to estimate the ratio.
 
@@ -285,6 +291,7 @@ The term "training" commonly refers to the final training run: the large computi
 
 The remaining development activities are rarely covered by public disclosure.
 
+::: {.column-page-right}
 | Development stage | What it includes | How often it is disclosed |
 |---|---|---|
 | Final pre-training run | The main training job on the full dataset | Sometimes, for open models |
@@ -296,6 +303,7 @@ The remaining development activities are rarely covered by public disclosure.
 | Internal model use | The provider running its own models for research and engineering, such as coding agents, experiment management and automated evaluation; Anthropic reports about 30,000 such agents running at any one time [@favaro2026pace] | Never; Anthropic discloses only its growth in value [@anthropic2026s1a] |
 | Inherited components | Base models reused from an earlier release, larger "teacher" models used for distillation, and reused components such as text encoders | Usually excluded from the figure reported for the model that reuses them |
 : Development stages and how often their compute is disclosed. {#tbl-stages tbl-colwidths="[22,48,30]"}
+:::
 
 ## Trends over time {#trends-over-time}
 
@@ -306,9 +314,9 @@ The shift is consistent with laboratories getting more of each release from new 
 The following examples show how development extends beyond the final training run and why published figures often capture only part of its energy use.
 
 ::: {.callout-note title="Scope of Kolibri's disclosure" icon=false}
-Aleph Alpha's model card for Kolibri reports 950 MWh, including data center overhead, for pre-training, mid-training and long-context extension [@alephalpha2026kolibricard; @alephalpha2026kolibrireport]. The card excludes supervised fine-tuning (SFT), RL, idle and low-load time, and the proxy and ablation runs used to choose the training recipe. The technical report fills in part of the gap. The final RL run used 16,900 B300-equivalent GPU-hours, and the 2 earlier RL setups the report lists used another 6,223, equal to 37% of the final run, before any experiments it does not tabulate. The ablation program, run on proxy models at 2 scales and on a swarm of 30M-parameter models for tuning the data mix, is described but not quantified.
+Aleph Alpha's model card for Kolibri reports 950 MWh for pre-training, mid-training and long-context extension [@alephalpha2026kolibricard; @alephalpha2026kolibrireport]. It excludes fine-tuning, RL, idle time and the proxy and ablation runs used to choose the training recipe. The technical report shows that RL setups tested before the final run used compute equal to 37% of that run, before any experiments it does not tabulate.
 
-Seven weeks later, Aleph Alpha released Kolibri 1.1, continued from a Kolibri 1 checkpoint taken partway through mid-training, with no new pre-training [@alephalpha2026kolibri11card; @alephalpha2026kolibri11blog]. Its model card reports 988 MWh in total: 882 MWh inherited from Kolibri 1 and 106 MWh for the new release's own training, which this time includes SFT and RL. The card also breaks the new release's compute down by stage: SFT 38%, sparse mid-training 30%, RL 14%, generating synthetic training data 11% and long-context training 8%. Proxy and ablation runs and idle time are still excluded, and the energy figure does not say whether it covers the synthetic data generation.
+Kolibri 1.1, released 7 weeks later from a Kolibri 1 checkpoint, reports 988 MWh: 882 MWh inherited from Kolibri 1 and 106 MWh for its own training, which this time includes fine-tuning and RL [@alephalpha2026kolibri11card; @alephalpha2026kolibri11blog]. Ablation runs and idle time are still excluded.
 :::
 
 ::: {.callout-note title="OLMo 3 development record" icon=false}
@@ -324,7 +332,7 @@ OpenAI reported more than 700,000 A100-equivalent GPU-hours of automated red tea
 :::
 
 ::: {.callout-note title="Inherited components in Llama 3.3 and Granite Speech" icon=false}
-Meta's model card for Llama 3.3 70B reports 7.0M GPU-hours, the same as its parent model, Llama 3.1 70B. Its headline emissions figure of 11,390 tCO2e equals the total for the entire Llama 3.1 family of 3 models [@meta2024llama33card; @meta2024llama31card]. The card's table lists 12.9 tCO2e for the 70B model without explaining this figure or reconciling it with 7.0M GPU-hours. The post-training used to develop version 3.3 from 3.1 is also not clearly reported. IBM's Granite Speech 5.0 reports 40 days on 8 H100 GPUs, equivalent to about 7,700 GPU-hours or roughly 5 MWh of accelerator energy [@ibm2026granitespeech]. This covers the speech encoder, the projector connecting it to a language model, and small adapters trained on the language model. It excludes the language model itself, an intermediate checkpoint of Granite 4.0 1B. Image and video models similarly reuse components, often incorporating existing text encoders.
+Meta's model card for Llama 3.3 70B reports 7.0M GPU-hours, the same as its parent model, Llama 3.1 70B, and a headline 11,390 tCO2e that equals the total for the entire Llama 3.1 family of 3 models [@meta2024llama33card; @meta2024llama31card]. The post-training that produced version 3.3 is not reported separately. IBM's Granite Speech 5.0 reports 40 days on 8 H100 GPUs, about 7,700 GPU-hours or 5 MWh of accelerator energy, for its speech encoder and adapters [@ibm2026granitespeech]. The figure excludes the Granite 4.0 1B language model it builds on. Image and video models similarly reuse existing text encoders.
 :::
 
 ::: {.callout-note title="Continuous training in Cursor Composer 2" icon=false}
@@ -379,12 +387,13 @@ The equation in [section 3](#allocation) requires development energy and lifetim
 
 ## Development energy {#development-energy}
 
+::: {.column-page-right}
 | Input | Text models | Image, video and audio models | Verdict |
 |---|---|---|---|
-| Final pre-training compute | Often estimable where model size and training data are disclosed. Epoch AI records compute for 45% of text models published since 2023 | Text-model estimation rules do not transfer to diffusion models, which repeat denoising over variable image sizes and frame counts. Epoch AI coverage is 13-21%; no leading commercial image, video or audio product has a figure | Partial for open models; not estimable for closed non-text models |
-| Training hardware and duration | Training time or GPU-hours are known for 16% of models | Known for 7-10% of models, primarily open research models | Partial |
+| Final pre-training compute | Often estimable where model size and training data are disclosed. Epoch AI records compute for 45% of text models published since 2023 | Text-model estimation rules do not transfer to diffusion models, which repeat denoising over variable image sizes and frame counts. Epoch AI coverage is 11-20%; no leading commercial image, video or audio product has a figure | Partial for open models; not estimable for closed non-text models |
+| Training hardware and duration | Training time or GPU-hours are known for 15% of models | Known for 7-9% of models, primarily open research models | Partial |
 | Converting compute to energy | Standard factors cover utilization, server overhead and cooling. Final runs draw 15-85% of peak power, depending on phase [@morrison2025holistic]. RL occupies hardware beyond what operation counts imply: OLMo 3 trainer GPUs were idle about 75% of the time awaiting rollouts [@morrison2026hidden], so operation counts understate post-training GPU-hours and energy | The same factors apply; moving large image and video inputs can add GPU-hours beyond those implied by operation counts | Credible for final runs with standard assumptions; partial for post-training |
-| Post-training and RL | Recorded for 4 of 3,733 models in Epoch AI's database. Kolibri 1.1's model card is one of the few disclosures to break it out, with SFT and RL making up 52% of the release's own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026 | Preference tuning for image and audio models has very limited documentation | Not estimable per model |
+| Post-training and RL | Recorded for 4 of 3,733 models in Epoch AI's database. Kolibri 1.1's model card is one of the few disclosures to break it out, with fine-tuning and RL making up 52% of the release's own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026 | Preference tuning for image and audio models has very limited documentation | Not estimable per model |
 | Research, experiments and failed runs | Not disclosed by commercial providers. Development-to-final-run ratios vary with scope: about 5 for OLMo 3, including experiments, failed runs and ablations; about 10 for OpenAI in 2024; and about 40 for Moshi's main model | The only complete audit, for Moshi, reports the largest multiplier | Not estimable per model; estimable as a share at provider level |
 | Evaluation, red teaming and safety testing | Occasional one-off figures, such as OpenAI's 700,000 GPU-hours | About 10% of compute for Moshi, including validation | Not estimable systematically |
 | Data work and synthetic data | Growing, and usually left out, even of careful audits. Generating synthetic data means running models, so any split of compute by workload type can count it as inference and hide it from training figures. Kolibri 1.1 is an exception: synthetic data generation was 11% of the release's own compute | Same | Not estimable |
@@ -392,6 +401,7 @@ The equation in [section 3](#allocation) requires development energy and lifetim
 | Location of development compute | Rarely disclosed; laboratories move workloads between regions as capacity permits | Same as text models | Not estimable; use the serving region or provider average |
 | Hardware manufacturing | Standard per-kWh factors apply | Same as text models | Credible with standard assumptions |
 : Development energy inputs assessed against public evidence. {#tbl-development-inputs tbl-colwidths="[18,30,30,22]"}
+:::
 
 ## Lifetime outputs {#lifetime-outputs}
 
@@ -448,6 +458,7 @@ The ratio encompasses all compute outside serving, including pre-training, post-
 
 The following 5 sources describe the division of frontier providers' compute between development and serving. The first is an audited provider filing; the remaining sources provide independent estimates.
 
+::: {.column-page-right}
 | Source | Basis | Period | Development-to-serving ratio |
 |---|---|---|---|
 | Anthropic S-1/A [@anthropic2026s1a] | Total compute and infrastructure expense less compute included in customer-serving cost of revenue | 2024 / 2025 / first 9 months of 2026 | 2.35 / 1.64 / 2.91 |
@@ -456,6 +467,7 @@ The following 5 sources describe the division of frontier providers' compute bet
 | Epoch AI [@emberson2026spending] | Anthropic compute spending estimated from press reports, divided into research and development and other compute | 2025 | 1.52 |
 | Google [@patterson2022plateau] | Machine learning fleet energy before generative AI: 60% inference and 40% training | 2019-2021 | 0.67; training only, for a fleet including search and advertising |
 : Evidence on the division of frontier providers' compute between development and serving. {#tbl-ratio-evidence tbl-colwidths="[18,42,22,18]"}
+:::
 
 Anthropic's filing provides the strongest evidence. Its financial statements classify operating expenses by function. The notes state that "substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads," while research and development includes compute for "model development, research, and internal usage workloads." Subtracting serving compute expense from total compute expense therefore yields the development-to-serving breakdown. Full-year figures are audited; interim figures are unaudited.
 
@@ -467,12 +479,14 @@ The sources broadly agree where their coverage overlaps. For 2025, Anthropic's f
 
 The available evidence measures expenditure and compute capacity, whereas footprint estimates require energy. The relationship between these measures is affected by several factors with differing implications for the ratio.
 
+::: {.column-page-right}
 | Likely to increase the energy ratio | Likely to decrease the energy ratio | Direction uncertain |
 |---|---|---|
 | Cost of revenue includes some personnel and overhead costs, so serving compute expense is slightly lower than total cost of revenue | Anthropic records free-tier compute under sales and marketing; some compute outside customer-serving cost of revenue is therefore used for serving. If all sales and marketing expense were free-tier compute, which overstates the case because it also covers marketing, channel partner and personnel costs, the ratio would fall to about 1.0 for 2025 and 0.65 for the first 9 months of 2026 | Final training runs draw close to full power [@morrison2025holistic], while research workloads typically have lower hardware utilization [@denain2026final; @you2025openai]. A unit of development expenditure may therefore correspond to more or less energy than a unit of serving expenditure |
 | Synthetic data generation and evaluation run models and may be classified as serving in workload-based estimates, understating development compute | Research and development includes internal Claude use. Anthropic describes its use in experiments, training data and evaluation for later models, but some supports general staff productivity | Serving and development may use different accelerator types, with different costs per unit of energy |
 |  | Unused capacity under advance compute commitments may be assigned to research and development; idle capacity draws less power | Anthropic purchased \$6.5 billion of compute under short-term commitments in the first 9 months of 2026, including \$5.0 billion in Q3, at prices it describes as "significantly more" than multi-year contracts. Concentration in one workload would overstate that workload's energy share in an expenditure-based breakdown |
 : Factors affecting the conversion from expenditure and capacity to energy. {#tbl-direction tbl-colwidths="[33,34,33]"}
+:::
 
 Public data do not allow these effects to be quantified separately, and some partly offset others. The strongest available indication of an approximate balance is that the audited first-party ratio for 2025 lies between the 2 independent estimates, despite their different measurement bases.
 
@@ -490,12 +504,14 @@ An image or video is consequently allocated more development energy per output t
 
 Application to specialist providers requires a separate qualification: the ratio is derived from providers whose development is predominantly text-based. We recommend using the same default ratio while identifying its application to each specialist category as untested:
 
+::: {.column-page-right}
 | Provider type | Examples | Assessment |
 |---|---|---|
 | Video specialists | Runway, Kling, Luma | Untested. Video development is compute-intensive because each sample spans many frames. Meta's Movie Gen used about 1.7 × 10²⁴ operations, below the largest text models |
 | Image specialists | Midjourney, Black Forest Labs | Untested |
 | Audio specialists | ElevenLabs, Suno | Untested and subject to the greatest uncertainty. Audio models with disclosed figures used much less training compute than large text models, so the ratio may overstate development |
 : Application of the default ratio to specialist providers. {#tbl-specialists tbl-colwidths="[18,22,60]"}
+:::
 
 ## Order of preference {#order-of-preference}
 
@@ -585,6 +601,7 @@ This report was prepared with support from the GenAI Footprint Alliance, a Publi
 
 # Appendix A. Comparison of development attribution methods {#appendix-a}
 
+::: {.column-page-right}
 | Criterion | A. Inference only | B. Model lifetime | C. Snapshot | D. Provider ratio |
 |---|---|---|---|---|
 | Data needed | None | Development footprint, lifetime and output volume for each model | The provider's own measurements for one model | Provider or sector split between development and serving, plus serving energy per output |
@@ -598,6 +615,7 @@ This report was prepared with support from the GenAI Footprint Alliance, a Publi
 | As release cycles speed up | Not applicable | Less practicable as versions multiply and lifetimes shorten. Continuous training, as at Cursor, removes a fixed model for allocation | Snapshots become outdated sooner | Unaffected |
 | Effect on disclosure | None | Less disclosure produces a smaller apparent footprint | Favors providers that conduct assessments | Less disclosure gives no advantage; verified provider figures replace the sector ratio |
 : Comparison of development attribution methods. {#tbl-methods tbl-colwidths="[16,16,22,22,24]"}
+:::
 
 [^n28]: The calculation assumes that each A100-equivalent GPU-hour draws the chip's full rated power, and average US grid emissions intensity, therefore providing an upper-bound estimate.
 

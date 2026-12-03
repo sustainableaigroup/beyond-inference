@@ -273,7 +273,40 @@ h3 {
   line-height: 1.55;
 }
 
-.callout-note, .callout-tip { border-radius: 12px; }
+/* Recommendations box (key findings): teal version of the key-takeaway box. */
+.callout-tip {
+  border: 0 !important;
+  border-left: 4px solid var(--saig-teal) !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: #eef4f5 !important;
+  box-shadow: none !important;
+  margin: 1.8rem 0 2rem;
+}
+.callout-tip .callout-header {
+  background: transparent !important;
+  font-family: "DM Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .70rem;
+  color: var(--saig-teal);
+  padding-bottom: .1rem;
+}
+.callout-tip .callout-body-container ul { margin-bottom: .2rem; }
+.callout-tip .callout-body-container li { margin-bottom: .55rem; }
+
+/* Case boxes: brand teal instead of the default blue. */
+.callout-note {
+  border: 1px solid #d5dfe1 !important;
+  border-left: 4px solid #4B9DA3 !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-shadow: none !important;
+}
+.callout-note .callout-header {
+  background: #f3f7f7 !important;
+  color: var(--saig-ocean);
+  font-weight: 600;
+}
+.callout-note .callout-icon-container { display: none; }
 
 .figure-frame {
   background: var(--saig-cream);
@@ -313,10 +346,11 @@ table caption,
 .saig-table-scroll table { margin: 0; width: 100%; }
 
 table {
-  font-size: .8rem;
-  line-height: 1.45;
+  font-size: .76rem;
+  line-height: 1.38;
   border-collapse: collapse;
 }
+table th, table td { text-align: left !important; }
 
 thead th {
   font-family: "DM Mono", monospace;
@@ -326,11 +360,12 @@ thead th {
   color: var(--saig-teal);
   border-top: 1px solid #bfcdd0 !important;
   border-bottom: 1px solid #bfcdd0 !important;
-  padding: .7rem .72rem !important;
+  padding: .5rem .55rem !important;
+  vertical-align: bottom;
 }
 
 tbody td {
-  padding: .72rem !important;
+  padding: .42rem .55rem !important;
   border-bottom: 1px solid #e8eeee !important;
   vertical-align: top;
 }
