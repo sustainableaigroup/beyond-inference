@@ -200,13 +200,13 @@ format:
 
 # About this report {#about}
 
-When generative AI went mainstream in 2022, it was widely accepted that two phases counted the most towards its environmental footprint: training, when a model learned from vast amounts of data and used significant, colocated computing power; and inference, when the model was put to work generating outputs to user queries.
+When generative AI went mainstream in 2022, it was widely accepted that two phases counted the most towards its environmental footprint: *training*, when a model learned from vast amounts of data and used significant, colocated computing power; and *inference*, when the model was put to work generating outputs to user queries.
 
 Initially, training was expected to account for a large share of energy use, but the expectation was, given the rising adoption of AI, that inference would soon dominate. Here at SAIG, four years since the launch of ChatGPT, we wanted to see how that prediction held up, what it actually takes to get an AI model ready to be deployed into the world, and how to best account for the environmental impacts of that process.
 
-End-users encounter AI through inference; what we found is that, at frontier AI providers, this can be just the tip of the iceberg. That helps explain why the energy, emissions and water figures for a single AI output can be hard to square with headlines about the scale of AI development – in fact, much of the work happens out of sight, and it goes well beyond the final training run.
+End-users encounter AI through inference; what we found is that, at frontier AI providers, this can be just the *tip of the iceberg*. That helps explain why the energy, emissions and water figures for a single AI output can be hard to square with headlines about the scale of AI development – in fact, much of the work happens out of sight, and it goes well beyond the final training run.
 
-We propose “model development” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving users and enterprises without a way to account for it.
+We propose “*model development*” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving users and enterprises without a way to account for it.
 
 This technical report reviews the existing evidence on the energy required for developing AI models – both at the level of an individual model and that of the organizations that develop them – and proposes a method for allocating that energy to outputs, even when providers don’t disclose it. 
 The report is written for organizations accounting for the footprint of their AI 
@@ -373,7 +373,7 @@ Kolibri 1.1, released 7 weeks later from a Kolibri 1 checkpoint, reports 988 MWh
 
 ::: {#fig-kolibri}
 ```{=html}
-<iframe class="report-figure" src="figures/kolibri-disclosure.html?embed" title="Kolibri and Kolibri 1.1: development energy reported on the model cards" loading="lazy" scrolling="no" style="height:600px"></iframe>
+<iframe class="report-figure" src="figures/kolibri-disclosure.html?embed" title="Kolibri: development energy reported on the model cards" loading="lazy" scrolling="no" style="height:600px"></iframe>
 ```
 
 ```{=typst}
