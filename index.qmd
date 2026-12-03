@@ -34,7 +34,7 @@ format:
       </div>
       <a class="saig-partner-badge" href="{{< meta report.partner-url >}}" target="_blank" rel="noopener noreferrer">
         <span class="saig-partner-label">With support from</span>
-        <span class="saig-partner-name">{{< meta report.partner >}}</span>
+        <img class="saig-partner-logo" src="assets/gaifa-logo.png" alt="{{< meta report.partner >}}">
       </a>
     </div>
     <h1>{{< meta report.title >}}</h1>
@@ -103,8 +103,8 @@ format:
   #block(width: 3.78in, height: 1.17in, fill: white, radius: 11pt, inset: (x: 16pt, y: 12pt))[
     #align(horizon)[
       #text(font: "DM Mono", size: 9pt, tracking: 0.8pt, fill: rgb("#4F747D"))[WITH SUPPORT FROM]
-      #v(5pt)
-      #text(font: "Inter", size: 18pt, weight: "medium", fill: rgb("#033845"))[{{< meta report.partner >}}]
+      #v(7pt)
+      #image("assets/gaifa-logo.png", height: 0.62in)
     ]
   ]
 ]

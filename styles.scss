@@ -570,15 +570,14 @@ main.content hr { border-color: var(--saig-mist); margin: 3rem 0; }
   color: var(--saig-muted-teal, #4F747D);
 }
 
-.saig-partner-name {
-  font-family: "Inter", sans-serif;
-  font-weight: 500;
-  font-size: 1.35rem;
-  line-height: 1.15;
-  color: var(--saig-ocean, #033845);
+.saig-partner-logo {
+  display: block;
+  height: 54px;
+  width: auto;
+  margin-top: .15rem;
 }
 
-.saig-partner-badge:hover .saig-partner-name { color: #B8663B; }
+.saig-partner-badge:hover { box-shadow: 0 8px 28px rgba(0,0,0,.18); }
 
 /* Placeholder for charts still to be added. */
 .chart-placeholder {
