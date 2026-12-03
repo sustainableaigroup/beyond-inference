@@ -8,7 +8,7 @@ report:
   subtitle: "Accounting for the environmental impact of AI model training and development in the absence of provider disclosure"
   authors: "By Boris Gamazaychikov and Sasha Luccioni"
   version: "BI-1226"
-  date: "3 DECEMBER 2026"
+  date: "4 DECEMBER 2026"
   pdf-file: "BI-1226.pdf"
   permalink: "https://reports.sustainableaigroup.com/beyond-inference/1226/"
   partner: "GenAI Footprint Alliance"
