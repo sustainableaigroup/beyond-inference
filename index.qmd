@@ -200,9 +200,13 @@ format:
 
 # About this report {#about}
 
-Most estimates of AI's environmental footprint count only the energy used to generate an output. They leave out the energy used to develop the model, which at frontier providers uses more computing than serving customers. Providers do not disclose development energy, so organizations reporting the footprint of their AI use have no common way to account for it.
+When generative AI went mainstream in 2022, the conventional wisdom was that two phases mattered most for its environmental footprint. First came training, when a model learned from vast amounts of data and used significant, colocated computing power. Then came inference, when the model was put to work generating outputs. Training was expected to account for a large share of energy use at first, but the prediction was that inference would soon dominate. Four years into the AI race, we wanted to see how that prediction held up, what it actually takes to get a model ready to serve, and how to best account for all of this.
 
-This research note assesses the public evidence on development energy, shows how far it can be estimated for individual models, and sets out a method for allocating it to outputs in the absence of provider disclosure. It is intended for organizations that account for the footprint of their AI use, the developers that supply AI models, policymakers, and the analysts and standard setters who develop estimation methods. Its examples emphasize image, video and audio, the focus of the GenAI Footprint Alliance, which supported this work; the method applies equally to text. [Section 10](#recommendations) sets out recommendations for each group.
+End-users encounter AI through inference. What we found is that, at frontier AI providers, this can be just the tip of the iceberg. That helps explain why the energy, emissions and water figures for a single AI output can be hard to square with headlines about the scale of AI development. Much of the work happens out of sight, and it goes well beyond the final training run. We propose “model development” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving organizations without a common way to account for it.
+
+This research note reviews the public evidence on development energy, looks at what can be estimated for individual models, and proposes a method for allocating that energy to outputs when providers don’t disclose it. 
+
+The note is written for organizations accounting for the footprint of their AI use, model developers, policymakers, analysts and standard setters. It sets out recommendations for each group in [Section 10](#recommendations).
 
 # 1. Key findings {#key-findings}
 
@@ -248,15 +252,15 @@ This research note assesses the public evidence on development energy, shows how
 -   **More evidence is becoming available.** Anthropic has published audited financial data, and Mistral is preparing a new environmental assessment. Training energy figures required under the EU AI Act remain unpublished.
 
 ::: {.callout-tip title="Recommendations" icon=false}
--   **Organizations using AI should report 2 footprints.** One covers generating the output alone. The other adds a share of model development, allocated each year in proportion to serving energy using a provider-level ratio. State the ratio used and its source.
+-   **Organizations using AI should report 2 footprints,** one covering inference alone and the other adding model development. Use a provider-level ratio to allocate development energy each year in proportion to serving energy. Report the ratio and cite its source.
 
--   **AI developers should disclose development energy alongside serving energy.** Annual figures for both, and per-output figures that either include development or are labeled inference-only, would allow customers to replace estimates with provider data.
+-   **AI developers should disclose development energy alongside serving energy.** Publish annual totals for both and indicate whether per-output figures include development or cover inference alone. Customers can then use provider data in place of estimates.
 
--   **Policymakers should require disclosure of all computing used outside serving.** Defining development by function, rather than as a list of training stages, keeps requirements valid as development methods change.
+-   **Policymakers should require disclosure of all computing necessary to create a model** and not just pre-training and inference.
 
--   **Analysts should add a development share to inference-only estimates.** At the audited 2025 ratio, this adds 1.6 times serving energy; available evidence ranges from 1.5 to 2.9.
+-   **Analysts should add a development share to inference-only estimates** to more adequately capture the full picture. Today's best available data points to a 1.6 model development ratio, while evidence ranges from 1.5 to 2.9.
 
--   **Standard setters should specify a common allocation method.** Annual allocation in proportion to serving energy, with dual reporting and an order of preference for evidence, would make footprints comparable across providers.
+-   **Standard setters should require full model life-cycle transparency** and encourage separate reporting of the two footprints.
 :::
 
 # 2. Scope of AI environmental accounting {#scope}
@@ -629,42 +633,39 @@ Kolibri 1.1's model card shows that part of this is already possible. It states 
 # 10. Recommendations {#recommendations}
 
 ::: {.callout-important title="Key takeaway" icon=false}
-Organizations should report both an inference-only and a development-inclusive footprint, with clear labels. Developers hold the data needed to replace estimates and should publish them. Rules and standards should define development as all computing not used to serve customers, so that they remain valid as development methods change.
+Organizations should report 2 clearly labeled footprints, one for inference alone and one that includes a share of model development. Developers should publish the data customers need to replace estimates with provider figures. Rules and standards should define development as all computing outside customer serving so the definition holds as development methods change.
 :::
 
 ## Organizations using AI {#organizations-using-ai}
+We recommend reporting 2 footprints for AI-generated content. The inference-only footprint covers the energy used to generate an output and can help compare efficiency across models, settings and providers. The development-inclusive footprint adds a share of model development energy within the boundary defined in [section 8](#ratio). For each development-inclusive figure, disclose any upstream development outside that boundary and state the reporting year, ratio and evidence tier used. Follow the order of preference in [section 8](#ratio).
 
-We recommend reporting 2 footprints for AI-generated content. The inference-only footprint measures serving energy per output and supports comparisons of efficiency across models, settings and providers. The development-inclusive footprint adds the allocated share of model development. It provides an estimate for reporting within the boundary defined in [section 8](#ratio); any excluded upstream development should be disclosed alongside it. Each development-inclusive figure should state the ratio, reporting year and evidence tier used, following the order of preference in [section 8](#ratio).
+Using the audited 2025 ratio, development accounts for about 62% of the estimated energy per output. It remains the larger share across the full range of ratios in [section 8](#ratio), at 60–74%. The estimate is most uncertain for outputs from specialist audio providers.
 
-At the ratios presented in [section 8](#ratio), development accounts for about 62% of any output's footprint at the audited 2025 ratio (60-74% across the full range) and will generally be the larger component. The development share for outputs from audio specialists is subject to the greatest uncertainty in this report.
+Use the same boundary when comparing providers. Before using a published per-query figure, check whether it includes development. Most published figures, including Google's, cover inference alone.
 
-Comparisons between providers require equivalent scope. A development-inclusive footprint should be compared with another development-inclusive footprint. Before using a published per-query figure, users should establish whether it includes development. Most published figures, including Google's, exclude it.
+The method allocates development energy in proportion to serving energy. Using smaller models, lowering resolutions, shortening clips or regenerating outputs less often reduces both serving energy and the development share allocated to that usage. Choosing providers that disclose development figures gives organizations stronger evidence under the criteria in [section 8](#ratio) and gives providers a reason to keep publishing those figures.
 
-Because development is allocated in proportion to serving energy, measures that reduce serving energy also reduce the development allocation. These include smaller models, lower resolutions, shorter clips and fewer regenerations. Selecting providers that disclose development figures moves an organization's estimates up the order of preference in [section 8](#ratio) and encourages further disclosure.
-
-Organizations can also request the disclosures listed in [section 9](#improvements). Providers already hold several of these inputs, including the energy documentation required by the EU AI Act and the compute breakdown underlying financial filings. Requests from large customers are among the few available means of encouraging their publication.
+Organizations can also ask for the disclosures listed in [section 9](#improvements). Providers already have some of this information, including the energy documentation they prepare under the EU AI Act and the compute breakdowns behind their financial filings. Requests from large customers are one of the few ways to encourage providers to publish it.
 
 ## AI developers and providers {#ai-developers-and-providers}
+Developers have the information missing from external estimates. Publishing it would let customers use provider data in place of the sector ratio, in line with [section 8](#ratio). Developers should report annual energy or compute separately for development and serving, with a breakdown by modality where possible. Label figures that cover inference alone. If publishing development-inclusive figures, report both versions.
 
-Developers hold most of the information that external estimates lack. Publishing it would replace the sector ratio with provider data at the top of the order of preference in [section 8](#ratio). Developers should publish the energy or compute used each year for development and for serving, by modality where possible, and should label per-output figures as inference-only or publish them both with and without development.
+Life cycle assessments should cover development in full and name the stages included. Model cards should state which stages each energy figure covers, identify inherited base models and components, and report post-training compute in GPU-hours. Kolibri 1.1's model card shows how this can be done.
 
-Life cycle assessments should cover all development, not only the final training run, and state the stages included. Model cards should report the stages covered by each energy figure, any inherited base models or components, and post-training compute in GPU-hours; Kolibri 1.1's card shows this is feasible. Developers already prepare energy documentation for regulators under the EU AI Act and could publish it, together with the grid regions where development compute runs. Until public disclosure is in place, they can supply development-inclusive figures to enterprise customers on request.
+Developers could publish the energy documentation they already prepare under the EU AI Act and identify the grid regions where their development compute runs. Until that information is public, they can provide development-inclusive figures to enterprise customers on request.
 
 ## Policymakers and regulators {#policymakers-and-regulators}
+Disclosure rules should define development by purpose and cover all computing outside customer serving. The mix of activities can change quickly. Pre-training fell from 94% to 21% of frontier development computing between early 2024 and mid-2026, as shown in [section 4](#anatomy). Some developers now train continuously on live customer interactions, and providers increasingly run their own models for research and engineering. Those internal runs can look like customer serving at the hardware level. Classifying compute by its purpose captures these activities as they emerge and gives regulators a basis for checking disclosures against company accounts.
 
-Disclosure requirements should define development by function: all computing a provider uses other than to serve customers. A fixed list of stages would quickly become outdated. Pre-training fell from 94% to 21% of frontier development computing between early 2024 and mid-2026 ([section 4](#anatomy)), and some developers now train continuously on live customer interactions. Development also increasingly consists of providers running their own models for research and engineering. At the hardware level this computing looks like serving, so only a definition by purpose captures it. A functional definition covers new activities as they emerge and can be checked against company accounts.
-
-Companies that develop AI models should report annual development and serving energy at company level, alongside the company-wide energy totals already required under the EU's Corporate Sustainability Reporting Directive and California's climate disclosure legislation. The energy documentation required under the EU AI Act should be published, at least as provider-level totals. Definitions should be reviewed regularly as development methods change.
+Companies that develop AI models should report annual energy for development and serving separately at company level, alongside the company-wide energy totals already required under the EU's Corporate Sustainability Reporting Directive and California's climate disclosure legislation. Providers should publish the energy information they prepare under the EU AI Act, at least as provider-level totals. Regulators should review the definitions as development methods change.
 
 ## Analysts and researchers {#analysts-and-researchers}
+Calculators, carbon accounting tools and other estimates that start with serving energy per output should account for a share of development energy. Where provider data are unavailable, use the audited 2025 ratio of 1.6 as the default and show how the result changes across the 1.5–2.9 range. Label each figure as inference-only or development-inclusive. For development-inclusive figures, use the ratio for the reporting year and follow the order of preference in [section 8](#ratio).
 
-Estimates that start from per-output serving energy, including those in calculators and carbon accounting tools, should add a development share. Where no provider data are available, the audited 2025 ratio of 1.6 is the recommended default, with sensitivity shown across the 1.5-2.9 range. Each figure should be labeled inference-only or development-inclusive and use the ratio for its reporting year, following the order of preference in [section 8](#ratio).
-
-The final training run should not be used as a proxy for development: at the commercial laboratories for which estimates exist, it accounts for 10-23% of development computing. Estimates for specialist image, video and audio providers should note that the ratio has not been tested for them.
+At the commercial labs for which estimates exist, the final training run accounts for 10–23% of development computing. Using it as a proxy would miss most of the work. For specialist image, video and audio providers, state that the ratio remains untested.
 
 ## Standard setters {#standard-setters}
-
-Bodies that set carbon accounting and software footprint standards, including the GHG Protocol, ISO, ITU, the Green Software Foundation and AFNOR, should treat development as a shared overhead allocated by reporting period in proportion to serving energy. Standards should require both footprints with clear labels, set an order of preference for evidence in which less disclosure never produces a lower figure, and define the treatment of inherited components: count the reuse step and leave the parent model's development with the parent.
+Bodies that set carbon accounting and software footprint standards, including the GHG Protocol, ISO, ITU, the Green Software Foundation and AFNOR, should treat development energy as a shared overhead. Allocate it within each reporting period in proportion to serving energy. Require both footprints with clear labels and rank the sources of evidence so that disclosing less can never yield a lower estimate. For inherited components, count the energy used to adapt or reuse them and keep the original development energy with the parent model.
 
 # Acknowledgments {#acknowledgments}
 
