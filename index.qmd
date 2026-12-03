@@ -3,7 +3,7 @@ pagetitle: "Beyond Inference"
 
 # TEMPLATE: update only this block for each new report.
 report:
-  type: "RESEARCH NOTE"
+  type: "TECHNICAL REPORT"
   title: "Beyond Inference"
   subtitle: "Accounting for the environmental impact of AI model training and development in the absence of provider disclosure"
   authors: "By Boris Gamazaychikov and Sasha Luccioni"
@@ -200,13 +200,18 @@ format:
 
 # About this report {#about}
 
-When generative AI went mainstream in 2022, the conventional wisdom was that two phases mattered most for its environmental footprint. First came training, when a model learned from vast amounts of data and used significant, colocated computing power. Then came inference, when the model was put to work generating outputs. Training was expected to account for a large share of energy use at first, but the prediction was that inference would soon dominate. Four years into the AI race, we wanted to see how that prediction held up, what it actually takes to get a model ready to serve, and how to best account for all of this.
+When generative AI went mainstream in 2022, it was widely accepted that two phases counted the most towards its environmental footprint: training, when a model learned from vast amounts of data and used significant, colocated computing power; and inference, when the model was put to work generating outputs to user queries.
 
-End-users encounter AI through inference. What we found is that, at frontier AI providers, this can be just the tip of the iceberg. That helps explain why the energy, emissions and water figures for a single AI output can be hard to square with headlines about the scale of AI development. Much of the work happens out of sight, and it goes well beyond the final training run. We propose “model development” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving organizations without a common way to account for it.
+Initially, training was expected to account for a large share of energy use, but the expectation was, given the rising adoption of AI, that inference would soon dominate. Here at SAIG, four years since the launch of ChatGPT, we wanted to see how that prediction held up, what it actually takes to get an AI model ready to be deployed into the world, and how to best account for the environmental impacts of that process.
 
-This research note reviews the public evidence on development energy, looks at what can be estimated for individual models, and proposes a method for allocating that energy to outputs when providers don’t disclose it. 
+End-users encounter AI through inference; what we found is that, at frontier AI providers, this can be just the tip of the iceberg. That helps explain why the energy, emissions and water figures for a single AI output can be hard to square with headlines about the scale of AI development – in fact, much of the work happens out of sight, and it goes well beyond the final training run.
 
-The note is written for organizations accounting for the footprint of their AI use, model developers, policymakers, analysts and standard setters. It sets out recommendations for each group in [Section 10](#recommendations).
+We propose “model development” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving users and enterprises without a way to account for it.
+
+This technical report reviews the existing evidence on the energy required for developing AI models – both at the level of an individual model and that of the organizations that develop them – and proposes a method for allocating that energy to outputs, even when providers don’t disclose it. 
+The report is written for organizations accounting for the footprint of their AI 
+
+The report is written for organizations accounting for the footprint of their AI use, model developers, policymakers, analysts and standard setters. It sets out recommendations for each group in [Section 10](#recommendations).
 
 # 1. Key findings {#key-findings}
 
@@ -548,7 +553,7 @@ The following 5 sources describe the division of frontier providers' compute bet
 Estimates of the development-to-serving ratio for frontier providers, by source and period. Sources as in @tbl-ratio-evidence.
 :::
 
-Anthropic's filing provides the strongest evidence. Its financial statements classify operating expenses by function. The notes state that "substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads," while research and development includes compute for "model development, research, and internal usage workloads." Subtracting serving compute expense from total compute expense therefore yields the development-to-serving breakdown. Full-year figures are audited; interim figures are unaudited.
+Anthropic's filing provides the strongest evidence. Its financial statements classify operating expenses by function. The report state that "substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads," while research and development includes compute for "model development, research, and internal usage workloads." Subtracting serving compute expense from total compute expense therefore yields the development-to-serving breakdown. Full-year figures are audited; interim figures are unaudited.
 
 Evidence for OpenAI and Anthropic spanning 2024 to September 2026 indicates a ratio of 1.5-2.9 units of development compute for each unit used to serve customers, with different periods covered by each source (@fig-ratio-evidence). The upper end comes from Anthropic's unaudited figures for the first 9 months of 2026; the audited 2025 figure of 1.6 is the most reliable single value. No full-year estimate for a frontier provider in the generative AI period is below 1.5.
 
