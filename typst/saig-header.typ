@@ -112,3 +112,4 @@
 // Wide (column-page-right) tables widen only on the web; in the PDF they keep the
 // text width. Overrides marginalia's wideblock, which Quarto uses for those divs.
 #let wideblock(side: "both", ..args, body) = body
+#show figure.caption: set align(left)
