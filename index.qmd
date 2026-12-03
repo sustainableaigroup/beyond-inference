@@ -100,12 +100,15 @@ format:
 ]
 
 #place(top + left, dx: 4.20in, dy: 0.66in)[
-  #block(width: 3.78in, height: 1.17in, fill: white, radius: 11pt, inset: (x: 16pt, y: 12pt))[
-    #align(horizon)[
-      #text(font: "DM Mono", size: 9pt, tracking: 0.8pt, fill: rgb("#4F747D"))[WITH SUPPORT FROM]
-      #v(7pt)
-      #image("assets/gaifa-logo.png", height: 0.62in)
-    ]
+  #block(width: 3.78in, height: 1.17in, fill: white, radius: 11pt, inset: (x: 16pt, y: 10pt))[
+    #grid(
+      columns: (auto, 1fr),
+      align: (left + horizon, center + horizon),
+      column-gutter: 12pt,
+      rows: (1fr),
+      [#text(font: "DM Mono", size: 8.5pt, tracking: 0.8pt, fill: rgb("#4F747D"))[WITH \ SUPPORT \ FROM]],
+      [#image("assets/gaifa-logo.png", height: 0.86in)],
+    )
   ]
 ]
 
@@ -113,7 +116,7 @@ format:
   #block(width: 7.30in)[
     #set par(justify: false, leading: 0.25em)
     #align(left)[
-      #text(font: "Inter", size: 46pt, weight: "medium",
+      #text(font: "Inter", size: 54pt, weight: "medium", tracking: -0.035em,
             hyphenate: false, fill: rgb("#023845"))[
         {{< meta report.title >}}
       ]
@@ -203,6 +206,8 @@ format:
 
 -   **The final training run captures only part of development.** Available commercial estimates put its share at **10-23% of development computing**. At leading AI laboratories, further training to improve models now uses more computing than initial training.
 
+-   **Customer-facing inference is the smaller part of frontier providers' computing.** Serving paying customers accounted for 27% of Anthropic's compute expense in the first half of 2026. Providers increasingly run their own models to build the next ones, and the value of Anthropic's internal model use grew more than 250 times between January and September 2026.
+
 ## Data gaps {#kf-data}
 
 -   **Disclosure is particularly limited for image, video and audio.** No leading commercial product in these categories publishes training compute figures. Epoch AI records computing used after initial training for just **3 of 3,628 models**, all text models.
@@ -235,7 +240,7 @@ Research subsequently expanded to inference. A 2022 study of BLOOM was the first
 
 As generative AI expanded, energy per query became the standard reporting unit. Google published per-prompt energy for Gemini in 2025, and Mistral published per-response figures for Le Chat in the same year [@elsworth2025google; @mistral2025contribution]. These measures describe the energy required to serve an output using existing infrastructure. Google's figures exclude training and model development entirely.
 
-Frontier laboratories now devote most of their compute to model development. Anthropic's S-1 filing shows that serving paying customers accounted for 27% of its compute expense in the first half of 2026 [@anthropic2026s1]. The remaining 73% primarily covered research, model development and internal use, as well as compute for the free tier. Development extends beyond a single training run to include post-training, experiments, failed runs, synthetic data generation, evaluation and safety testing. SemiAnalysis estimates that post-training alone now uses several times as much compute as pre-training at OpenAI and Anthropic [@xie2026semianalysis].
+Frontier laboratories now devote most of their compute to model development. Anthropic's S-1 filing shows that serving paying customers accounted for 27% of its compute expense in the first half of 2026 [@anthropic2026s1]. The remaining 73% primarily covered research, model development and internal use, as well as compute for the free tier. A growing share of development compute is the provider running its own models. Anthropic reports that Claude is now used in "running experiments, generating and processing training data, automating evaluations and safety audits, and writing and reviewing code" for later models, and that the value of its internal Claude usage at list prices grew more than 250 times between January and September 2026 [@anthropic2026s1a]. Customer-facing inference, the part of these companies that users see, accounts for a minority of their computing. Development extends beyond a single training run to include post-training, experiments, failed runs, synthetic data generation, evaluation and safety testing. SemiAnalysis estimates that post-training alone now uses several times as much compute as pre-training at OpenAI and Anthropic [@xie2026semianalysis].
 
 This report uses "model development" to encompass these activities. The final training run is now a small part of the overall energy requirement. An inference-only footprint for an AI-generated image, video or voice track therefore excludes most of the energy associated with making that output possible.
 
@@ -288,6 +293,7 @@ The remaining development activities are rarely covered by public disclosure.
 | Research and experiments | Smaller proxy models, ablations, hyperparameter sweeps, scaling-law runs, failed and abandoned runs, unreleased models and debugging | Never by commercial providers |
 | Data work | Filtering and processing training data, generating synthetic data and training tokenizers | Never |
 | Evaluation and safety testing | Benchmarks, human evaluation and automated red teaming | Occasional one-off figures |
+| Internal model use | The provider running its own models for research and engineering, such as coding agents, experiment management and automated evaluation; Anthropic reports about 30,000 such agents running at any one time [@favaro2026pace] | Never; Anthropic discloses only its growth in value [@anthropic2026s1a] |
 | Inherited components | Base models reused from an earlier release, larger "teacher" models used for distillation, and reused components such as text encoders | Usually excluded from the figure reported for the model that reuses them |
 : Development stages and how often their compute is disclosed. {#tbl-stages tbl-colwidths="[22,48,30]"}
 
@@ -455,7 +461,7 @@ Anthropic's filing provides the strongest evidence. Its financial statements cla
 
 Evidence for OpenAI and Anthropic spanning 2024 to September 2026 indicates a ratio of 1.5-2.9 units of development compute for each unit used to serve customers, with different periods covered by each source. The upper end comes from Anthropic's unaudited figures for the first 9 months of 2026; the audited 2025 figure of 1.6 is the most reliable single value. No full-year estimate for a frontier provider in the generative AI period is below 1.5.
 
-The sources broadly agree where their coverage overlaps. For 2025, Anthropic's filing gives a ratio of 1.64, Epoch AI's independent reconstruction gives 1.52, and SemiAnalysis gives 1.82, using different methods and measurement bases. The 2024 estimates differ more widely, at 2.35 and 1.90, but all remain above 1.5. Anthropic's ratio is lowest in 2025 and rises again in its unaudited 2026 figures, despite the company describing its operations as compute-constrained. The available evidence therefore does not indicate a declining ratio. The 2026 figure nevertheless calls for caution. Anthropic's sales and marketing expense, which includes the compute behind its free tier, rose from \$911 million in 2025 to \$6,619 million in the first 9 months of 2026, so part of what the calculation counts as development in 2026 may be free-tier serving. The ratio will be revisited when audited full-year 2026 figures are published. Annual matching means that a 2025 inventory uses evidence for 2025; subsequent evidence does not require restatement of previously reported figures.
+The sources broadly agree where their coverage overlaps. For 2025, Anthropic's filing gives a ratio of 1.64, Epoch AI's independent reconstruction gives 1.52, and SemiAnalysis gives 1.82, using different methods and measurement bases. The 2024 estimates differ more widely, at 2.35 and 1.90, but all remain above 1.5. Anthropic's ratio is lowest in 2025 and rises again in its unaudited 2026 figures, despite the company describing its operations as compute-constrained. The available evidence therefore does not indicate a declining ratio. The 2026 figure nevertheless calls for caution. Anthropic's sales and marketing expense, which includes the compute behind its free tier, rose from \$911 million in 2025 to \$6,619 million in the first 9 months of 2026, so part of what the calculation counts as development in 2026 may be free-tier serving. Growth in internal model use points the other way. Anthropic records internal usage compute under research and development, and the value of that usage grew more than 250 times between January and September 2026 [@anthropic2026s1a]. Part of the 2026 increase therefore reflects development activity. The ratio will be revisited when audited full-year 2026 figures are published. Annual matching means that a 2025 inventory uses evidence for 2025; subsequent evidence does not require restatement of previously reported figures.
 
 ## Direction of error {#direction-of-error}
 
@@ -464,7 +470,7 @@ The available evidence measures expenditure and compute capacity, whereas footpr
 | Likely to increase the energy ratio | Likely to decrease the energy ratio | Direction uncertain |
 |---|---|---|
 | Cost of revenue includes some personnel and overhead costs, so serving compute expense is slightly lower than total cost of revenue | Anthropic records free-tier compute under sales and marketing; some compute outside customer-serving cost of revenue is therefore used for serving. If all sales and marketing expense were free-tier compute, which overstates the case because it also covers marketing, channel partner and personnel costs, the ratio would fall to about 1.0 for 2025 and 0.65 for the first 9 months of 2026 | Final training runs draw close to full power [@morrison2025holistic], while research workloads typically have lower hardware utilization [@denain2026final; @you2025openai]. A unit of development expenditure may therefore correspond to more or less energy than a unit of serving expenditure |
-| Synthetic data generation and evaluation run models and may be classified as serving in workload-based estimates, understating development compute | Research and development includes internal Claude use, some of which supports staff productivity | Serving and development may use different accelerator types, with different costs per unit of energy |
+| Synthetic data generation and evaluation run models and may be classified as serving in workload-based estimates, understating development compute | Research and development includes internal Claude use. Anthropic describes its use in experiments, training data and evaluation for later models, but some supports general staff productivity | Serving and development may use different accelerator types, with different costs per unit of energy |
 |  | Unused capacity under advance compute commitments may be assigned to research and development; idle capacity draws less power | Anthropic purchased \$6.5 billion of compute under short-term commitments in the first 9 months of 2026, including \$5.0 billion in Q3, at prices it describes as "significantly more" than multi-year contracts. Concentration in one workload would overstate that workload's energy share in an expenditure-based breakdown |
 : Factors affecting the conversion from expenditure and capacity to energy. {#tbl-direction tbl-colwidths="[33,34,33]"}
 
@@ -559,7 +565,7 @@ Life cycle assessments should cover all development, not only the final training
 
 ## Policymakers and regulators {#policymakers-and-regulators}
 
-Disclosure requirements should define development by function: all computing a provider uses other than to serve customers. A fixed list of stages would quickly become outdated. Pre-training fell from 94% to 21% of frontier development computing between early 2024 and mid-2026 ([section 4](#anatomy)), and some developers now train continuously on live customer interactions. A functional definition covers new activities as they emerge and can be checked against company accounts.
+Disclosure requirements should define development by function: all computing a provider uses other than to serve customers. A fixed list of stages would quickly become outdated. Pre-training fell from 94% to 21% of frontier development computing between early 2024 and mid-2026 ([section 4](#anatomy)), and some developers now train continuously on live customer interactions. Development also increasingly consists of providers running their own models for research and engineering. At the hardware level this computing looks like serving, so only a definition by purpose captures it. A functional definition covers new activities as they emerge and can be checked against company accounts.
 
 Companies that develop AI models should report annual development and serving energy at company level, alongside the company-wide energy totals already required under the EU's Corporate Sustainability Reporting Directive and California's climate disclosure legislation. The energy documentation required under the EU AI Act should be published, at least as provider-level totals. Definitions should be reviewed regularly as development methods change.
 
