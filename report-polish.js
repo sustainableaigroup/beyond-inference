@@ -202,3 +202,11 @@
     init();
   }
 })();
+
+// Size embedded report figures to their content.
+window.addEventListener('message', (e) => {
+  if (!e.data || !e.data.saigFigure || !e.data.height) return;
+  document.querySelectorAll('iframe.report-figure').forEach((f) => {
+    if (f.contentWindow === e.source) f.style.height = e.data.height + 'px';
+  });
+});

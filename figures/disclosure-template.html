@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Disclosure Figure</title>
+<!-- Built by scripts/build_disclosure_figure.py from figures/disclosure-template.html. Do not edit the built file by hand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@500;600&display=swap">
+<style>
+/* Report figure in the CLEER dashboard style: white card on cream, ocean titles, DM Mono labels, copper controls.
+   Light only, to match the report pages it is embedded in. */
+:root {
+  color-scheme: light;
+  --cream: #F5F1E9; --white: #FFFFFF;
+  --ocean: #033845; --teal: #2B6572; --muted: #4F747D; --faint: #88A0A6;
+  --copper: #B8663B; --copper-deep: #8A4A28; --copper-tint: #FDF2E2;
+  --ink: #242424; --line: #E2DDD0; --line-2: #D8D2C4; --track: #EDEFE7;
+  --s-open: #2B6572; --s-api: #B8663B; --s-other: #A9A396;
+  --inter: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "DM Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--cream); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; padding: 16px; }
+body.embed { background: transparent; padding: 0; }
+.card { max-width: 920px; margin: 0 auto; background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px 24px 18px; display: grid; gap: 16px; position: relative; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+h1 { font: 600 20px/1.25 var(--inter); color: var(--ocean); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.meta { font: 400 11.5px/1.4 var(--mono); color: var(--muted); margin: 4px 0 0; }
+.count { font: 400 11.5px/1 var(--mono); color: var(--faint); white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { appearance: none; font: 500 13px/1 var(--sans); color: var(--copper); background: var(--white);
+  border: 1px solid var(--copper); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.seg button:hover { background: var(--copper-tint); }
+.seg button[aria-pressed="true"] { background: var(--copper); color: var(--white); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--ocean); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 11.5px/1.3 var(--mono); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.sw.bar { width: 16px; height: 8px; border-radius: 2px; }
+.legend .sep { width: 1px; height: 12px; background: var(--line-2); }
+.axis-title { font: 400 11px/1 var(--mono); color: var(--muted); letter-spacing: .02em; margin-bottom: 10px; }
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; overflow: visible; }
+.chart text { font-family: var(--mono); }
+.tip { position: absolute; pointer-events: none; z-index: 2; background: var(--white); border: 1px solid var(--line-2); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(3, 56, 69, .12); padding: 10px 12px; max-width: 280px; font: 13px/1.45 var(--sans); color: var(--ink); }
+.tip b { color: var(--ocean); font-weight: 600; }
+.tip .k { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+.tip .names { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.foot { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand img { height: 26px; width: auto; flex: none; }
+.source { font: 400 11px/1.45 var(--mono); color: var(--muted); margin: 0; max-width: 62ch; }
+.source a { color: var(--muted); }
+.actions { display: flex; gap: 8px; }
+.ghost { appearance: none; font: 400 11.5px/1 var(--mono); color: var(--ocean); background: var(--white); border: 1px solid var(--line-2);
+  border-radius: 999px; padding: 7px 12px; cursor: pointer; text-decoration: none; }
+.ghost:hover { border-color: var(--copper); color: var(--copper); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font: 12.5px/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+th { font: 500 10.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.static .controls .seg, .static .actions { display: none; }
+.static .bar-rect { transition: none !important; }
+@media (max-width: 560px) {
+  .legend .sep { display: none; }
+  .card { padding: 18px 16px 14px; border-radius: 14px; }
+  h1 { font-size: 17px; }
+  .seg button { padding: 7px 11px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: no-preference) { .bar-rect { transition: width .35s ease; } }
+</style>
+</head>
+<body>
+<figure class="card" id="card" aria-labelledby="fig-title" style="margin:0 auto">
+  <div class="head">
+    <div>
+      <h1 id="fig-title">Training information recorded for AI models, by output and release type</h1>
+      <p class="meta">Models published 2023–2026 in the Epoch AI database · multimodal models excluded</p>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Training information shown" id="metric"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div>
+    <div class="axis-title" id="axis-title"></div>
+    <div class="chart" id="chart" role="img"></div>
+  </div>
+
+  <div class="tbl" id="table" hidden></div>
+
+  <div class="foot">
+    <div class="brand">
+      <img src="__LOGO__" alt="Sustainable AI Group">
+      <p class="source">Source: Epoch AI, <a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Data on AI models</a> (CC BY 4.0), downloaded December 3, 2026. Grouping and analysis by Sustainable AI Group. Beyond Inference · BI-1226</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="ghost" id="tbl-btn" aria-expanded="false" aria-controls="table">Show data table</button>
+      <button type="button" class="ghost" id="csv-btn">Download CSV</button>
+    </div>
+  </div>
+  <div class="tip" id="tip" hidden></div>
+</figure>
+
+<script>
+(() => {
+  const DATA = __DATA__;
+  const METRICS = [
+    { key: 'c', label: 'Training compute', axis: 'Share of models with recorded training compute', verb: 'have recorded training compute' },
+    { key: 't', label: 'Training time or GPU-hours', axis: 'Share of models with recorded training time or GPU-hours', verb: 'have recorded training time or GPU-hours' },
+    { key: 'h', label: 'Training hardware', axis: 'Share of models with recorded training hardware', verb: 'have recorded training hardware' },
+    { key: 'p', label: 'Post-training compute', axis: 'Share of models with recorded post-training compute', verb: 'have recorded post-training compute' },
+  ];
+  const MODS = [['Text', 'Text'], ['Image', 'Image'], ['Video', 'Video'], ['Audio', 'Audio and speech']];
+  const RELS = [['open', 'Open weights', '--s-open'], ['api', 'API or hosted', '--s-api'], ['other', 'Unreleased or not stated', '--s-other']];
+  const relName = Object.fromEntries(RELS.map(r => [r[0], r[1]]));
+  const modName = Object.fromEntries(MODS);
+  const params = new URLSearchParams(location.search);
+  const state = { metric: METRICS.some(m => m.key === params.get('metric')) ? params.get('metric') : 'c' };
+  if (params.has('embed')) document.body.classList.add('embed');
+  if (params.has('static')) document.getElementById('card').classList.add('static');
+
+  const $ = id => document.getElementById(id);
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const pct = (k, n) => n ? Math.round(100 * k / n) : 0;
+  const fmt = n => n.toLocaleString('en-US');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v); if (text != null) e.textContent = text; return e; };
+  const M = () => METRICS.find(m => m.key === state.metric);
+  const darken = (hex, f = .58) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('');
+  const total = (mod, key) => { const g = DATA.groups.filter(d => d.mod === mod); return [g.reduce((s, d) => s + d[key], 0), g.reduce((s, d) => s + d.n, 0)]; };
+
+  $('count').textContent = `n = ${fmt(DATA.n)} models`;
+
+  function controls() {
+    const seg = $('metric'); seg.replaceChildren();
+    for (const m of METRICS) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = m.label;
+      b.setAttribute('aria-pressed', String(m.key === state.metric));
+      b.addEventListener('click', () => { state.metric = m.key; const u = new URL(location); u.searchParams.set('metric', m.key); history.replaceState(null, '', u); controls(); render(); });
+      seg.append(b);
+    }
+    const lg = $('legend'); lg.replaceChildren();
+    for (const [, name, v] of RELS) { const s = document.createElement('span'); s.innerHTML = `<i class="sw" style="background:var(${v})"></i>${name}`; lg.append(s); }
+    if (state.metric === 'c') {
+      const sep = document.createElement('i'); sep.className = 'sep'; lg.append(sep);
+      const a = document.createElement('span'); a.innerHTML = `<i class="sw bar" style="background:${darken(css('--s-open'))}"></i>Darker: stated by developer`; lg.append(a);
+    }
+    $('axis-title').textContent = M().axis + ' (%)';
+  }
+
+  function render() {
+    const m = M(), key = m.key, box = $('chart');
+    const W = Math.max(300, box.clientWidth), narrow = W < 600;
+    const labelW = narrow ? 0 : 168, valueW = narrow ? 96 : 118;
+    const barH = narrow ? 14 : 16, gap = 6, blockGap = narrow ? 18 : 16, headH = narrow ? 22 : 0, topAxis = 4;
+    const plotW = W - labelW - valueW;
+    const blockH = headH + RELS.length * barH + (RELS.length - 1) * gap;
+    const plotB = topAxis + MODS.length * blockH + (MODS.length - 1) * blockGap; const H = plotB + 20;
+    const x = v => labelW + plotW * v / 100;
+    const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    const line = css('--line'), muted = css('--muted'), ocean = css('--ocean'), track = css('--track');
+
+    for (const t of [0, 25, 50, 75, 100]) {
+      MODS.forEach((_, i) => { const yb = topAxis + i * (blockH + blockGap) + headH;
+        svg.append(el('line', { x1: x(t), x2: x(t), y1: yb - 3, y2: yb + blockH - headH + (i === MODS.length - 1 ? 7 : 3), stroke: line, 'stroke-width': 1 })); });
+      svg.append(el('text', { x: x(t), y: plotB + 17, 'text-anchor': t === 0 ? 'start' : t === 100 ? 'end' : 'middle', 'font-size': 10.5, fill: muted }, t + '%'));
+    }
+    const summary = [];
+    MODS.forEach(([mod, label], i) => {
+      const y0 = topAxis + i * (blockH + blockGap);
+      const [tk, tn] = total(mod, key);
+      if (narrow) {
+        svg.append(el('text', { x: 0, y: y0 + 12, 'font-size': 13, 'font-weight': 600, fill: ocean, style: 'font-family:var(--sans)' }, label));
+        svg.append(el('text', { x: W, y: y0 + 12, 'text-anchor': 'end', 'font-size': 10.5, fill: muted }, `all: ${pct(tk, tn)}% of ${fmt(tn)}`));
+      } else {
+        const cy = y0 + blockH / 2;
+        svg.append(el('text', { x: 0, y: cy - 3, 'font-size': 14, 'font-weight': 600, fill: ocean, style: 'font-family:var(--sans)' }, label));
+        svg.append(el('text', { x: 0, y: cy + 14, 'font-size': 10.5, fill: muted }, `all: ${pct(tk, tn)}% of ${fmt(tn)}`));
+      }
+      RELS.forEach(([rel, relLabel, colorVar], j) => {
+        const d = DATA.groups.find(g => g.mod === mod && g.rel === rel);
+        const y = y0 + headH + j * (barH + gap);
+        const color = css(colorVar);
+        const g = el('g', { tabindex: 0, role: 'listitem', 'aria-label': `${label}, ${relLabel}: ${d[key]} of ${d.n} models (${pct(d[key], d.n)}%) ${m.verb}` });
+        g.append(el('rect', { x: x(0), y, width: plotW, height: barH, rx: 4, fill: track }));
+        const w = plotW * (d.n ? d[key] / d.n : 0);
+        if (key === 'c') {
+          const wd = plotW * (d.n ? d.c_dev / d.n : 0);
+          if (w > 0) g.append(el('rect', { class: 'bar-rect', x: x(0), y, width: Math.max(w, 3), height: barH, rx: 4, fill: color }));
+          if (wd > 0) g.append(el('rect', { class: 'bar-rect', x: x(0), y, width: Math.max(wd, 3), height: barH, rx: 4, fill: darken(color) }));
+          if (wd > 0 && w > wd + 1) g.append(el('rect', { x: x(0) + wd, y, width: 1.5, height: barH, fill: css('--white') }));
+        } else if (w > 0) {
+          g.append(el('rect', { class: 'bar-rect', x: x(0), y, width: Math.max(w, 3), height: barH, rx: 4, fill: color }));
+        }
+        g.append(el('text', { x: W, y: y + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 11, fill: ocean },
+          `${pct(d[key], d.n)}%`));
+        g.append(el('text', { x: W - (narrow ? 34 : 40), y: y + barH / 2 + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: muted },
+          `${d[key]}/${d.n}`));
+        g.append(el('rect', { x: 0, y: y - gap / 2, width: W, height: barH + gap, fill: 'transparent' }));
+        g.addEventListener('pointerenter', ev => showTip(ev, d, label, relLabel));
+        g.addEventListener('pointermove', ev => moveTip(ev));
+        g.addEventListener('pointerleave', hideTip);
+        g.addEventListener('focus', ev => { showTip(ev, d, label, relLabel); const r = g.getBoundingClientRect(); placeTip(r.left + 40, r.bottom); });
+        g.addEventListener('blur', hideTip);
+        svg.append(g);
+        summary.push(`${label}, ${relLabel}: ${pct(d[key], d.n)}%`);
+      });
+    });
+    box.setAttribute('aria-label', `${m.axis}. ` + summary.join('; '));
+    box.replaceChildren(svg);
+    table();
+  }
+
+  function showTip(ev, d, label, relLabel) {
+    const m = M(), key = m.key, t = $('tip');
+    let html = `<b>${label} · ${relLabel}</b><br><span class="k">${d[key]} of ${fmt(d.n)} models (${pct(d[key], d.n)}%)</span><br>${m.verb.charAt(0).toUpperCase() + m.verb.slice(1)}`;
+    if (key === 'c' && d.c) html += `<br><span class="k">${d.c_dev} stated by developer · ${d.c - d.c_dev} calculated or estimated by Epoch AI</span>`;
+    const names = d[key + '_names'];
+    if (names && names.length) html += `<div class="names">${names.join(', ')}</div>`;
+    t.innerHTML = html; t.hidden = false; moveTip(ev);
+  }
+  function placeTip(cx, cy) {
+    const t = $('tip'), card = $('card').getBoundingClientRect();
+    let left = cx - card.left + 14, top = cy - card.top + 14;
+    if (left + t.offsetWidth > card.width - 8) left = cx - card.left - t.offsetWidth - 14;
+    t.style.left = Math.max(8, left) + 'px'; t.style.top = top + 'px';
+  }
+  function moveTip(ev) { if (ev.clientX != null) placeTip(ev.clientX, ev.clientY); }
+  function hideTip() { $('tip').hidden = true; }
+
+  function rowsFor() {
+    const key = M().key; const out = [];
+    for (const [mod, label] of MODS) for (const [rel, relLabel] of RELS) {
+      const d = DATA.groups.find(g => g.mod === mod && g.rel === rel);
+      out.push({ output: label, release: relLabel, models: d.n, recorded: d[key], share: pct(d[key], d.n), dev: key === 'c' ? d.c_dev : null });
+    }
+    return out;
+  }
+  function table() {
+    const key = M().key, rows = rowsFor();
+    $('table').innerHTML = `<table><thead><tr><th>Output</th><th>Release type</th><th>Models</th><th>With ${M().label.toLowerCase()}</th>${key === 'c' ? '<th>Stated by developer</th>' : ''}<th>Share</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${r.output}</td><td>${r.release}</td><td>${fmt(r.models)}</td><td>${r.recorded}</td>${key === 'c' ? `<td>${r.dev}</td>` : ''}<td>${r.share}%</td></tr>`).join('') + '</tbody></table>';
+  }
+  $('tbl-btn').addEventListener('click', e => {
+    const open = $('table').hidden; $('table').hidden = !open;
+    e.currentTarget.setAttribute('aria-expanded', String(open)); e.currentTarget.textContent = open ? 'Hide data table' : 'Show data table';
+  });
+  $('csv-btn').addEventListener('click', () => {
+    const lines = [['output', 'release_type', 'models', 'with_' + M().label.toLowerCase().replace(/[^a-z]+/g, '_'), ...(M().key === 'c' ? ['stated_by_developer'] : []), 'share_pct'].join(',')];
+    for (const r of rowsFor()) lines.push([r.output, r.release, r.models, r.recorded, ...(M().key === 'c' ? [r.dev] : []), r.share].map(v => /[,"]/.test(v) ? `"${v}"` : v).join(','));
+    lines.push('', '"Source: Epoch AI, Data on AI models (CC BY 4.0), downloaded December 3, 2026; models published 2023-2026; grouping by Sustainable AI Group"');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    a.download = `beyond-inference-disclosure-${M().key}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  if (params.has('embed') && window.parent !== window) {
+    const post = () => window.parent.postMessage({ saigFigure: location.pathname, height: Math.ceil(document.documentElement.scrollHeight) }, '*');
+    new ResizeObserver(post).observe(document.body); window.addEventListener('load', post);
+  }
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 60); }).observe($('chart'));
+  controls(); render();
+})();
+</script>
+</body>
+</html>

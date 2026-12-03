@@ -1,0 +1,235 @@
+{
+ "n": 1233,
+ "source": "Epoch AI, Data on AI models (CC BY 4.0), downloaded December 3, 2026",
+ "groups": [
+  {
+   "mod": "Text",
+   "rel": "open",
+   "n": 577,
+   "c": 338,
+   "c_names": [],
+   "t": 122,
+   "t_names": [],
+   "h": 249,
+   "h_names": [],
+   "p": 3,
+   "p_names": [
+    "Granite 4.1 30B",
+    "Granite 4.1 8B",
+    "Llama 3.1-405B"
+   ],
+   "c_dev": 32
+  },
+  {
+   "mod": "Text",
+   "rel": "api",
+   "n": 185,
+   "c": 28,
+   "c_names": [],
+   "t": 5,
+   "t_names": [
+    "Demist-2",
+    "Yi-Lightning",
+    "Microsoft MAI-1 (2024 unreleased)",
+    "Mistral Large",
+    "Granite 13B"
+   ],
+   "h": 23,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  },
+  {
+   "mod": "Text",
+   "rel": "other",
+   "n": 155,
+   "c": 48,
+   "c_names": [],
+   "t": 14,
+   "t_names": [],
+   "h": 51,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 8
+  },
+  {
+   "mod": "Image",
+   "rel": "open",
+   "n": 47,
+   "c": 10,
+   "c_names": [],
+   "t": 7,
+   "t_names": [],
+   "h": 16,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  },
+  {
+   "mod": "Image",
+   "rel": "api",
+   "n": 68,
+   "c": 3,
+   "c_names": [
+    "YaART",
+    "Stable Diffusion 3",
+    "ERNIE-ViLG 2.0"
+   ],
+   "t": 1,
+   "t_names": [
+    "ERNIE-ViLG 2.0"
+   ],
+   "h": 4,
+   "h_names": [
+    "Amazon Nova Canvas",
+    "Imagen 3",
+    "YaART",
+    "ERNIE-ViLG 2.0"
+   ],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 1
+  },
+  {
+   "mod": "Image",
+   "rel": "other",
+   "n": 16,
+   "c": 2,
+   "c_names": [
+    "GigaGAN",
+    "MosaicML Diffusion"
+   ],
+   "t": 2,
+   "t_names": [
+    "ControlNet (SDv2)",
+    "MosaicML Diffusion"
+   ],
+   "h": 3,
+   "h_names": [
+    "ControlNet (SDv2)",
+    "Perfusion",
+    "MosaicML Diffusion"
+   ],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  },
+  {
+   "mod": "Video",
+   "rel": "open",
+   "n": 31,
+   "c": 11,
+   "c_names": [],
+   "t": 5,
+   "t_names": [
+    "Diffusion Renderer",
+    "Cosmos-Transfer1-7B",
+    "Step-Video-T2V",
+    "Pyramid Flow",
+    "Stable Video Diffusion"
+   ],
+   "h": 14,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 1
+  },
+  {
+   "mod": "Video",
+   "rel": "api",
+   "n": 54,
+   "c": 1,
+   "c_names": [
+    "ByteDance Seaweed"
+   ],
+   "t": 0,
+   "t_names": [],
+   "h": 2,
+   "h_names": [
+    "Amazon Nova Reel",
+    "Luma Dream Machine"
+   ],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  },
+  {
+   "mod": "Video",
+   "rel": "other",
+   "n": 24,
+   "c": 4,
+   "c_names": [
+    "Seaweed-7B",
+    "VASA-1",
+    "Movie Gen Video",
+    "Genie"
+   ],
+   "t": 3,
+   "t_names": [
+    "Seaweed-7B",
+    "VASA-1",
+    "Movie Gen Video"
+   ],
+   "h": 9,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 1
+  },
+  {
+   "mod": "Audio",
+   "rel": "open",
+   "n": 17,
+   "c": 9,
+   "c_names": [],
+   "t": 6,
+   "t_names": [],
+   "h": 7,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  },
+  {
+   "mod": "Audio",
+   "rel": "api",
+   "n": 43,
+   "c": 1,
+   "c_names": [
+    "OpenAudio-S1"
+   ],
+   "t": 0,
+   "t_names": [],
+   "h": 0,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  },
+  {
+   "mod": "Audio",
+   "rel": "other",
+   "n": 16,
+   "c": 5,
+   "c_names": [
+    "Movie Gen Audio",
+    "E2 TTS",
+    "AudioLM",
+    "VALL-E X",
+    "VALL-E"
+   ],
+   "t": 1,
+   "t_names": [
+    "Movie Gen Audio"
+   ],
+   "h": 7,
+   "h_names": [],
+   "p": 0,
+   "p_names": [],
+   "c_dev": 0
+  }
+ ]
+}

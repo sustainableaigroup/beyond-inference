@@ -210,7 +210,7 @@ format:
 
 ## Data gaps {#kf-data}
 
--   **Disclosure is particularly limited for image, video and audio.** No leading commercial product in these categories publishes training compute figures. Epoch AI records computing used after initial training for just **3 of 3,628 models**, all text models.
+-   **Disclosure is particularly limited for image, video and audio.** No leading commercial product in these categories publishes training compute figures. Epoch AI records computing used after initial training for just **4 of 3,733 models**, all language models.
 
 -   **Lifetime estimates are unreliable for models with limited public information.** Providers do not disclose development energy or total lifetime outputs. Models are replaced frequently, and several releases can share the same underlying model.
 
@@ -289,7 +289,7 @@ The remaining development activities are rarely covered by public disclosure.
 |---|---|---|
 | Final pre-training run | The main training job on the full dataset | Sometimes, for open models |
 | Mid-training and context extension | Follow-on training stages that adjust the data mix or extend the context window | Rarely, and usually bundled with pre-training |
-| Post-training | Supervised fine-tuning, preference tuning and reinforcement learning (RL), including the generation of practice outputs ("rollouts") and the models used to evaluate them | Almost never: Epoch AI records post-training compute for 3 of 3,628 models [@epoch2026models] |
+| Post-training | Supervised fine-tuning, preference tuning and reinforcement learning (RL), including the generation of practice outputs ("rollouts") and the models used to evaluate them | Almost never: Epoch AI records post-training compute for 4 of 3,733 models [@epoch2026models] |
 | Research and experiments | Smaller proxy models, ablations, hyperparameter sweeps, scaling-law runs, failed and abandoned runs, unreleased models and debugging | Never by commercial providers |
 | Data work | Filtering and processing training data, generating synthetic data and training tokenizers | Never |
 | Evaluation and safety testing | Benchmarks, human evaluation and automated red teaming | Occasional one-off figures |
@@ -339,35 +339,35 @@ Complete development records show that the final run accounts for a small share 
 Public information is insufficient to estimate development energy for most commercial models, particularly image, video and audio products. Missing data should not be treated as evidence of a smaller footprint.
 :::
 
-Estimating development energy requires an assessment of the available disclosures. We analyzed Epoch AI's database of 3,628 AI models [@epoch2026models] and grouped the 1,187 models published between January 2023 and October 2026 by output modality: 892 text-only language models, 117 image models, 107 video models and 71 audio and speech models. Models tagged as multimodal were excluded from all 4 groups, removing several flagship chat models, including GPT-4o and Gemini models, from the text group. For each model, we checked whether a training compute figure was available, whether it was reported directly by the developer, and whether training time or GPU-hours were known.
+Estimating development energy requires an assessment of the available disclosures. We analyzed Epoch AI's database of 3,733 AI models, downloaded on December 3, 2026 [@epoch2026models], and grouped the 1,233 models published since January 2023 by output modality: 917 text-only language models, 131 image models, 109 video models and 76 audio and speech models. Models tagged as multimodal were excluded from all 4 groups, removing several flagship chat models, including GPT-4o and Gemini models, from the text group. For each model, we checked whether a training compute figure was available, whether it was reported directly by the developer, and whether training time or GPU-hours were known.
 
-Text models have the most extensive documentation, although coverage remains limited. Epoch AI records training compute for 45% of text models, compared with 13% of image models, 15% of video models and 21% of audio and speech models. Most figures are Epoch AI estimates based on hardware counts, training duration or model size. Direct developer disclosures cover 5% of text models and 0-2% of image, video and audio models.
+Text models have the most extensive documentation, although coverage remains limited. Epoch AI records training compute for 45% of text models, compared with 11% of image models, 15% of video models and 20% of audio and speech models. Most figures are Epoch AI estimates based on hardware counts, training duration or model size. Direct developer disclosures cover 4% of text models and 0-2% of image, video and audio models.
 
 Disclosure is more limited for closed models.
 
-::: {#fig-compute-coverage}
-[Chart to be added]{.chart-placeholder}
+::: {#fig-disclosure}
+```{=html}
+<iframe class="report-figure" src="figures/disclosure.html?embed" title="Training information recorded for AI models, by output and release type" loading="lazy" scrolling="no"></iframe>
+```
 
-Share of models with a training compute figure, by output modality and access, for models published 2023-2026. Source: Sustainable AI Group analysis of Epoch AI data.
+```{=typst}
+#image("figures/disclosure-compute.png", width: 100%)
+```
+
+Share of AI models published 2023-2026 with recorded training compute, by output and release type. The online version also shows training time or GPU-hours, training hardware and post-training compute. Source: Sustainable AI Group analysis of Epoch AI data [@epoch2026models].
 :::
 
-Training compute figures are available for 23% of closed text models, 7% of closed image and video models, and 11% of closed audio models. These groups include unreleased research models. For models available to companies through an API or hosted product, coverage falls to 16% for text, 6% for image, 3% for audio and 2% for video, representing 5 of 145 image, video and audio models. No figures are available for the most widely used commercial products, including Sora 2, Veo 3.1, Nano Banana Pro, GPT Image 2, Kling, Runway Gen-4.5, Suno v5 and Eleven v3.
+Training compute figures are available for 22% of closed text models, 6% of closed image and video models, and 10% of closed audio models. These groups include unreleased research models. For models available to companies through an API or hosted product, coverage falls to 15% for text, 4% for image, and 2% for audio and video, representing 5 of 165 image, video and audio models. No figures are available for the most widely used commercial products, including Sora 2, Veo 3.1, Nano Banana Pro, GPT Image 2, Kling, Runway Gen-4.5, Suno v5 and Eleven v3.
 
-Training time and GPU-hours, the inputs most directly related to energy, are disclosed less frequently. These are known for 16% of text models and 7-10% of image, video and audio models. Coverage for closed models falls to 6% for text and 2-4% for the other modalities.
-
-::: {#fig-time-coverage}
-[Chart to be added]{.chart-placeholder}
-
-Share of models with training time or GPU-hours known, by output modality and access, for models published 2023-2026. Source: Sustainable AI Group analysis of Epoch AI data.
-:::
+Training time and GPU-hours, the inputs most directly related to energy, are disclosed less frequently. These are known for 15% of text models and 7-9% of image, video and audio models. Coverage for closed models falls to 6% for text and 2-4% for the other modalities.
 
 Some developers disclose compute inputs. Stability AI's model card for Stable Diffusion v1, released in 2022, reports 150,000 A100 GPU-hours and 11.25 tCO2e [@stability2022sdv14]. Meta's research paper on Movie Gen, an unreleased video model, describes training on 6,144 H100 GPUs. IBM's Granite Speech reports GPU count and training duration. All 3 disclosures cover only the final training run.
 
-Post-training compute is rarely disclosed. Epoch AI records it for 3 of the 3,628 models listed: 2 IBM Granite text models and Meta's Llama 3.1 405B. No image, video or audio model has a reported figure. At frontier laboratories, where post-training now uses more compute than pre-training ([section 4](#anatomy)), the largest development component therefore has no publicly available compute figure.
+Post-training compute is rarely disclosed. Epoch AI records it for 4 of the 3,733 models listed: 2 IBM Granite text models, Meta's Llama 3.1 405B and Mistral Large 4, a multimodal language model. No image, video or audio model has a reported figure. At frontier laboratories, where post-training now uses more compute than pre-training ([section 4](#anatomy)), the largest development component therefore has no publicly available compute figure.
 
 Direct disclosure of energy or emissions is less common than disclosure of the inputs above and has declined. A 2025 study of 754 notable models found that environmental disclosure peaked in 2022, when 10% of notable models provided some environmental information. By early 2025, most notable models disclosed none [@luccioni2025omission]. The study associates this decline with the growth of commercial, closed models. The EU AI Act now requires providers of general-purpose models to document energy consumption for regulators, but this documentation is not published ([section 9](#improvements)).
 
-Final training compute can be estimated for about half of open text models and a fifth of closed text models. For the most widely used closed image, video and audio products, public information provides no basis for estimating development at model level.
+Final training compute can be estimated for more than half of open text models and a fifth of closed text models. For the most widely used closed image, video and audio products, public information provides no basis for estimating development at model level.
 
 # 6. Feasibility of footprint estimation {#feasibility}
 
@@ -384,7 +384,7 @@ The equation in [section 3](#allocation) requires development energy and lifetim
 | Final pre-training compute | Often estimable where model size and training data are disclosed. Epoch AI records compute for 45% of text models published since 2023 | Text-model estimation rules do not transfer to diffusion models, which repeat denoising over variable image sizes and frame counts. Epoch AI coverage is 13-21%; no leading commercial image, video or audio product has a figure | Partial for open models; not estimable for closed non-text models |
 | Training hardware and duration | Training time or GPU-hours are known for 16% of models | Known for 7-10% of models, primarily open research models | Partial |
 | Converting compute to energy | Standard factors cover utilization, server overhead and cooling. Final runs draw 15-85% of peak power, depending on phase [@morrison2025holistic]. RL occupies hardware beyond what operation counts imply: OLMo 3 trainer GPUs were idle about 75% of the time awaiting rollouts [@morrison2026hidden], so operation counts understate post-training GPU-hours and energy | The same factors apply; moving large image and video inputs can add GPU-hours beyond those implied by operation counts | Credible for final runs with standard assumptions; partial for post-training |
-| Post-training and RL | Recorded for 3 of 3,628 models in Epoch AI's database. Kolibri 1.1's model card is one of the few disclosures to break it out, with SFT and RL making up 52% of the release's own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026 | Preference tuning for image and audio models has very limited documentation | Not estimable per model |
+| Post-training and RL | Recorded for 4 of 3,733 models in Epoch AI's database. Kolibri 1.1's model card is one of the few disclosures to break it out, with SFT and RL making up 52% of the release's own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026 | Preference tuning for image and audio models has very limited documentation | Not estimable per model |
 | Research, experiments and failed runs | Not disclosed by commercial providers. Development-to-final-run ratios vary with scope: about 5 for OLMo 3, including experiments, failed runs and ablations; about 10 for OpenAI in 2024; and about 40 for Moshi's main model | The only complete audit, for Moshi, reports the largest multiplier | Not estimable per model; estimable as a share at provider level |
 | Evaluation, red teaming and safety testing | Occasional one-off figures, such as OpenAI's 700,000 GPU-hours | About 10% of compute for Moshi, including validation | Not estimable systematically |
 | Data work and synthetic data | Growing, and usually left out, even of careful audits. Generating synthetic data means running models, so any split of compute by workload type can count it as inference and hide it from training figures. Kolibri 1.1 is an exception: synthetic data generation was 11% of the release's own compute | Same | Not estimable |

@@ -591,3 +591,13 @@ main.content hr { border-color: var(--saig-mist); margin: 3rem 0; }
   font-size: .85rem;
   text-align: center;
 }
+
+/* Interactive report figures (iframes sized by a postMessage from the figure page) */
+iframe.report-figure {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
