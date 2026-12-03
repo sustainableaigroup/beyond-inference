@@ -8,7 +8,7 @@ Each source file becomes `figures/<name>.html` (embedded on the web page) and `f
 
 | Figure | Source file | Data |
 |---|---|---|
-| Energy per AI-generated image | `image-energy.html` | Luccioni, Jernite and Strubell (2024); ratios from section 8 |
+| Energy per GPT-4o chat session | `chat-energy.html` | Sustainable AI Group serving estimate for a typical chat session; ratios from section 8 |
 | Frontier compute split | `compute-split.html` | SemiAnalysis (Xie et al. 2026) |
 | Kolibri disclosure | `kolibri-disclosure.html` | Aleph Alpha Kolibri and Kolibri 1.1 model cards; Kolibri technical report |
 | OLMo 3 development | `olmo-development.html` | Morrison, Smith and Strubell (2026), Tables 3 and 5 |

@@ -209,7 +209,7 @@ This research note assesses the public evidence on development energy, shows how
 ```{=html}
 <div class="kf-tiles">
   <a class="kf-tile" href="#ratio"><span class="v">1.6&times;</span><span class="l">development compute for every unit used to serve customers, in Anthropic's audited 2025 accounts</span><span class="s">Section 8</span></a>
-  <a class="kf-tile" href="#allocation"><span class="v">62%</span><span class="l">of an AI-generated image's energy footprint is development, at that ratio</span><span class="s">Section 3</span></a>
+  <a class="kf-tile" href="#allocation"><span class="v">62%</span><span class="l">of an AI output's energy footprint is development, at that ratio</span><span class="s">Section 3</span></a>
   <a class="kf-tile" href="#scope"><span class="v">27%</span><span class="l">of Anthropic's compute expense served paying customers in the first half of 2026</span><span class="s">Section 2</span></a>
   <a class="kf-tile" href="#disclosure"><span class="v">4</span><span class="l">of 3,733 models in Epoch AI's database have post-training compute recorded</span><span class="s">Section 5</span></a>
 </div>
@@ -225,7 +225,7 @@ This research note assesses the public evidence on development energy, shows how
 #block(above: 8pt, below: 12pt)[
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,
   kf-tile([1.6×], [development compute for every unit used to serve customers, in Anthropic's audited 2025 accounts], rgb("#2B6572")),
-  kf-tile([62%], [of an AI-generated image's energy footprint is development, at that ratio], rgb("#B8663B")),
+  kf-tile([62%], [of an AI output's energy footprint is development, at that ratio], rgb("#B8663B")),
   kf-tile([27%], [of Anthropic's compute expense served paying customers in the first half of 2026], rgb("#4B9DA3")),
   kf-tile([4], [of 3,733 models in Epoch AI's database have post-training compute recorded], rgb("#F2A74C")),
 )]
@@ -233,7 +233,7 @@ This research note assesses the public evidence on development energy, shows how
 
 ## Energy use {#kf-energy}
 
--   **Model development can account for most of an output’s energy footprint.** Anthropic’s audited 2025 accounts imply about 1.6 units of computing used to develop models for every unit used to serve customers. Evidence for OpenAI and Anthropic from 2024 to September 2026 ranges from 1.5 to 2.9, with the upper end based on unaudited 2026 figures. In this report’s illustrative image example, development accounts for **about 62% of total energy** at the audited 2025 ratio, and 60-74% across the full range.
+-   **Model development can account for most of an output’s energy footprint.** Anthropic’s audited 2025 accounts imply about 1.6 units of computing used to develop models for every unit used to serve customers. Evidence for OpenAI and Anthropic from 2024 to September 2026 ranges from 1.5 to 2.9, with the upper end based on unaudited 2026 figures. At that ratio, development accounts for **about 62% of the energy** behind any AI output, whether a chat response, image or video, and 60-74% across the full range.
 
 -   **The final training run captures only part of development.** Available commercial estimates put its share at **10-23% of development computing**. At leading AI laboratories, further training to improve models now uses more computing than initial training.
 
@@ -300,18 +300,18 @@ The allocation depends heavily on model lifetime. Earlier studies estimated that
 
 Period matching expresses development as a ratio to serving energy. If a provider uses 1.6 kWh for model development for every 1 kWh used to serve customers in a given year, each output served that year is allocated development energy equal to 1.6 times its serving energy. This requires no assumption about model lifetime and can be checked against company-level data. [Section 8](#ratio) presents the evidence used to estimate the ratio.
 
-@fig-image-energy applies the ratio to a single generated image. Image generation averaged 2.9 Wh per image across the models tested by @luccioni2024power. At Anthropic's audited 2025 ratio of 1.6, development adds 4.6 Wh, or 62% of a 7.5 Wh total. Across the range of evidence in [section 8](#ratio), from 1.5 to 2.9, it adds 4.4-8.4 Wh, or 60-74% of the footprint. The serving estimate is based on open models measured in 2023 and is used here for illustration.
+@fig-chat-energy applies the ratio to a typical chat session with GPT-4o: a question, an answer and a follow-up or two. Sustainable AI Group's existing research estimates serving energy for such a session at 1.62 Wh, including host servers, idle capacity and data center overhead [@saig2026caiec]. At Anthropic's audited 2025 ratio of 1.6, development adds 2.6 Wh, or 62% of a 4.2 Wh total. Across the range of evidence in [section 8](#ratio), from 1.5 to 2.9, it adds 2.4-4.7 Wh, or 60-74% of the footprint. The development share depends only on the ratio, so the same percentages apply to an image, video or audio output.
 
-::: {#fig-image-energy}
+::: {#fig-chat-energy}
 ```{=html}
-<iframe class="report-figure" src="figures/image-energy.html?embed" title="Energy per AI-generated image, with and without model development" loading="lazy" scrolling="no" style="height:520px"></iframe>
+<iframe class="report-figure" src="figures/chat-energy.html?embed" title="Energy per GPT-4o chat session, with and without model development" loading="lazy" scrolling="no" style="height:520px"></iframe>
 ```
 
 ```{=typst}
-#image("figures/image-energy.png", width: 100%)
+#image("figures/chat-energy.png", width: 100%)
 ```
 
-Energy per AI-generated image with development allocated at the provider-level ratio. Serving energy from @luccioni2024power.
+Energy per typical GPT-4o chat session with development allocated at the provider-level ratio. Serving energy from Sustainable AI Group's existing research [@saig2026caiec].
 :::
 
 # 4. Anatomy of model development {#anatomy}
@@ -364,7 +364,7 @@ Kolibri 1.1, released 7 weeks later from a Kolibri 1 checkpoint, reports 988 MWh
 
 ::: {#fig-kolibri}
 ```{=html}
-<iframe class="report-figure" src="figures/kolibri-disclosure.html?embed" title="What Kolibri's reported energy covers" loading="lazy" scrolling="no" style="height:600px"></iframe>
+<iframe class="report-figure" src="figures/kolibri-disclosure.html?embed" title="Kolibri and Kolibri 1.1: development energy reported on the model cards" loading="lazy" scrolling="no" style="height:600px"></iframe>
 ```
 
 ```{=typst}
@@ -380,7 +380,7 @@ Ai2 published a complete development record for its OLMo 3 models [@morrison2026
 
 ::: {#fig-olmo}
 ```{=html}
-<iframe class="report-figure" src="figures/olmo-development.html?embed" title="OLMo 3 development record" loading="lazy" scrolling="no" style="height:600px"></iframe>
+<iframe class="report-figure" src="figures/olmo-development.html?embed" title="OLMo 3: development compute by stage" loading="lazy" scrolling="no" style="height:600px"></iframe>
 ```
 
 ```{=typst}

@@ -1,10 +1,10 @@
-@page-title: Image Energy Figure
-@source: Serving energy: <a href="https://arxiv.org/abs/2311.16863" target="_blank" rel="noopener">Luccioni, Jernite and Strubell (2024)</a>, average across image generation models measured in 2023, used for illustration. Ratios: section 8.
+@page-title: Chat Energy Figure
+@source: Serving energy: Sustainable AI Group estimate for a typical GPT-4o chat session, 1.62 Wh ± 0.34, including host servers, idle capacity and data center overhead (PUE 1.45). Ratios: section 8.
 @body
   <div class="head">
     <div>
-      <h1>Energy per AI-generated image, with and without model development</h1>
-      <p class="meta">Serving energy of 2.9 Wh per image plus development allocated with the provider-level ratio</p>
+      <h1>Energy per GPT-4o chat session, with and without model development</h1>
+      <p class="meta">Typical chat session: a question, an answer and a follow-up or two · development allocated with the provider-level ratio</p>
     </div>
   </div>
   <div class="controls">
@@ -12,13 +12,14 @@
     <label class="slider hide-static">Try a ratio <input type="range" id="ratio" min="0" max="4" step="0.1" value="2.2"><output id="ratio-out">2.2</output></label>
   </div>
   <div>
-    <div class="axis-title">Energy per image (Wh)</div>
+    <div class="axis-title">Energy per chat session (Wh)</div>
     <div class="chart" id="chart" role="img"></div>
   </div>
 @script
 (() => {
   const { el, css, $, fmt, bindTip, legend, onResize, params } = SAIG;
-  const SERVE = 2.9;
+  const SERVE = 1.62;
+  const SERVE_PARTS = 'accelerators 0.68 Wh, host servers 0.34 Wh, idle capacity 0.10 Wh, cooling and power distribution 0.50 Wh';
   const ROWS = [
     { label: 'Inference only', sub: 'serving energy alone', r: 0 },
     { label: 'Ratio 1.5', sub: 'low end of evidence', r: 1.5 },
@@ -26,20 +27,20 @@
     { label: 'Ratio 2.9', sub: 'high end of evidence', r: 2.9 },
   ];
   const state = { custom: 2.2 };
-  legend('legend', [{ label: 'Serving (generating the image)', color: css('--teal'), kind: 'bar' }, { label: 'Allocated development', color: css('--copper'), kind: 'bar' }]);
+  legend('legend', [{ label: 'Serving (generating the responses)', color: css('--teal'), kind: 'bar' }, { label: 'Allocated development', color: css('--copper'), kind: 'bar' }]);
 
   function render() {
     const box = $('chart'), W = Math.max(300, box.clientWidth), narrow = W < 600;
     const rows = params.has('static') ? ROWS : [...ROWS, { label: 'Your ratio', sub: 'set with the slider', r: state.custom, custom: true }];
     const labelW = narrow ? 0 : 178, valueW = narrow ? 0 : 150, barH = 20, gap = narrow ? 34 : 14, head = narrow ? 18 : 0, top = 2;
-    const plotW = W - labelW - valueW, max = 12.5;
+    const plotW = W - labelW - valueW, max = 7;
     const x = v => labelW + plotW * v / max;
     const rowH = head + barH;
     const plotB = top + rows.length * rowH + (rows.length - 1) * gap;
     const H = plotB + 22;
     const svg = el('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
     const line = css('--line'), muted = css('--muted'), ocean = css('--ocean');
-    for (let t = 0; t <= 12; t += 2) {
+    for (let t = 0; t <= 7; t += 1) {
       svg.append(el('line', { x1: x(t), x2: x(t), y1: 0, y2: plotB + 4, stroke: line }));
       svg.append(el('text', { x: x(t), y: plotB + 17, 'text-anchor': t === 0 ? 'start' : 'middle', 'font-size': 10.5, fill: muted }, t));
     }
@@ -48,22 +49,22 @@
       const g = el('g', { role: 'listitem' });
       if (narrow) {
         g.append(el('text', { x: 0, y: y0 + 12, class: 'sans', 'font-size': 13, 'font-weight': 600, fill: ocean }, d.label));
-        g.append(el('text', { x: W, y: y0 + 12, 'text-anchor': 'end', 'font-size': 10.5, fill: muted }, d.r ? `${fmt(total, 1)} Wh · ${Math.round(share * 100)}% dev.` : `${fmt(total, 1)} Wh`));
+        g.append(el('text', { x: W, y: y0 + 12, 'text-anchor': 'end', 'font-size': 10.5, fill: muted }, d.r ? `${fmt(total, 2)} Wh · ${Math.round(share * 100)}% dev.` : `${fmt(total, 2)} Wh`));
       } else {
         g.append(el('text', { x: 0, y: y + 8, class: 'sans', 'font-size': 13.5, 'font-weight': d.key ? 600 : 500, fill: ocean }, d.label));
         g.append(el('text', { x: 0, y: y + 22, 'font-size': 10.5, fill: muted }, d.sub));
-        g.append(el('text', { x: W, y: y + 9, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 500, fill: ocean }, `${fmt(total, 1)} Wh`));
+        g.append(el('text', { x: W, y: y + 9, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 500, fill: ocean }, `${fmt(total, 2)} Wh`));
         g.append(el('text', { x: W, y: y + 23, 'text-anchor': 'end', 'font-size': 10.5, fill: muted }, d.r ? `${Math.round(share * 100)}% development` : 'no development'));
       }
       g.append(el('rect', { x: x(0), y, width: plotW * SERVE / max, height: barH, rx: 3, fill: css('--teal') }));
       if (dev > 0) g.append(el('rect', { x: x(SERVE) + 1.5, y, width: Math.max(1, plotW * dev / max - 1.5), height: barH, rx: 3, fill: css('--copper'), 'fill-opacity': d.custom ? .55 : 1 }));
       if (d.key) g.append(el('rect', { x: x(0) - 3, y: y - 3, width: plotW * total / max + 6, height: barH + 6, rx: 5, fill: 'none', stroke: css('--ocean'), 'stroke-width': 1.2 }));
       g.append(el('rect', { x: 0, y: y0 - gap / 2, width: W, height: rowH + gap, fill: 'transparent' }));
-      bindTip(g, () => `<b>${d.label}</b>${d.r ? ` <span class="k">(${d.sub})</span>` : ''}<br><span class="k">Serving ${fmt(SERVE, 1)} Wh + development ${fmt(dev, 1)} Wh = ${fmt(total, 1)} Wh</span>` +
-        (d.r ? `<div class="n">Development is ${Math.round(share * 100)}% of the footprint: ${fmt(d.r, 1)} Wh of development for every 1 Wh of serving.</div>` : '<div class="n">What most published per-image figures report.</div>'));
+      bindTip(g, () => `<b>${d.label}</b>${d.r ? ` <span class="k">(${d.sub})</span>` : ''}<br><span class="k">Serving ${fmt(SERVE, 2)} Wh + development ${fmt(dev, 2)} Wh = ${fmt(total, 2)} Wh</span>` +
+        (d.r ? `<div class="n">Development is ${Math.round(share * 100)}% of the footprint: ${fmt(d.r, 1)} Wh of development for every 1 Wh of serving.</div>` : `<div class="n">What most published per-query figures report. Serving breakdown: ${SERVE_PARTS}; uncertainty ± 0.34 Wh.</div>`));
       svg.append(g);
     });
-    box.setAttribute('aria-label', 'Energy per image: ' + rows.map(d => `${d.label} ${fmt(SERVE * (1 + d.r), 1)} Wh`).join('; '));
+    box.setAttribute('aria-label', 'Energy per image: ' + rows.map(d => `${d.label} ${fmt(SERVE * (1 + d.r), 2)} Wh`).join('; '));
     box.replaceChildren(svg);
   }
   $('ratio').addEventListener('input', e => { state.custom = +e.target.value; $('ratio-out').textContent = fmt(state.custom, 1); render(); });

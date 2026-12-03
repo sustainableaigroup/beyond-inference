@@ -10,7 +10,7 @@ project:
     - assets/SAIGFavicon.svg
     - assets/pdf-cover-bg.png
     - figures/disclosure.html
-    - figures/image-energy.html
+    - figures/chat-energy.html
     - figures/compute-split.html
     - figures/ratio-evidence.html
     - figures/olmo-development.html
