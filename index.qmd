@@ -208,8 +208,7 @@ End-users encounter AI through inference; what we found is that, at frontier AI 
 
 We propose “*model development*” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving users and enterprises without a way to account for it.
 
-This technical report reviews the existing evidence on the energy required for developing AI models – both at the level of an individual model and that of the organizations that develop them – and proposes a method for allocating that energy to outputs, even when providers don’t disclose it. 
-The report is written for organizations accounting for the footprint of their AI 
+This technical report reviews the existing evidence on the energy required for developing AI models – both at the level of an individual model and that of the organizations that develop them – and proposes a method for allocating that energy to outputs, even when providers don’t disclose it. [CLEER](http://reports.sustainableaigroup.com/CLEER-Tech-Report), our approach to estimating the energy, carbon, and water of AI use, incorporates this model development ratio.
 
 The report is written for organizations accounting for the footprint of their AI use, model developers, policymakers, analysts and standard setters. It sets out recommendations for each group in [Section 10](#recommendations).
 
@@ -674,7 +673,7 @@ Bodies that set carbon accounting and software footprint standards, including th
 
 # Acknowledgments {#acknowledgments}
 
-This report was prepared with support from the GenAI Footprint Alliance, a Publicis Groupe initiative for the common good that quantifies and shares data on the environmental footprint of generative AI models used for content production and integrates that data into open-source tooling. The analysis and conclusions are those of Sustainable AI Group.
+This report was prepared with support from the [GenAI Footprint Alliance](https://france.publicisgroupe.com/lancement-de-lalliance-genai-footprint-par-9-grandes-entreprises-europeennes-pour-proposer-un-outil-open-source-estimant-limpact-environnemental-de-lintelligence-artificielle-generative-des-contenus/?lang=fr), a Publicis Groupe initiative for the common good that quantifies and shares data on the environmental footprint of generative AI models used for content production and integrates that data into open-source tooling. The analysis and conclusions are those of Sustainable AI Group.
 
 # Appendix A. Comparison of development attribution methods {#appendix-a}
 
