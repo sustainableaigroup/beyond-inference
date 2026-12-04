@@ -12,9 +12,9 @@ The latest version is always at <https://reports.sustainableaigroup.com/beyond-i
 
 | Version | Published | Permanent URL | DOI |
 |---|---|---|---|
-| BI-1226 | 3 December 2026 | <https://reports.sustainableaigroup.com/beyond-inference/1226/> | Pending |
+| BI-1226 | 3 December 2026 | <https://reports.sustainableaigroup.com/beyond-inference/1226/> | [10.5281/zenodo.24831801](https://doi.org/10.5281/zenodo.24831801) |
 
-Please cite the specific version you used. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/beyond-inference/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
+To cite the report in general, use the concept DOI [10.5281/zenodo.24831800](https://doi.org/10.5281/zenodo.24831800), which always resolves to the latest version. Please cite the specific version you used. Releases, PDFs and DOIs are listed under [Releases](https://github.com/sustainableaigroup/beyond-inference/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
 
 ## Related work
 

@@ -2,7 +2,7 @@
   "report": "Beyond Inference",
   "series": "BI",
   "latest": "1226",
-  "concept_doi": null,
+  "concept_doi": "10.5281/zenodo.24831800",
   "versions": [
     {
       "code": "1226",
@@ -10,7 +10,7 @@
       "date": "2026-12-03",
       "url": "/beyond-inference/1226/",
       "pdf": "/beyond-inference/1226/BI-1226.pdf",
-      "doi": null,
+      "doi": "10.5281/zenodo.24831801",
       "changelog": null
     }
   ]

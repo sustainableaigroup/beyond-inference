@@ -11,6 +11,14 @@ authors:
 version: BI-1226
 date-released: 2026-12-03
 license: CC-BY-4.0
+doi: 10.5281/zenodo.24831801
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24831801
+    description: This version (BI-1226)
+  - type: doi
+    value: 10.5281/zenodo.24831800
+    description: All versions (resolves to the latest)
 url: "https://reports.sustainableaigroup.com/beyond-inference/1226/"
 repository-code: "https://github.com/sustainableaigroup/beyond-inference"
 preferred-citation:
@@ -26,4 +34,5 @@ preferred-citation:
   year: 2026
   month: 12
   version: BI-1226
+  doi: 10.5281/zenodo.24831801
   url: "https://reports.sustainableaigroup.com/beyond-inference/1226/"

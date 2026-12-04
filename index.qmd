@@ -50,7 +50,7 @@ format:
       <p>Gamazaychikov, B., &amp; Luccioni, S. (2026).
         <em>Beyond Inference: Accounting for the environmental impact of AI model training and development in the absence of provider disclosure.</em>
         Sustainable AI Group. Version BI-1226.
-        <a href="{{< meta report.permalink >}}">{{< meta report.permalink >}}</a>
+        <a href="https://doi.org/10.5281/zenodo.24831801">https://doi.org/10.5281/zenodo.24831801</a>
       </p>
 
       <strong>BibTeX</strong>
@@ -61,6 +61,7 @@ format:
     year         = {2026},
     month        = dec,
     note         = {Version BI-1226},
+    doi          = {10.5281/zenodo.24831801},
     url          = &#123;{{< meta report.permalink >}}&#125;
   }</pre>
       <button type="button" class="saig-cite-copy"
