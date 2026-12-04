@@ -18,7 +18,15 @@ bibliography: references.bib
 lightbox: true
 
 format:
-  html: default
+  html:
+    include-in-header:
+      text: |
+        <meta property="og:title" content="Beyond Inference">
+        <meta property="og:description" content="Accounting for the environmental impact of AI model training and development in the absence of provider disclosure">
+        <meta property="og:image" content="https://github.com/sustainableaigroup/beyond-inference/blob/main/assets/social_card.png">
+        <meta property="og:url" content="https://reports.sustainableaigroup.com/beyond-inference/">
+        <meta property="og:type" content="article">
+        <meta name="twitter:card" content="summary_large_image">
   typst:
     output-file: "BI-1226.pdf"
 ---
