@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Beyond Inference</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-68292ac4af50626dcb173b325e4381f9.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-ff0c7fb2b6253a9011a46f8d983fea68.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-68292ac4af50626dcb173b325e4381f9.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-e4d6f3eccf672d363d8acd7176e235a0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-dark-ea2862abc3ac1f23bf76d9b1a5e3547b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-e4d6f3eccf672d363d8acd7176e235a0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="icon" type="image/svg+xml" href="assets/SAIGFavicon.svg">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#about" id="toc-about" class="nav-link active" data-scroll-target="#about">About this report</a></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">1. Key findings</a></li>
+  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope">2. Scope of AI environmental accounting</a></li>
+  <li><a href="#allocation" id="toc-allocation" class="nav-link" data-scroll-target="#allocation">3. Energy allocation per output</a></li>
+  <li><a href="#anatomy" id="toc-anatomy" class="nav-link" data-scroll-target="#anatomy">4. Anatomy of model development</a></li>
+  <li><a href="#disclosure" id="toc-disclosure" class="nav-link" data-scroll-target="#disclosure">5. Compute disclosure</a></li>
+  <li><a href="#feasibility" id="toc-feasibility" class="nav-link" data-scroll-target="#feasibility">6. Feasibility of footprint estimation</a></li>
+  <li><a href="#attribution" id="toc-attribution" class="nav-link" data-scroll-target="#attribution">7. Development attribution methods</a></li>
+  <li><a href="#ratio" id="toc-ratio" class="nav-link" data-scroll-target="#ratio">8. Provider-level development ratio</a></li>
+  <li><a href="#improvements" id="toc-improvements" class="nav-link" data-scroll-target="#improvements">9. Data and disclosure improvements</a></li>
+  <li><a href="#recommendations" id="toc-recommendations" class="nav-link" data-scroll-target="#recommendations">10. Recommendations</a></li>
+  <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments">Acknowledgments</a></li>
+  <li><a href="#appendix-a" id="toc-appendix-a" class="nav-link" data-scroll-target="#appendix-a">Appendix A. Comparison of development attribution methods</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Bibliography</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+
+
+
+<div id="saig-pdf-file" hidden="">BI-1226.pdf</div>
+<div class="saig-cover" style="background: #f5f1e9 url('assets/pdf-cover-bg.png') center center / cover no-repeat;">
+  <div class="saig-cover-top">
+    <div class="saig-cover-brand">
+      <div class="saig-logo-card">
+        <img src="assets/saig-logo.png" alt="Sustainable AI Group">
+      </div>
+      <a class="saig-partner-badge" href="https://france.publicisgroupe.com/lancement-de-lalliance-genai-footprint-par-9-grandes-entreprises-europeennes-pour-proposer-un-outil-open-source-estimant-limpact-environnemental-de-lintelligence-artificielle-generative-des-contenus/?lang=fr" target="_blank" rel="noopener noreferrer">
+        <span class="saig-partner-label">With support from</span>
+        <img class="saig-partner-logo" src="assets/gaifa-logo.png" alt="GenAI Footprint Alliance">
+      </a>
+    </div>
+    <h1>Beyond Inference</h1>
+    <div class="subtitle">Accounting for the environmental impact of AI model training and development in the absence of provider disclosure</div>
+    <div class="saig-kicker">TECHNICAL REPORT</div>
+
+    <a class="pdf-button saig-pdf-link" href="#" target="_blank" rel="noopener noreferrer">↓ Download PDF</a>
+  </div>
+  <details class="saig-cite">
+    <summary>Cite this report</summary>
+    <div class="saig-cite-panel">
+      <strong>Suggested citation</strong>
+      <p>Gamazaychikov, B., &amp; Luccioni, S. (2026).
+        <em>Beyond Inference: Accounting for the environmental impact of AI model training and development in the absence of provider disclosure.</em>
+        Sustainable AI Group. Version BI-1226.
+        <a href="https://reports.sustainableaigroup.com/beyond-inference/1226/">https://reports.sustainableaigroup.com/beyond-inference/1226/</a>
+      </p>
+
+      <strong>BibTeX</strong>
+      <pre id="saig-bibtex">@misc{saig2026beyondinference,
+    title        = {Beyond Inference: Accounting for the environmental impact of AI model training and development in the absence of provider disclosure},
+    author       = {Gamazaychikov, Boris and Luccioni, Sasha},
+    howpublished = {Sustainable AI Group},
+    year         = {2026},
+    month        = dec,
+    note         = {Version BI-1226},
+    url          = {https://reports.sustainableaigroup.com/beyond-inference/1226/}
+  }</pre>
+      <button type="button" class="saig-cite-copy" onclick="navigator.clipboard.writeText(document.getElementById('saig-bibtex').textContent).then(() => this.textContent = 'Copied')">
+        Copy BibTeX
+      </button>
+  </div>
+</details>
+  <div class="saig-cover-bottom">
+    <div class="saig-authors">By Boris Gamazaychikov and Sasha Luccioni</div>
+
+    <div class="saig-cover-meta-card">
+      <div class="saig-meta-item">
+        <div class="saig-meta-label">VERSION</div>
+        <div class="saig-meta-value">BI-1226</div>
+      </div>
+      <div class="saig-meta-item">
+        <div class="saig-meta-label">DATE</div>
+        <div class="saig-meta-value">4 DECEMBER 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+<section id="about" class="level1">
+<h1>About this report</h1>
+<p>When generative AI went mainstream in 2022, it was widely accepted that two phases counted the most towards its environmental footprint: <em>training</em>, when a model learned from vast amounts of data and used significant, colocated computing power; and <em>inference</em>, when the model was put to work generating outputs to user queries.</p>
+<p>Initially, training was expected to account for a large share of energy use, but the expectation was, given the rising adoption of AI, that inference would soon dominate. Here at SAIG, four years since the launch of ChatGPT, we wanted to see how that prediction held up, what it actually takes to get an AI model ready to be deployed into the world, and how to best account for the environmental impacts of that process.</p>
+<p>End-users encounter AI through inference; what we found is that, at frontier AI providers, this can be just the <em>tip of the iceberg</em>. That helps explain why the energy, emissions and water figures for a single AI output can be hard to square with headlines about the scale of AI development – in fact, much of the work happens out of sight, and it goes well beyond the final training run.</p>
+<p>We propose “<em>model development</em>” as the phrase that best describes that broader set of activities. Most footprint estimates leave out development energy, and providers don’t disclose it, leaving users and enterprises without a way to account for it.</p>
+<p>This technical report reviews the existing evidence on the energy required for developing AI models – both at the level of an individual model and that of the organizations that develop them – and proposes a method for allocating that energy to outputs, even when providers don’t disclose it. <a href="http://reports.sustainableaigroup.com/CLEER-Tech-Report">CLEER</a>, our approach to estimating the energy, carbon, and water of AI use, incorporates this model development ratio.</p>
+<p>The report is written for organizations accounting for the footprint of their AI use, model developers, policymakers, analysts and standard setters. It sets out recommendations for each group in <a href="#recommendations">Section 10</a>.</p>
+</section>
+<section id="key-findings" class="level1">
+<h1>1. Key findings</h1>
+<div class="kf-tiles">
+  <a class="kf-tile" href="#ratio"><span class="v">1.6×</span><span class="l">development compute for every unit used to serve customers, in Anthropic's audited 2025 accounts</span><span class="s">Section 8</span></a>
+  <a class="kf-tile" href="#allocation"><span class="v">62%</span><span class="l">of an AI output's energy footprint is development, at that ratio</span><span class="s">Section 3</span></a>
+  <a class="kf-tile" href="#scope"><span class="v">27%</span><span class="l">of Anthropic's compute expense served paying customers in the first half of 2026</span><span class="s">Section 2</span></a>
+  <a class="kf-tile" href="#disclosure"><span class="v">4</span><span class="l">of 3,733 models in Epoch AI's database have post-training compute recorded</span><span class="s">Section 5</span></a>
+</div>
+<section id="kf-energy" class="level2">
+<h2 class="anchored" data-anchor-id="kf-energy">Energy use</h2>
+<ul>
+<li><p><strong>Model development can account for most of an output’s energy footprint.</strong> Anthropic’s audited 2025 accounts imply about 1.6 units of computing used to develop models for every unit used to serve customers. Evidence for OpenAI and Anthropic from 2024 to September 2026 ranges from 1.5 to 2.9, with the upper end based on unaudited 2026 figures. At that ratio, development accounts for <strong>about 62% of the energy</strong> behind any AI output, whether a chat response, image or video, and 60-74% across the full range.</p></li>
+<li><p><strong>The final training run captures only part of development.</strong> Available commercial estimates put its share at <strong>10-23% of development computing</strong>. At leading AI laboratories, further training to improve models now uses more computing than initial training.</p></li>
+<li><p><strong>Customer-facing inference is the smaller part of frontier providers’ computing.</strong> Serving paying customers accounted for 27% of Anthropic’s compute expense in the first half of 2026. Providers increasingly run their own models to build the next ones, and the value of Anthropic’s internal model use grew more than 250 times between January and September 2026.</p></li>
+</ul>
+</section>
+<section id="kf-data" class="level2">
+<h2 class="anchored" data-anchor-id="kf-data">Data gaps</h2>
+<ul>
+<li><p><strong>Disclosure is particularly limited for image, video and audio.</strong> No leading commercial product in these categories publishes training compute figures. Epoch AI records computing used after initial training for just <strong>4 of 3,733 models</strong>, all language models.</p></li>
+<li><p><strong>Lifetime estimates are unreliable for models with limited public information.</strong> Providers do not disclose development energy or total lifetime outputs. Models are replaced frequently, and several releases can share the same underlying model.</p></li>
+<li><p><strong>More evidence is becoming available.</strong> Anthropic has published audited financial data, and Mistral is preparing a new environmental assessment. Training energy figures required under the EU AI Act remain unpublished.</p></li>
+</ul>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Recommendations">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Recommendations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><p><strong>Organizations using AI should report 2 footprints,</strong> one covering inference alone and the other adding model development. Use a provider-level ratio to allocate development energy each year in proportion to serving energy. Report the ratio and cite its source.</p></li>
+<li><p><strong>AI developers should disclose development energy alongside serving energy.</strong> Publish annual totals for both and indicate whether per-output figures include development or cover inference alone. Customers can then use provider data in place of estimates.</p></li>
+<li><p><strong>Policymakers should require disclosure of all computing necessary to create a model</strong> and not just pre-training and inference.</p></li>
+<li><p><strong>Analysts should add a development share to inference-only estimates</strong> to more adequately capture the full picture. Today’s best available data points to a 1.6 model development ratio, while evidence ranges from 1.5 to 2.9.</p></li>
+<li><p><strong>Standard setters should require full model life-cycle transparency</strong> and encourage separate reporting of the two footprints.</p></li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="scope" class="level1">
+<h1>2. Scope of AI environmental accounting</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An inference-only footprint measures the energy used to generate content. It excludes the energy used to develop the model, which can account for the larger share of the footprint.</p>
+</div>
+</div>
+<p>Early studies of AI’s environmental impact focused on training. Strubell and colleagues estimated emissions from training large language models in 2019 <span class="citation" data-cites="strubell2019energy">(<a href="#ref-strubell2019energy" role="doc-biblioref">Strubell et al. 2019</a>)</span>, and Patterson and colleagues at Google extended the analysis to several large models in 2021 <span class="citation" data-cites="patterson2021carbon">(<a href="#ref-patterson2021carbon" role="doc-biblioref">Patterson et al. 2021</a>)</span>. These studies measured the final training run, the large computing job that produces a released model, because published hardware counts and training durations allowed this stage to be reconstructed.</p>
+<p>Research subsequently expanded to inference. A 2022 study of BLOOM was the first attempt to estimate the broader footprint of a large language model. It covered equipment manufacturing and idle infrastructure alongside training, and included a case study of serving energy <span class="citation" data-cites="luccioni2022bloom">(<a href="#ref-luccioni2022bloom" role="doc-biblioref">Luccioni et al. 2022</a>)</span>. Company-level figures also showed the significance of inference. Meta attributed about a third of its machine learning carbon footprint to inference in 2021 <span class="citation" data-cites="wu2021sustainable">(<a href="#ref-wu2021sustainable" role="doc-biblioref"><span class="nocase">Wu et al.</span> 2021</a>)</span>. Google reported in 2022 that inference accounted for 60% of its machine learning energy and training for 40% <span class="citation" data-cites="patterson2022plateau">(<a href="#ref-patterson2022plateau" role="doc-biblioref"><span class="nocase">Patterson et al.</span> 2022</a>)</span>. <em>Power Hungry Processing</em>, published in 2024, estimated that cumulative inference energy reaches training energy after a few hundred million queries, a threshold popular products reach within weeks or months <span class="citation" data-cites="luccioni2024power">(<a href="#ref-luccioni2024power" role="doc-biblioref">Luccioni et al. 2024</a>)</span>. The company-level figures described machine learning fleets serving search, advertising and recommendation systems, before generative AI was deployed at scale.</p>
+<p>As generative AI expanded, energy per query became the standard reporting unit. Google published per-prompt energy for Gemini in 2025, and Mistral published per-response figures for Le Chat in the same year <span class="citation" data-cites="elsworth2025google mistral2025contribution">(<a href="#ref-elsworth2025google" role="doc-biblioref"><span class="nocase">Elsworth et al.</span> 2025</a>; <a href="#ref-mistral2025contribution" role="doc-biblioref">Mistral AI 2025</a>)</span>. These measures describe the energy required to serve an output using existing infrastructure. Google’s figures exclude training and model development entirely.</p>
+<p>Frontier laboratories now devote most of their compute to model development. Anthropic’s S-1 filing shows that serving paying customers accounted for 27% of its compute expense in the first half of 2026 <span class="citation" data-cites="anthropic2026s1">(<a href="#ref-anthropic2026s1" role="doc-biblioref">Anthropic, PBC 2026a</a>)</span>. The remaining 73% primarily covered research, model development and internal use, as well as compute for the free tier. A growing share of development compute is the provider running its own models. Anthropic reports that Claude is now used in “running experiments, generating and processing training data, automating evaluations and safety audits, and writing and reviewing code” for later models, and that the value of its internal Claude usage at list prices grew more than 250 times between January and September 2026 <span class="citation" data-cites="anthropic2026s1a">(<a href="#ref-anthropic2026s1a" role="doc-biblioref">Anthropic, PBC 2026b</a>)</span>. Customer-facing inference, the part of these companies that users see, accounts for a minority of their computing. Development extends beyond a single training run to include post-training, experiments, failed runs, synthetic data generation, evaluation and safety testing. SemiAnalysis estimates that post-training alone now uses several times as much compute as pre-training at OpenAI and Anthropic <span class="citation" data-cites="xie2026semianalysis">(<a href="#ref-xie2026semianalysis" role="doc-biblioref"><span class="nocase">Xie et al.</span> 2026</a>)</span>.</p>
+<p>This report uses “model development” to encompass these activities. The final training run is now a small part of the overall energy requirement. An inference-only footprint for an AI-generated image, video or voice track therefore excludes most of the energy associated with making that output possible.</p>
+</section>
+<section id="allocation" class="level1">
+<h1>3. Energy allocation per output</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A model’s development energy must be shared across the outputs it produces. Calculating that share over its lifetime requires data on development energy and total use that commercial providers generally do not disclose.</p>
+</div>
+</div>
+<p>The energy attributed to an AI output, whether a chat response, image or video clip, has 2 components. Serving energy covers the accelerators, servers and data center used to generate the output. Development energy represents an allocated share of the energy used to develop the model. Most published per-query figures report serving energy alone.</p>
+<p><strong>Energy per output = serving energy per output + (total development energy ÷ lifetime outputs)</strong></p>
+<p>The second term allocates a model’s development energy across its lifetime outputs, in the same way that factory construction costs are allocated across production. For AI models, both the numerator and denominator are usually unknown. Providers rarely disclose development energy; available figures generally cover the final training run, which typically accounts for a quarter or less of total development compute, as <a href="#anatomy">Section 4</a> shows. No provider discloses total lifetime outputs for an individual model, and this volume cannot be established until the model is retired.</p>
+<p>The allocation depends heavily on model lifetime. Earlier studies estimated that cumulative inference energy would match training energy after 200-590 million queries for the BLOOMz family <span class="citation" data-cites="luccioni2024power">(<a href="#ref-luccioni2024power" role="doc-biblioref">Luccioni et al. 2024</a>)</span> and 0.4-22 billion queries for Ai2’s OLMo models <span class="citation" data-cites="morrison2025holistic">(<a href="#ref-morrison2025holistic" role="doc-biblioref"><span class="nocase">Morrison et al.</span> 2025</a>)</span>. Popular products reach these thresholds within weeks or months. A widely used model consequently has a small development allocation per output, while a model retired after a few months has a larger allocation. A recent corporate framework illustrates this sensitivity: increasing or decreasing the assumed lifetime by a factor of 10 places training at between 5% and 83% of the model’s footprint <span class="citation" data-cites="bistline2026watershed">(<a href="#ref-bistline2026watershed" role="doc-biblioref"><span class="nocase">Bistline et al.</span> 2026</a>)</span>.</p>
+<section id="approaches-to-the-denominator" class="level2">
+<h2 class="anchored" data-anchor-id="approaches-to-the-denominator">Approaches to the denominator</h2>
+<div id="tbl-denominator" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[16,26,30,28]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-denominator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Approaches to estimating lifetime outputs.
+</figcaption>
+<div aria-describedby="tbl-denominator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 26%">
+<col style="width: 30%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>How it works</th>
+<th>Example</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forecast the lifetime</td>
+<td>Estimate the total outputs served before model retirement</td>
+<td>Academic break-even studies; some corporate frameworks</td>
+<td>External users cannot verify the forecast, which must change if a model is retired early</td>
+</tr>
+<tr class="even">
+<td>Fixed-date snapshot</td>
+<td>Assess cumulative development and use at a specified date</td>
+<td>Mistral Large 2, assessed in January 2025 after “18 months of use” <span class="citation" data-cites="mistral2025contribution">(<a href="#ref-mistral2025contribution" role="doc-biblioref">Mistral AI 2025</a>)</span>. A new assessment of 3 models covering the past 2 years is planned for publication by the end of 2026</td>
+<td>Requires updates and a separate assessment for each model</td>
+</tr>
+<tr class="odd">
+<td>Period matching</td>
+<td>Allocate a provider’s annual development energy across outputs served in the same year</td>
+<td>Sustainable AI Group’s existing research <span class="citation" data-cites="saig2026caiec">(<a href="#ref-saig2026caiec" role="doc-biblioref">Gamazaychikov et al. 2026</a>)</span></td>
+<td>Applies a common ratio to all models from a provider</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Period matching expresses development as a ratio to serving energy. If a provider uses 1.6 kWh for model development for every 1 kWh used to serve customers in a given year, each output served that year is allocated development energy equal to 1.6 times its serving energy. This requires no assumption about model lifetime and can be checked against company-level data. <a href="#ratio">Section 8</a> presents the evidence used to estimate the ratio.</p>
+<p><a href="#fig-chat-energy" class="quarto-xref">Figure&nbsp;1</a> applies the ratio to a typical chat session with GPT-4o: a question, an answer and a follow-up or two. Sustainable AI Group’s existing research estimates serving energy for such a session at 1.62 Wh, including host servers, idle capacity and data center overhead <span class="citation" data-cites="saig2026caiec">(<a href="#ref-saig2026caiec" role="doc-biblioref">Gamazaychikov et al. 2026</a>)</span>. At Anthropic’s audited 2025 ratio of 1.6, development adds 2.6 Wh, or 62% of a 4.2 Wh total. Across the range of evidence in <a href="#ratio">Section 8</a>, from 1.5 to 2.9, it adds 2.4-4.7 Wh, or 60-74% of the footprint. The development share depends only on the ratio, so the same percentages apply to an image, video or audio output.</p>
+<div id="fig-chat-energy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chat-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe class="report-figure" src="figures/chat-energy.html?embed" title="Energy per GPT-4o chat session, with and without model development" loading="lazy" scrolling="no" style="height:520px"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chat-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Energy per typical GPT-4o chat session with development allocated at the provider-level ratio. Serving energy from Sustainable AI Group’s existing research <span class="citation" data-cites="saig2026caiec">(<a href="#ref-saig2026caiec" role="doc-biblioref">Gamazaychikov et al. 2026</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="anatomy" class="level1">
+<h1>4. Anatomy of model development</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Published training figures usually cover only the final training run. The full development process also includes experiments, further training, data preparation and safety testing, which can use substantially more computing.</p>
+</div>
+</div>
+<p>The term “training” commonly refers to the final training run: the large computing job that produces the released model. Although this is the stage most often reported, it accounts for a minority of development compute. Among sources covering the full development process, its share ranges from under 4% for Kyutai’s Moshi speech model <span class="citation" data-cites="lopezrauhut2026moshi">(<a href="#ref-lopezrauhut2026moshi" role="doc-biblioref">López-Rauhut et al. 2026</a>)</span> to about two-thirds for Ai2’s earlier OLMo models <span class="citation" data-cites="morrison2025holistic">(<a href="#ref-morrison2025holistic" role="doc-biblioref"><span class="nocase">Morrison et al.</span> 2025</a>)</span>. Estimates for 3 commercial laboratories range from approximately 10% to 23%: 9.6% for OpenAI in 2024, 12.3% for Z.ai and 22.6% for MiniMax <span class="citation" data-cites="denain2026final you2025openai">(<a href="#ref-denain2026final" role="doc-biblioref">Denain and Wu 2026</a>; <a href="#ref-you2025openai" role="doc-biblioref">You 2025</a>)</span>. The OpenAI and MiniMax estimates include video models: Sora Turbo in OpenAI’s 2024 final runs and MiniMax’s Hailuo family.</p>
+<p>The remaining development activities are rarely covered by public disclosure.</p>
+<div id="tbl-stages" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,48,30]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Development stages and how often their compute is disclosed.
+</figcaption>
+<div aria-describedby="tbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 48%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Development stage</th>
+<th>What it includes</th>
+<th>How often it is disclosed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Final pre-training run</td>
+<td>The main training job on the full dataset</td>
+<td>Sometimes, for open models</td>
+</tr>
+<tr class="even">
+<td>Mid-training and context extension</td>
+<td>Follow-on training stages that adjust the data mix or extend the context window</td>
+<td>Rarely, and usually bundled with pre-training</td>
+</tr>
+<tr class="odd">
+<td>Post-training</td>
+<td>Supervised fine-tuning, preference tuning and reinforcement learning (RL), including the generation of practice outputs (“rollouts”) and the models used to evaluate them</td>
+<td>Almost never: Epoch AI records post-training compute for 4 of 3,733 models <span class="citation" data-cites="epoch2026models">(<a href="#ref-epoch2026models" role="doc-biblioref">Epoch AI 2026</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Research and experiments</td>
+<td>Smaller proxy models, ablations, hyperparameter sweeps, scaling-law runs, failed and abandoned runs, unreleased models and debugging</td>
+<td>Never by commercial providers</td>
+</tr>
+<tr class="odd">
+<td>Data work</td>
+<td>Filtering and processing training data, generating synthetic data and training tokenizers</td>
+<td>Never</td>
+</tr>
+<tr class="even">
+<td>Evaluation and safety testing</td>
+<td>Benchmarks, human evaluation and automated red teaming</td>
+<td>Occasional one-off figures</td>
+</tr>
+<tr class="odd">
+<td>Internal model use</td>
+<td>The provider running its own models for research and engineering, such as coding agents, experiment management and automated evaluation; Anthropic reports about 30,000 such agents running at any one time <span class="citation" data-cites="favaro2026pace">(<a href="#ref-favaro2026pace" role="doc-biblioref">Favaro and Wright 2026</a>)</span></td>
+<td>Never; Anthropic discloses only its growth in value <span class="citation" data-cites="anthropic2026s1a">(<a href="#ref-anthropic2026s1a" role="doc-biblioref">Anthropic, PBC 2026b</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Inherited components</td>
+<td>Base models reused from an earlier release, larger “teacher” models used for distillation, and reused components such as text encoders</td>
+<td>Usually excluded from the figure reported for the model that reuses them</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="trends-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="trends-over-time">Trends over time</h2>
+<p>At frontier laboratories, development activities beyond pre-training have grown fastest (<a href="#fig-compute-split" class="quarto-xref">Figure&nbsp;2</a>). SemiAnalysis estimates that pre-training accounted for 94% of OpenAI and Anthropic’s combined development compute in early 2024 and 21% by mid-2026, while post-training and RL rose from about 4% of total compute to 50%, with 55% projected by the end of 2026 <span class="citation" data-cites="xie2026semianalysis">(<a href="#ref-xie2026semianalysis" role="doc-biblioref"><span class="nocase">Xie et al.</span> 2026</a>)</span>. The analysts describe post-training as “a major vector for model scaling.” A pre-training figure therefore now captures about a fifth or less of these laboratories’ model development compute.</p>
+<div id="fig-compute-split" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-compute-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe class="report-figure" src="figures/compute-split.html?embed" title="How frontier laboratories divide their compute" loading="lazy" scrolling="no" style="height:440px"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-compute-split-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Shares of OpenAI and Anthropic’s combined compute capacity, early 2024 and mid-2026. Source: <span class="citation" data-cites="xie2026semianalysis"><span class="nocase">Xie et al.</span> (<a href="#ref-xie2026semianalysis" role="doc-biblioref">2026</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The shift is consistent with laboratories getting more of each release from new rounds of post-training on an existing base model than from new pre-training runs. Aleph Alpha’s Kolibri 1.1 shows the pattern at a smaller laboratory: it adds about 12% training energy on top of the Kolibri 1 base model. Releases are also becoming more frequent. Anthropic’s S-1 filing states that model versions released in the 6 months ended September 30, 2026 accounted for over 80% of its revenue in the quarter ended on that date <span class="citation" data-cites="anthropic2026s1">(<a href="#ref-anthropic2026s1" role="doc-biblioref">Anthropic, PBC 2026a</a>)</span>.</p>
+<p>The following examples show how development extends beyond the final training run and why published figures often capture only part of its energy use.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Scope of Kolibri's disclosure">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope of Kolibri’s disclosure
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Aleph Alpha’s model card for Kolibri reports 950 MWh for pre-training, mid-training and long-context extension <span class="citation" data-cites="alephalpha2026kolibricard alephalpha2026kolibrireport">(<a href="#ref-alephalpha2026kolibricard" role="doc-biblioref">Aleph Alpha 2026c</a>, <a href="#ref-alephalpha2026kolibrireport" role="doc-biblioref">2026d</a>)</span>. It excludes fine-tuning, RL, idle time and the proxy and ablation runs used to choose the training recipe. The technical report shows that RL setups tested before the final run used compute equal to 37% of that run, before any experiments it does not tabulate.</p>
+<p>Kolibri 1.1, released 7 weeks later from a Kolibri 1 checkpoint, reports 988 MWh: 882 MWh inherited from Kolibri 1 and 106 MWh for its own training, which this time includes fine-tuning and RL <span class="citation" data-cites="alephalpha2026kolibri11card alephalpha2026kolibri11blog">(<a href="#ref-alephalpha2026kolibri11card" role="doc-biblioref">Aleph Alpha 2026b</a>, <a href="#ref-alephalpha2026kolibri11blog" role="doc-biblioref">2026a</a>)</span>. Ablation runs and idle time are still excluded (<a href="#fig-kolibri" class="quarto-xref">Figure&nbsp;3</a>).</p>
+</div>
+</div>
+<div id="fig-kolibri" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kolibri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe class="report-figure" src="figures/kolibri-disclosure.html?embed" title="Kolibri: development energy reported on the model cards" loading="lazy" scrolling="no" style="height:600px"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kolibri-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Energy reported on the Kolibri and Kolibri 1.1 model cards, and Kolibri 1.1’s own training compute by stage. Sources: Aleph Alpha <span class="citation" data-cites="alephalpha2026kolibricard alephalpha2026kolibri11card alephalpha2026kolibrireport">(<a href="#ref-alephalpha2026kolibricard" role="doc-biblioref">Aleph Alpha 2026c</a>, <a href="#ref-alephalpha2026kolibri11card" role="doc-biblioref">2026b</a>, <a href="#ref-alephalpha2026kolibrireport" role="doc-biblioref">2026d</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="OLMo 3 development record">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>OLMo 3 development record
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ai2 published a complete development record for its OLMo 3 models <span class="citation" data-cites="morrison2026hidden">(<a href="#ref-morrison2026hidden" role="doc-biblioref">Morrison et al. 2026</a>)</span>. Experiments, failed runs and ablations accounted for 82% of 8.34M GPU-hours. The authors estimate that reporting final runs alone would understate the impact by a factor of about 5. Post-training the reasoning variant used 17 times as much energy as post-training the standard variant, with RL rollout generation accounting for 87% of that energy. Total development energy was approximately 12.3 GWh (<a href="#fig-olmo" class="quarto-xref">Figure&nbsp;4</a>).</p>
+</div>
+</div>
+<div id="fig-olmo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-olmo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe class="report-figure" src="figures/olmo-development.html?embed" title="OLMo 3: development compute by stage" loading="lazy" scrolling="no" style="height:600px"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-olmo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: OLMo 3 GPU-hours by development stage, divided between final runs and experiments, failed runs and ablations. Source: <span class="citation" data-cites="morrison2026hidden">Morrison et al. (<a href="#ref-morrison2026hidden" role="doc-biblioref">2026</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Moshi: complete development record for a speech model">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Moshi: complete development record for a speech model
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Moshi is a 7B-parameter speech model developed by Kyutai, a Paris-based laboratory. Independent researchers used Kyutai’s training logs to document compute across the full research and development process <span class="citation" data-cites="lopezrauhut2026moshi">(<a href="#ref-lopezrauhut2026moshi" role="doc-biblioref">López-Rauhut et al. 2026</a>)</span>. Development used 3.26M GPU-hours and 5 GWh, resulting in 319 tCO2e. The final training run accounted for under 4% of compute. The authors estimate that total development for the main model required about 40 times the compute of the final run that would normally be reported. The 1,479 failed runs accounted for 11% of compute, while evaluation and validation together accounted for about 10%.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Red teaming for GPT-5.6 Sol">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Red teaming for GPT-5.6 Sol
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>OpenAI reported more than 700,000 A100-equivalent GPU-hours of automated red teaming for GPT-5.6 Sol <span class="citation" data-cites="openai2026sol">(<a href="#ref-openai2026sol" role="doc-biblioref">OpenAI 2026</a>)</span>. At the A100’s rated power of 400 W, 700,000 GPU-hours corresponds to about 280 MWh of accelerator energy. Applying the server-overhead and data center cooling adjustments used in Sustainable AI Group’s existing research increases this estimate by a combined factor of approximately 2.18, to about 610 MWh. This corresponds to roughly 250 tCO2e.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> This single safety activity represents close to two-thirds of Kolibri’s reported energy for pre-training, mid-training and context extension combined.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Inherited components in Llama 3.3 and Granite Speech">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Inherited components in Llama 3.3 and Granite Speech
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Meta’s model card for Llama 3.3 70B reports 7.0M GPU-hours, the same as its parent model, Llama 3.1 70B, and a headline 11,390 tCO2e that equals the total for the entire Llama 3.1 family of 3 models <span class="citation" data-cites="meta2024llama33card meta2024llama31card">(<a href="#ref-meta2024llama33card" role="doc-biblioref">Meta 2024b</a>, <a href="#ref-meta2024llama31card" role="doc-biblioref">2024a</a>)</span>. The post-training that produced version 3.3 is not reported separately. IBM’s Granite Speech 5.0 reports 40 days on 8 H100 GPUs, about 7,700 GPU-hours or 5 MWh of accelerator energy, for its speech encoder and adapters <span class="citation" data-cites="ibm2026granitespeech">(<a href="#ref-ibm2026granitespeech" role="doc-biblioref">IBM 2026</a>)</span>. The figure excludes the Granite 4.0 1B language model it builds on. Image and video models similarly reuse existing text encoders.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled" title="Continuous training in Cursor Composer 2">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Continuous training in Cursor Composer 2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cursor developed its Composer 2 coding model from an open base model provided by another developer. According to Cursor, the base model accounts for about a quarter of the final model’s compute, with Cursor’s own training accounting for the remainder <span class="citation" data-cites="robinson2026composer">(<a href="#ref-robinson2026composer" role="doc-biblioref">Robinson 2026</a>)</span>. Cursor also trains Composer using live customer interactions, through a method it calls real-time reinforcement learning, and states that it can release an improved version “as often as every five hours” <span class="citation" data-cites="jackson2026realtime">(<a href="#ref-jackson2026realtime" role="doc-biblioref">Jackson et al. 2026</a>)</span>. Development and serving therefore occur concurrently.</p>
+</div>
+</div>
+</div>
+<p>Complete development records show that the final run accounts for a small share of development compute. Post-training is now the largest component at frontier laboratories. For non-text models, component reuse means that a model’s reported footprint may also exclude development of the models on which it depends.</p>
+</section>
+</section>
+<section id="disclosure" class="level1">
+<h1>5. Compute disclosure</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Public information is insufficient to estimate development energy for most commercial models, particularly image, video and audio products. Missing data should not be treated as evidence of a smaller footprint.</p>
+</div>
+</div>
+<p>Estimating development energy requires an assessment of the available disclosures. We analyzed Epoch AI’s database of 3,733 AI models, downloaded on December 3, 2026 <span class="citation" data-cites="epoch2026models">(<a href="#ref-epoch2026models" role="doc-biblioref">Epoch AI 2026</a>)</span>, and grouped the 1,233 models published since January 2023 by output modality: 917 text-only language models, 131 image models, 109 video models and 76 audio and speech models. Models tagged as multimodal were excluded from all 4 groups, removing several flagship chat models, including GPT-4o and Gemini models, from the text group. For each model, we checked whether a training compute figure was available, whether it was reported directly by the developer, and whether training time or GPU-hours were known.</p>
+<p>Text models have the most extensive documentation, although coverage remains limited. Epoch AI records training compute for 45% of text models, compared with 11% of image models, 15% of video models and 20% of audio and speech models. Most figures are Epoch AI estimates based on hardware counts, training duration or model size. Direct developer disclosures cover 4% of text models and 0-2% of image, video and audio models.</p>
+<p>Disclosure is more limited for closed models (<a href="#fig-disclosure" class="quarto-xref">Figure&nbsp;5</a>).</p>
+<div id="fig-disclosure" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-disclosure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe class="report-figure" src="figures/disclosure.html?embed" title="Training information recorded for AI models, by output and release type" loading="lazy" scrolling="no"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-disclosure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Share of AI models published 2023-2026 with recorded training compute, by output and release type. The online version also shows training time or GPU-hours, training hardware and post-training compute. Source: Sustainable AI Group analysis of Epoch AI data <span class="citation" data-cites="epoch2026models">(<a href="#ref-epoch2026models" role="doc-biblioref">Epoch AI 2026</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Training compute figures are available for 22% of closed text models, 6% of closed image and video models, and 10% of closed audio models. These groups include unreleased research models. For models available to companies through an API or hosted product, coverage falls to 15% for text, 4% for image, and 2% for audio and video, representing 5 of 165 image, video and audio models. No figures are available for the most widely used commercial products, including Sora 2, Veo 3.1, Nano Banana Pro, GPT Image 2, Kling, Runway Gen-4.5, Suno v5 and Eleven v3.</p>
+<p>Training time and GPU-hours, the inputs most directly related to energy, are disclosed less frequently. These are known for 15% of text models and 7-9% of image, video and audio models. Coverage for closed models falls to 6% for text and 2-4% for the other modalities.</p>
+<p>Some developers disclose compute inputs. Stability AI’s model card for Stable Diffusion v1, released in 2022, reports 150,000 A100 GPU-hours and 11.25 tCO2e <span class="citation" data-cites="stability2022sdv14">(<a href="#ref-stability2022sdv14" role="doc-biblioref">Stability AI and CompVis 2022</a>)</span>. Meta’s research paper on Movie Gen, an unreleased video model, describes training on 6,144 H100 GPUs. IBM’s Granite Speech reports GPU count and training duration. All 3 disclosures cover only the final training run.</p>
+<p>Post-training compute is rarely disclosed. Epoch AI records it for 4 of the 3,733 models listed: 2 IBM Granite text models, Meta’s Llama 3.1 405B and Mistral Large 4, a multimodal language model. No image, video or audio model has a reported figure. At frontier laboratories, where post-training now uses more compute than pre-training (<a href="#anatomy">Section 4</a>), the largest development component therefore has no publicly available compute figure.</p>
+<p>Direct disclosure of energy or emissions is less common than disclosure of the inputs above and has declined. A 2025 study of 754 notable models found that environmental disclosure peaked in 2022, when 10% of notable models provided some environmental information. By early 2025, most notable models disclosed none <span class="citation" data-cites="luccioni2025omission">(<a href="#ref-luccioni2025omission" role="doc-biblioref"><span class="nocase">Luccioni et al.</span> 2025</a>)</span>. The study associates this decline with the growth of commercial, closed models. The EU AI Act now requires providers of general-purpose models to document energy consumption for regulators, but this documentation is not published (<a href="#improvements">Section 9</a>).</p>
+<p>Final training compute can be estimated for more than half of open text models and a fifth of closed text models. For the most widely used closed image, video and audio products, public information provides no basis for estimating development at model level.</p>
+</section>
+<section id="feasibility" class="level1">
+<h1>6. Feasibility of footprint estimation</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A complete development footprint generally cannot be estimated reliably for an individual commercial model. Available evidence provides a stronger basis for estimating development across a provider’s operations and allocating it to outputs.</p>
+</div>
+</div>
+<p>The equation in <a href="#allocation">Section 3</a> requires development energy and lifetime output volumes for each model. The following tables assess these inputs against the public evidence. <span class="v-yes">Credible</span> indicates that an input can be estimated defensibly from public information; <span class="v-partial">partial</span> indicates that estimates are possible only for some models or require substantial assumptions; and <span class="v-no">not estimable</span> indicates that no defensible basis currently exists at individual model level.</p>
+<section id="development-energy" class="level2">
+<h2 class="anchored" data-anchor-id="development-energy">Development energy</h2>
+<div id="tbl-development-inputs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,30,30,22]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-development-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Development energy inputs assessed against public evidence.
+</figcaption>
+<div aria-describedby="tbl-development-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Text models</th>
+<th>Image, video and audio models</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Final pre-training compute</td>
+<td>Often estimable where model size and training data are disclosed. Epoch AI records compute for 45% of text models published since 2023</td>
+<td>Text-model estimation rules do not transfer to diffusion models, which repeat denoising over variable image sizes and frame counts. Epoch AI coverage is 11-20%; no leading commercial image, video or audio product has a figure</td>
+<td><span class="v-partial">Partial</span> for open models; <span class="v-no">not estimable</span> for closed non-text models</td>
+</tr>
+<tr class="even">
+<td>Training hardware and duration</td>
+<td>Training time or GPU-hours are known for 15% of models</td>
+<td>Known for 7-9% of models, primarily open research models</td>
+<td><span class="v-partial">Partial</span></td>
+</tr>
+<tr class="odd">
+<td>Converting compute to energy</td>
+<td>Standard factors cover utilization, server overhead and cooling. Final runs draw 15-85% of peak power, depending on phase <span class="citation" data-cites="morrison2025holistic">(<a href="#ref-morrison2025holistic" role="doc-biblioref"><span class="nocase">Morrison et al.</span> 2025</a>)</span>. RL occupies hardware beyond what operation counts imply: OLMo 3 trainer GPUs were idle about 75% of the time awaiting rollouts <span class="citation" data-cites="morrison2026hidden">(<a href="#ref-morrison2026hidden" role="doc-biblioref">Morrison et al. 2026</a>)</span>, so operation counts understate post-training GPU-hours and energy</td>
+<td>The same factors apply; moving large image and video inputs can add GPU-hours beyond those implied by operation counts</td>
+<td><span class="v-yes">Credible</span> for final runs with standard assumptions; <span class="v-partial">partial</span> for post-training</td>
+</tr>
+<tr class="even">
+<td>Post-training and RL</td>
+<td>Recorded for 4 of 3,733 models in Epoch AI’s database. Kolibri 1.1’s model card is one of the few disclosures to break it out, with fine-tuning and RL making up 52% of the release’s own compute. Ranges from about 4% of pre-training compute (Kolibri) to about 4× pre-training at the frontier labs by mid-2026</td>
+<td>Preference tuning for image and audio models has very limited documentation</td>
+<td><span class="v-no">Not estimable</span> per model</td>
+</tr>
+<tr class="odd">
+<td>Research, experiments and failed runs</td>
+<td>Not disclosed by commercial providers. Development-to-final-run ratios vary with scope: about 5 for OLMo 3, including experiments, failed runs and ablations; about 10 for OpenAI in 2024; and about 40 for Moshi’s main model</td>
+<td>The only complete audit, for Moshi, reports the largest multiplier</td>
+<td><span class="v-no">Not estimable</span> per model; estimable as a share at provider level</td>
+</tr>
+<tr class="even">
+<td>Evaluation, red teaming and safety testing</td>
+<td>Occasional one-off figures, such as OpenAI’s 700,000 GPU-hours</td>
+<td>About 10% of compute for Moshi, including validation</td>
+<td><span class="v-no">Not estimable</span> systematically</td>
+</tr>
+<tr class="odd">
+<td>Data work and synthetic data</td>
+<td>Growing, and usually left out, even of careful audits. Generating synthetic data means running models, so any split of compute by workload type can count it as inference and hide it from training figures. Kolibri 1.1 is an exception: synthetic data generation was 11% of the release’s own compute</td>
+<td>Same</td>
+<td><span class="v-no">Not estimable</span></td>
+</tr>
+<tr class="even">
+<td>Inherited components</td>
+<td>Base models reused across releases; distillation from larger teacher models. Kolibri 1.1 reports its inherited energy (882 MWh) and its own (106 MWh) separately, while Llama 3.3’s card reports a whole family’s total under one model</td>
+<td>A central issue: Granite Speech’s figure excludes its language model, and image and video models reuse text encoders</td>
+<td><span class="v-partial">Partial</span> for open models; <span class="v-no">not estimable</span> for closed. Rule: count the reuse step, leave the parent’s development with the parent</td>
+</tr>
+<tr class="odd">
+<td>Location of development compute</td>
+<td>Rarely disclosed; laboratories move workloads between regions as capacity permits</td>
+<td>Same as text models</td>
+<td><span class="v-no">Not estimable</span>; use the serving region or provider average</td>
+</tr>
+<tr class="even">
+<td>Hardware manufacturing</td>
+<td>Standard per-kWh factors apply</td>
+<td>Same as text models</td>
+<td><span class="v-yes">Credible</span> with standard assumptions</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="lifetime-outputs" class="level2">
+<h2 class="anchored" data-anchor-id="lifetime-outputs">Lifetime outputs</h2>
+<div id="tbl-lifetime-inputs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,53,25]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lifetime-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Lifetime output inputs assessed against public evidence.
+</figcaption>
+<div aria-describedby="tbl-lifetime-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 53%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What is known</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model lifetime</td>
+<td>Known retrospectively from deprecation dates, unknown in advance. Releases are frequent: over 80% of Anthropic’s Q3 2026 revenue came from models released in the preceding 6 months <span class="citation" data-cites="anthropic2026s1">(<a href="#ref-anthropic2026s1" role="doc-biblioref">Anthropic, PBC 2026a</a>)</span>. Cursor can deploy new Composer versions as often as every 5 hours <span class="citation" data-cites="jackson2026realtime">(<a href="#ref-jackson2026realtime" role="doc-biblioref">Jackson et al. 2026</a>)</span></td>
+<td><span class="v-partial">Partial</span> in hindsight; <span class="v-no">not estimable</span> in advance</td>
+</tr>
+<tr class="even">
+<td>Total outputs over that lifetime</td>
+<td>Never disclosed per model. Providers publish company-wide usage milestones at most</td>
+<td><span class="v-no">Not estimable</span></td>
+</tr>
+<tr class="odd">
+<td>Sharing across a model family</td>
+<td>One development effort supports a flagship, faster or distilled variants (such as Veo 3 and Veo 3 Fast), and later releases sharing a base. Their respective development shares are unknown</td>
+<td><span class="v-no">Not estimable</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="provider-level-quantities" class="level2">
+<h2 class="anchored" data-anchor-id="provider-level-quantities">Provider-level quantities</h2>
+<div id="tbl-provider-inputs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,55,20]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-provider-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Provider-level inputs assessed against public evidence.
+</figcaption>
+<div aria-describedby="tbl-provider-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 55%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What is known</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Split of compute between development and serving</td>
+<td>Anthropic’s S-1/A covers 2024, 2025 and the first 9 months of 2026. Independent estimates from SemiAnalysis and Epoch AI differ by about 20% or less where coverage overlaps</td>
+<td><span class="v-yes">Credible</span></td>
+</tr>
+<tr class="even">
+<td>Serving energy per output</td>
+<td>Measurable for open models and estimable for closed models through benchmarking, including image and video generation</td>
+<td><span class="v-yes">Credible</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Beyond the final training run of open text models, few inputs to the model-level equation can be estimated for closed models. The evidence gap is largest for image, video and audio. At provider level, 2 inputs can be estimated defensibly: the allocation of compute between development and serving, and serving energy per output. <a href="#attribution">Section 7</a> compares attribution approaches using these inputs.</p>
+</section>
+</section>
+<section id="attribution" class="level1">
+<h1>7. Development attribution methods</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Annual allocation at provider level is the most practical default with current data because it avoids forecasting model lifetimes. Its main limitation is that models from the same provider receive a common development ratio, regardless of their individual development requirements.</p>
+</div>
+</div>
+<p>The following 4 approaches are in use or have been proposed.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div id="tbl-approaches" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,35,45]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-approaches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Development attribution approaches.
+</figcaption>
+<div aria-describedby="tbl-approaches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 35%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>How it works</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. Inference only</td>
+<td>Report serving energy only</td>
+<td>Google’s per-prompt figures for Gemini, which exclude training and model development <span class="citation" data-cites="elsworth2025google">(<a href="#ref-elsworth2025google" role="doc-biblioref"><span class="nocase">Elsworth et al.</span> 2025</a>)</span>; the AI Energy Score <span class="citation" data-cites="aienergyscore">(<a href="#ref-aienergyscore" role="doc-biblioref">AI Energy Score 2025</a>)</span>; most per-query estimates</td>
+</tr>
+<tr class="even">
+<td>B. Model lifetime</td>
+<td>Divide a model’s development footprint by its forecast lifetime outputs</td>
+<td>Academic break-even studies; a corporate framework allocating a default training figure across assumed lifetime tokens <span class="citation" data-cites="bistline2026watershed">(<a href="#ref-bistline2026watershed" role="doc-biblioref"><span class="nocase">Bistline et al.</span> 2026</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>C. Fixed-date snapshot</td>
+<td>Assess a model’s development and use at a specified date</td>
+<td>Mistral Large 2 <span class="citation" data-cites="mistral2025contribution">(<a href="#ref-mistral2025contribution" role="doc-biblioref">Mistral AI 2025</a>)</span></td>
+</tr>
+<tr class="even">
+<td>D. Provider-level ratio</td>
+<td>Allocate annual provider development energy across that year’s outputs in proportion to serving energy</td>
+<td>Sustainable AI Group’s existing research <span class="citation" data-cites="saig2026caiec">(<a href="#ref-saig2026caiec" role="doc-biblioref">Gamazaychikov et al. 2026</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Approach D is the only approach that covers the full development process, applies to closed models and all modalities, and can be verified without forecasts. It also reflects frontier providers’ management of compute. Anthropic’s S-1 describes compute as “a single, fungible pool” deployed “as a single, shared resource across all workloads,” with planning and assessment conducted “on a total basis rather than by individual workload” <span class="citation" data-cites="anthropic2026s1">(<a href="#ref-anthropic2026s1" role="doc-biblioref">Anthropic, PBC 2026a</a>)</span>. Where a provider does not track development costs by model, external analysts lack a defensible basis for doing so.</p>
+<p>Approach D does not distinguish development intensity between models. A heavily trained model with few users receives the same ratio as a widely used model from the same provider. We accept this limitation to obtain a defensible estimate with the evidence currently available. Provider disclosures can reduce the limitation: credible snapshots under approach C, or verified development and serving energy, should replace the sector ratio where available. Approach B remains useful for research and open models with complete development records, such as OLMo and Moshi. Approach A provides a valid inference-only footprint and should always be reported alongside the development-inclusive figure.</p>
+</section>
+<section id="ratio" class="level1">
+<h1>8. Provider-level development ratio</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Allocate a provider’s annual development energy across outputs in proportion to the energy used to generate them. The proposed ratio relies on computing and financial data as substitutes for measured energy, and its application to specialist image, video and audio providers remains untested.</p>
+</div>
+</div>
+<section id="ratio-overview" class="level2">
+<h2 class="anchored" data-anchor-id="ratio-overview">Overview</h2>
+<p>The annual development ratio is the compute used by a provider for model development divided by the compute used for serving. Each output served that year is assigned its serving energy plus development energy equal to its serving energy multiplied by the ratio. A ratio of 1.6 therefore allocates 1.6 Wh of development for every 1 Wh used to generate an image.</p>
+<p>The ratio encompasses all compute outside serving, including pre-training, post-training, research, failed runs, synthetic data generation, evaluation and red teaming. It avoids the model-level boundary questions in <a href="#anatomy">Section 4</a>, including the assignment of experiments to individual models and the allocation of base-model development across releases.</p>
+</section>
+<section id="existing-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="existing-evidence">Existing evidence</h2>
+<p>The following 5 sources describe the division of frontier providers’ compute between development and serving. The first is an audited provider filing; the remaining sources provide independent estimates.</p>
+<div id="tbl-ratio-evidence" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,42,22,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ratio-evidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Evidence on the division of frontier providers’ compute between development and serving.
+</figcaption>
+<div aria-describedby="tbl-ratio-evidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 42%">
+<col style="width: 22%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Basis</th>
+<th>Period</th>
+<th>Development-to-serving ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anthropic S-1/A <span class="citation" data-cites="anthropic2026s1a">(<a href="#ref-anthropic2026s1a" role="doc-biblioref">Anthropic, PBC 2026b</a>)</span></td>
+<td>Total compute and infrastructure expense less compute included in customer-serving cost of revenue</td>
+<td>2024 / 2025 / first 9 months of 2026</td>
+<td>2.35 / 1.64 / 2.91</td>
+</tr>
+<tr class="even">
+<td>SemiAnalysis <span class="citation" data-cites="xie2026semianalysis">(<a href="#ref-xie2026semianalysis" role="doc-biblioref"><span class="nocase">Xie et al.</span> 2026</a>)</span></td>
+<td>Modeled share of combined OpenAI and Anthropic compute capacity</td>
+<td>2024 / 2025 / first half of 2026; simple averages of quarterly shares</td>
+<td>1.90 / 1.82 / 1.82</td>
+</tr>
+<tr class="odd">
+<td>Epoch AI <span class="citation" data-cites="denain2026final you2025openai">(<a href="#ref-denain2026final" role="doc-biblioref">Denain and Wu 2026</a>; <a href="#ref-you2025openai" role="doc-biblioref">You 2025</a>)</span></td>
+<td>OpenAI compute spending: about $5 billion for research and development and $2 billion for inference</td>
+<td>2024</td>
+<td>about 2.5</td>
+</tr>
+<tr class="even">
+<td>Epoch AI <span class="citation" data-cites="emberson2026spending">(<a href="#ref-emberson2026spending" role="doc-biblioref">Emberson and Edelman 2026</a>)</span></td>
+<td>Anthropic compute spending estimated from press reports, divided into research and development and other compute</td>
+<td>2025</td>
+<td>1.52</td>
+</tr>
+<tr class="odd">
+<td>Google <span class="citation" data-cites="patterson2022plateau">(<a href="#ref-patterson2022plateau" role="doc-biblioref"><span class="nocase">Patterson et al.</span> 2022</a>)</span></td>
+<td>Machine learning fleet energy before generative AI: 60% inference and 40% training</td>
+<td>2019-2021</td>
+<td>0.67; training only, for a fleet including search and advertising</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-ratio-evidence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ratio-evidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe class="report-figure" src="figures/ratio-evidence.html?embed" title="Development compute per unit of serving compute at frontier providers" loading="lazy" scrolling="no" style="height:560px"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ratio-evidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Estimates of the development-to-serving ratio for frontier providers, by source and period. Sources as in <a href="#tbl-ratio-evidence" class="quarto-xref">Table&nbsp;7</a>.
+</figcaption>
+</figure>
+</div>
+<p>Anthropic’s filing provides the strongest evidence. Its financial statements classify operating expenses by function. The report state that “substantially all of cost of revenue consists of compute and infrastructure costs associated with customer-serving workloads,” while research and development includes compute for “model development, research, and internal usage workloads.” Subtracting serving compute expense from total compute expense therefore yields the development-to-serving breakdown. Full-year figures are audited; interim figures are unaudited.</p>
+<p>Evidence for OpenAI and Anthropic spanning 2024 to September 2026 indicates a ratio of 1.5-2.9 units of development compute for each unit used to serve customers, with different periods covered by each source (<a href="#fig-ratio-evidence" class="quarto-xref">Figure&nbsp;6</a>). The upper end comes from Anthropic’s unaudited figures for the first 9 months of 2026; the audited 2025 figure of 1.6 is the most reliable single value. No full-year estimate for a frontier provider in the generative AI period is below 1.5.</p>
+<p>The sources broadly agree where their coverage overlaps. For 2025, Anthropic’s filing gives a ratio of 1.64, Epoch AI’s independent reconstruction gives 1.52, and SemiAnalysis gives 1.82, using different methods and measurement bases. The 2024 estimates differ more widely, at 2.35 and 1.90, but all remain above 1.5. Anthropic’s ratio is lowest in 2025 and rises again in its unaudited 2026 figures, despite the company describing its operations as compute-constrained. The available evidence therefore does not indicate a declining ratio. The 2026 figure nevertheless calls for caution. Anthropic’s sales and marketing expense, which includes the compute behind its free tier, rose from $911 million in 2025 to $6,619 million in the first 9 months of 2026, so part of what the calculation counts as development in 2026 may be free-tier serving. Growth in internal model use points the other way. Anthropic records internal usage compute under research and development, and the value of that usage grew more than 250 times between January and September 2026 <span class="citation" data-cites="anthropic2026s1a">(<a href="#ref-anthropic2026s1a" role="doc-biblioref">Anthropic, PBC 2026b</a>)</span>. Part of the 2026 increase therefore reflects development activity. The ratio will be revisited when audited full-year 2026 figures are published. Annual matching means that a 2025 inventory uses evidence for 2025; subsequent evidence does not require restatement of previously reported figures.</p>
+</section>
+<section id="direction-of-error" class="level2">
+<h2 class="anchored" data-anchor-id="direction-of-error">Direction of error</h2>
+<p>The available evidence measures expenditure and compute capacity, whereas footprint estimates require energy. The relationship between these measures is affected by several factors with differing implications for the ratio.</p>
+<div id="tbl-direction" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[33,34,33]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-direction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Factors affecting the conversion from expenditure and capacity to energy.
+</figcaption>
+<div aria-describedby="tbl-direction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 34%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Likely to increase the energy ratio</th>
+<th>Likely to decrease the energy ratio</th>
+<th>Direction uncertain</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cost of revenue includes some personnel and overhead costs, so serving compute expense is slightly lower than total cost of revenue</td>
+<td>Anthropic records free-tier compute under sales and marketing; some compute outside customer-serving cost of revenue is therefore used for serving. If all sales and marketing expense were free-tier compute, which overstates the case because it also covers marketing, channel partner and personnel costs, the ratio would fall to about 1.0 for 2025 and 0.65 for the first 9 months of 2026</td>
+<td>Final training runs draw close to full power <span class="citation" data-cites="morrison2025holistic">(<a href="#ref-morrison2025holistic" role="doc-biblioref"><span class="nocase">Morrison et al.</span> 2025</a>)</span>, while research workloads typically have lower hardware utilization <span class="citation" data-cites="denain2026final you2025openai">(<a href="#ref-denain2026final" role="doc-biblioref">Denain and Wu 2026</a>; <a href="#ref-you2025openai" role="doc-biblioref">You 2025</a>)</span>. A unit of development expenditure may therefore correspond to more or less energy than a unit of serving expenditure</td>
+</tr>
+<tr class="even">
+<td>Synthetic data generation and evaluation run models and may be classified as serving in workload-based estimates, understating development compute</td>
+<td>Research and development includes internal Claude use. Anthropic describes its use in experiments, training data and evaluation for later models, but some supports general staff productivity</td>
+<td>Serving and development may use different accelerator types, with different costs per unit of energy</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Unused capacity under advance compute commitments may be assigned to research and development; idle capacity draws less power</td>
+<td>Anthropic purchased $6.5 billion of compute under short-term commitments in the first 9 months of 2026, including $5.0 billion in Q3, at prices it describes as “significantly more” than multi-year contracts. Concentration in one workload would overstate that workload’s energy share in an expenditure-based breakdown</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Public data do not allow these effects to be quantified separately, and some partly offset others. The strongest available indication of an approximate balance is that the audited first-party ratio for 2025 lies between the 2 independent estimates, despite their different measurement bases.</p>
+</section>
+<section id="ratio-scope" class="level2">
+<h2 class="anchored" data-anchor-id="ratio-scope">Scope</h2>
+<p>The evidence covers OpenAI and Anthropic, 2 frontier providers serving large output volumes. We apply the same ratio to comparable frontier providers, including Google for Gemini, for which no comparable breakdown is published. Laboratories with limited serving activity, or whose models derive much of their performance from distillation, allocate compute differently. For example, Kolibri’s final RL run used about 4% of its pre-training GPU-hours. The recommended ratio is not intended for these laboratories.</p>
+<p>Google’s company-wide machine learning figures cover search and advertising alongside Gemini. Its earlier 60:40 breakdown is therefore retained only as historical context. For models served by a third party, such as an open image model on a hosting platform, the host’s ratio applies. The original developer’s development is excluded because the customer has no relationship with that developer. Where published training figures are available, this excluded amount should be estimated and disclosed. Cursor’s Composer 2 illustrates the issue: Cursor’s own training represents about three-quarters of model compute, so its ratio captures most development. The base model’s contribution, equivalent to about a third of Cursor’s own training, remains excluded.</p>
+</section>
+<section id="allocation-across-modalities" class="level2">
+<h2 class="anchored" data-anchor-id="allocation-across-modalities">Allocation across modalities</h2>
+<p>Development is allocated across a provider’s outputs in proportion to serving energy. This provides a physical basis, which carbon accounting favors over financial allocation, and is the only measure available on a consistent basis across all modalities. Output counts are unsuitable because a video and a chat response are not comparable units.</p>
+<p>An image or video is consequently allocated more development energy per output than a text response. This is a physical allocation of shared overhead and does not trace the development activities that caused each output. For a single large multimodal model, such tracing is not possible because image, video and text capabilities share the same development process.</p>
+<p>Application to specialist providers requires a separate qualification: the ratio is derived from providers whose development is predominantly text-based. We recommend using the same default ratio while identifying its application to each specialist category as untested:</p>
+<div id="tbl-specialists" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,22,60]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-specialists-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Application of the default ratio to specialist providers.
+</figcaption>
+<div aria-describedby="tbl-specialists-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Provider type</th>
+<th>Examples</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Video specialists</td>
+<td>Runway, Kling, Luma</td>
+<td>Untested. Video development is compute-intensive because each sample spans many frames. Meta’s Movie Gen used about 1.7 × 10²⁴ operations, below the largest text models</td>
+</tr>
+<tr class="even">
+<td>Image specialists</td>
+<td>Midjourney, Black Forest Labs</td>
+<td>Untested</td>
+</tr>
+<tr class="odd">
+<td>Audio specialists</td>
+<td>ElevenLabs, Suno</td>
+<td>Untested and subject to the greatest uncertainty. Audio models with disclosed figures used much less training compute than large text models, so the ratio may overstate development</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="order-of-preference" class="level2">
+<h2 class="anchored" data-anchor-id="order-of-preference">Order of preference</h2>
+<p>Use the highest available evidence tier for the provider and reporting year.</p>
+<ol type="1">
+<li><p>Provider-verified development and serving energy for the year.</p></li>
+<li><p>A provider life cycle assessment covering the period, such as Mistral’s.</p></li>
+<li><p>A provider’s financial breakdown of serving and development compute, such as Anthropic’s S-1.</p></li>
+<li><p>The sector ratio from the evidence above.</p></li>
+</ol>
+<p>Less disclosure must never result in a lower assigned ratio.</p>
+</section>
+</section>
+<section id="improvements" class="level1">
+<h1>9. Data and disclosure improvements</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Better estimates require providers to publish annual energy use for development and serving, stating which activities are included and where they occur. Financial filings and regulatory reporting can improve the evidence, but important gaps remain.</p>
+</div>
+</div>
+<p>The recommended ratio is based on one provider filing and a small number of independent estimates. Several forthcoming sources could strengthen this evidence.</p>
+<p>Financial filings are likely to provide the earliest updates. Anthropic’s S-1 is the first from a US frontier laboratory; after listing, quarterly and annual reports will provide regular updates. OpenAI has filed a confidential draft registration, but its chief executive has stated that it will not go public in 2026 <span class="citation" data-cites="bellan2026openai ma2026altman">(<a href="#ref-bellan2026openai" role="doc-biblioref">Bellan 2026</a>; <a href="#ref-ma2026altman" role="doc-biblioref">Ma 2026</a>)</span>. MiniMax and Z.ai, 2 Chinese laboratories, disclosed research and development compute in their Hong Kong listing documents, enabling Epoch AI to estimate the shares attributable to final training runs <span class="citation" data-cites="denain2026final you2025openai">(<a href="#ref-denain2026final" role="doc-biblioref">Denain and Wu 2026</a>; <a href="#ref-you2025openai" role="doc-biblioref">You 2025</a>)</span>. Further filings will broaden provider coverage in the evidence base.</p>
+<p>Anthropic’s S-1 identifies California’s climate disclosure legislation, the EU’s Corporate Sustainability Reporting Directive and the UK’s Streamlined Energy and Carbon Reporting framework among its climate disclosure obligations <span class="citation" data-cites="anthropic2026s1 sb253">(<a href="#ref-anthropic2026s1" role="doc-biblioref">Anthropic, PBC 2026a</a>; <a href="#ref-sb253" role="doc-biblioref">California State Legislature 2023</a>)</span>. These frameworks require company-wide energy and emissions totals, without model-level figures. Combining company-wide energy with a financial breakdown of serving and development could provide the first energy-based ratio.</p>
+<p>The EU AI Act already requires training energy documentation. Providers of general-purpose AI models placed on the EU market must document known or estimated model energy consumption. Obligations have applied since August 2025, with enforcement from August 2026; models placed on the market before August 2025 have until August 2027 to comply <span class="citation" data-cites="euaiact2024 eugpaicode2025">(<a href="#ref-euaiact2024" role="doc-biblioref">European Union 2024</a>; <a href="#ref-eugpaicode2025" role="doc-biblioref">European Commission 2025</a>)</span>. Documentation is supplied to the EU AI Office and national authorities on request. It is neither published nor included in the information provided to companies building on the model. Public disclosure of energy consumption and the development stages covered would address much of the evidence gap in <a href="#disclosure">Section 5</a>.</p>
+<p>At model level, Mistral is preparing a life cycle assessment of 3 models covering the past 2 years, targeted for publication by the end of 2026. Independent audits of open development efforts, including OLMo 3 and Moshi, document the composition of development and provide the only check on activity beyond the final run <span class="citation" data-cites="morrison2026hidden lopezrauhut2026moshi">(<a href="#ref-morrison2026hidden" role="doc-biblioref">Morrison et al. 2026</a>; <a href="#ref-lopezrauhut2026moshi" role="doc-biblioref">López-Rauhut et al. 2026</a>)</span>. Comparable audits for an image or video model would address the largest gap in the current evidence.</p>
+<p>Reliable development-inclusive footprints require providers to publish 4 types of information:</p>
+<ol type="1">
+<li><p>Annual compute or energy used for development and serving, ideally by modality.</p></li>
+<li><p>Post-training and RL compute in GPU-hours, because operation counts understate the energy used to generate rollouts.</p></li>
+<li><p>The development stages covered by each model card’s reported figure, and any inherited base models or components.</p></li>
+<li><p>The location of development compute, or at least the grid regions in which it operates.</p></li>
+</ol>
+<p>Kolibri 1.1’s model card shows that part of this is already possible. It states which development stages its energy figure covers, and it separates the energy inherited from its base model from the energy of its own training <span class="citation" data-cites="alephalpha2026kolibri11card">(<a href="#ref-alephalpha2026kolibri11card" role="doc-biblioref">Aleph Alpha 2026b</a>)</span>.</p>
+</section>
+<section id="recommendations" class="level1">
+<h1>10. Recommendations</h1>
+<div class="callout callout-style-default callout-important no-icon callout-titled" title="Key takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Key takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Organizations should report 2 clearly labeled footprints, one for inference alone and one that includes a share of model development. Developers should publish the data customers need to replace estimates with provider figures. Rules and standards should define development as all computing outside customer serving so the definition holds as development methods change.</p>
+</div>
+</div>
+<section id="organizations-using-ai" class="level2">
+<h2 class="anchored" data-anchor-id="organizations-using-ai">Organizations using AI</h2>
+<p>We recommend reporting 2 footprints for AI-generated content. The inference-only footprint covers the energy used to generate an output and can help compare efficiency across models, settings and providers. The development-inclusive footprint adds a share of model development energy within the boundary defined in <a href="#ratio">Section 8</a>. For each development-inclusive figure, disclose any upstream development outside that boundary and state the reporting year, ratio and evidence tier used. Follow the order of preference in <a href="#ratio">Section 8</a>.</p>
+<p>Using the audited 2025 ratio, development accounts for about 62% of the estimated energy per output. It remains the larger share across the full range of ratios in <a href="#ratio">Section 8</a>, at 60–74%. The estimate is most uncertain for outputs from specialist audio providers.</p>
+<p>Use the same boundary when comparing providers. Before using a published per-query figure, check whether it includes development. Most published figures, including Google’s, cover inference alone.</p>
+<p>The method allocates development energy in proportion to serving energy. Using smaller models, lowering resolutions, shortening clips or regenerating outputs less often reduces both serving energy and the development share allocated to that usage. Choosing providers that disclose development figures gives organizations stronger evidence under the criteria in <a href="#ratio">Section 8</a> and gives providers a reason to keep publishing those figures.</p>
+<p>Organizations can also ask for the disclosures listed in <a href="#improvements">Section 9</a>. Providers already have some of this information, including the energy documentation they prepare under the EU AI Act and the compute breakdowns behind their financial filings. Requests from large customers are one of the few ways to encourage providers to publish it.</p>
+</section>
+<section id="ai-developers-and-providers" class="level2">
+<h2 class="anchored" data-anchor-id="ai-developers-and-providers">AI developers and providers</h2>
+<p>Developers have the information missing from external estimates. Publishing it would let customers use provider data in place of the sector ratio, in line with <a href="#ratio">Section 8</a>. Developers should report annual energy or compute separately for development and serving, with a breakdown by modality where possible. Label figures that cover inference alone. If publishing development-inclusive figures, report both versions.</p>
+<p>Life cycle assessments should cover development in full and name the stages included. Model cards should state which stages each energy figure covers, identify inherited base models and components, and report post-training compute in GPU-hours. Kolibri 1.1’s model card shows how this can be done.</p>
+<p>Developers could publish the energy documentation they already prepare under the EU AI Act and identify the grid regions where their development compute runs. Until that information is public, they can provide development-inclusive figures to enterprise customers on request.</p>
+</section>
+<section id="policymakers-and-regulators" class="level2">
+<h2 class="anchored" data-anchor-id="policymakers-and-regulators">Policymakers and regulators</h2>
+<p>Disclosure rules should define development by purpose and cover all computing outside customer serving. The mix of activities can change quickly. Pre-training fell from 94% to 21% of frontier development computing between early 2024 and mid-2026, as shown in <a href="#anatomy">Section 4</a>. Some developers now train continuously on live customer interactions, and providers increasingly run their own models for research and engineering. Those internal runs can look like customer serving at the hardware level. Classifying compute by its purpose captures these activities as they emerge and gives regulators a basis for checking disclosures against company accounts.</p>
+<p>Companies that develop AI models should report annual energy for development and serving separately at company level, alongside the company-wide energy totals already required under the EU’s Corporate Sustainability Reporting Directive and California’s climate disclosure legislation. Providers should publish the energy information they prepare under the EU AI Act, at least as provider-level totals. Regulators should review the definitions as development methods change.</p>
+</section>
+<section id="analysts-and-researchers" class="level2">
+<h2 class="anchored" data-anchor-id="analysts-and-researchers">Analysts and researchers</h2>
+<p>Calculators, carbon accounting tools and other estimates that start with serving energy per output should account for a share of development energy. Where provider data are unavailable, use the audited 2025 ratio of 1.6 as the default and show how the result changes across the 1.5–2.9 range. Label each figure as inference-only or development-inclusive. For development-inclusive figures, use the ratio for the reporting year and follow the order of preference in <a href="#ratio">Section 8</a>.</p>
+<p>At the commercial labs for which estimates exist, the final training run accounts for 10–23% of development computing. Using it as a proxy would miss most of the work. For specialist image, video and audio providers, state that the ratio remains untested.</p>
+</section>
+<section id="standard-setters" class="level2">
+<h2 class="anchored" data-anchor-id="standard-setters">Standard setters</h2>
+<p>Bodies that set carbon accounting and software footprint standards, including the GHG Protocol, ISO, ITU, the Green Software Foundation and AFNOR, should treat development energy as a shared overhead. Allocate it within each reporting period in proportion to serving energy. Require both footprints with clear labels and rank the sources of evidence so that disclosing less can never yield a lower estimate. For inherited components, count the energy used to adapt or reuse them and keep the original development energy with the parent model.</p>
+</section>
+</section>
+<section id="acknowledgments" class="level1">
+<h1>Acknowledgments</h1>
+<p>This report was prepared with support from the <a href="https://france.publicisgroupe.com/lancement-de-lalliance-genai-footprint-par-9-grandes-entreprises-europeennes-pour-proposer-un-outil-open-source-estimant-limpact-environnemental-de-lintelligence-artificielle-generative-des-contenus/?lang=fr">GenAI Footprint Alliance</a>, a Publicis Groupe initiative for the common good that quantifies and shares data on the environmental footprint of generative AI models used for content production and integrates that data into open-source tooling. The analysis and conclusions are those of Sustainable AI Group.</p>
+</section>
+<section id="appendix-a" class="level1">
+<h1>Appendix A. Comparison of development attribution methods</h1>
+<div id="tbl-methods" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[16,16,22,22,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: Comparison of development attribution methods.
+</figcaption>
+<div aria-describedby="tbl-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>A. Inference only</th>
+<th>B. Model lifetime</th>
+<th>C. Snapshot</th>
+<th>D. Provider ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data needed</td>
+<td>None</td>
+<td>Development footprint, lifetime and output volume for each model</td>
+<td>The provider’s own measurements for one model</td>
+<td>Provider or sector split between development and serving, plus serving energy per output</td>
+</tr>
+<tr class="even">
+<td>Covers research, post-training and evaluation</td>
+<td>No</td>
+<td>Usually only the final run, reflecting available disclosure</td>
+<td>Depends on scope; Mistral’s summary does not specify</td>
+<td>Yes; includes all compute outside serving</td>
+</tr>
+<tr class="odd">
+<td>Works for closed models</td>
+<td>Yes</td>
+<td>No</td>
+<td>Only if assessed by the provider</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Works across modalities</td>
+<td>Yes</td>
+<td>Limited; closed image, video and audio models lack training figures</td>
+<td>Only for models the provider assesses</td>
+<td>Yes, through serving energy</td>
+</tr>
+<tr class="odd">
+<td>Requires restatement</td>
+<td>No</td>
+<td>Yes, whenever a lifetime estimate changes</td>
+<td>Yes, at each new snapshot</td>
+<td>No; assessed annually</td>
+</tr>
+<tr class="even">
+<td>Can be checked by an auditor</td>
+<td>Yes, though the scope is incomplete</td>
+<td>Limited; the denominator is forecast</td>
+<td>Partly; verification requires a published method. Mistral’s detailed method is not public <span class="citation" data-cites="senat2026empreinte">(<a href="#ref-senat2026empreinte" role="doc-biblioref">Sénat 2026</a>)</span></td>
+<td>Largely; public sources and stated assumptions</td>
+</tr>
+<tr class="odd">
+<td>Handles reuse, distillation and model families</td>
+<td>Not applicable</td>
+<td>Poorly; no defensible split for a base shared across releases</td>
+<td>Within one provider only</td>
+<td>Yes, through provider-level allocation</td>
+</tr>
+<tr class="even">
+<td>Distinguishes between models</td>
+<td>Not applicable</td>
+<td>Yes; its main strength</td>
+<td>Yes</td>
+<td>No; a provider’s models share a ratio and differ through serving energy</td>
+</tr>
+<tr class="odd">
+<td>As release cycles speed up</td>
+<td>Not applicable</td>
+<td>Less practicable as versions multiply and lifetimes shorten. Continuous training, as at Cursor, removes a fixed model for allocation</td>
+<td>Snapshots become outdated sooner</td>
+<td>Unaffected</td>
+</tr>
+<tr class="even">
+<td>Effect on disclosure</td>
+<td>None</td>
+<td>Less disclosure produces a smaller apparent footprint</td>
+<td>Favors providers that conduct assessments</td>
+<td>Less disclosure gives no advantage; verified provider figures replace the sector ratio</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Bibliography</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aienergyscore" class="csl-entry" role="listitem">
+AI Energy Score. 2025. <em><span>AI</span> Energy Score</em>. <a href="https://huggingface.co/AIEnergyScore">https://huggingface.co/AIEnergyScore</a>.
+</div>
+<div id="ref-alephalpha2026kolibri11blog" class="csl-entry" role="listitem">
+Aleph Alpha. 2026a. <em>Kolibri 1.1</em>. <a href="https://aleph-alpha.com/en/blog/kolibri-1-1/">https://aleph-alpha.com/en/blog/kolibri-1-1/</a>.
+</div>
+<div id="ref-alephalpha2026kolibri11card" class="csl-entry" role="listitem">
+Aleph Alpha. 2026b. <em>Kolibri 1.1 Model Card</em>. Hugging Face. <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1.1">https://huggingface.co/Aleph-Alpha/Kolibri-1.1</a>.
+</div>
+<div id="ref-alephalpha2026kolibricard" class="csl-entry" role="listitem">
+Aleph Alpha. 2026c. <em>Kolibri Model Card</em>. Hugging Face. <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1">https://huggingface.co/Aleph-Alpha/Kolibri-1</a>.
+</div>
+<div id="ref-alephalpha2026kolibrireport" class="csl-entry" role="listitem">
+Aleph Alpha. 2026d. <em>Kolibri Technical Report</em>. Aleph Alpha. <a href="https://aleph-alpha.com/downloads/tech-report.pdf">https://aleph-alpha.com/downloads/tech-report.pdf</a>.
+</div>
+<div id="ref-anthropic2026s1" class="csl-entry" role="listitem">
+Anthropic, PBC. 2026a. <em>Form <span>S-1</span> Registration Statement</em>. U.S. Securities and Exchange Commission. <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm</a>.
+</div>
+<div id="ref-anthropic2026s1a" class="csl-entry" role="listitem">
+Anthropic, PBC. 2026b. <em>Form <span>S-1/A</span> Amendment No. 1</em>. U.S. Securities and Exchange Commission. <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm">https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm</a>.
+</div>
+<div id="ref-bellan2026openai" class="csl-entry" role="listitem">
+Bellan, Rebecca. 2026. <em><span>OpenAI</span> Files Confidentially for <span>IPO</span>, Following <span>Anthropic</span></em>. TechCrunch. <a href="https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/">https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/</a>.
+</div>
+<div id="ref-bistline2026watershed" class="csl-entry" role="listitem">
+<span class="nocase">Bistline, John et al.</span> 2026. <em>Estimating <span>GHG</span> Emissions from <span>AI</span> Use: Framework for Corporate-Level Measurement</em>. <a href="https://arxiv.org/abs/2608.06733">https://arxiv.org/abs/2608.06733</a>.
+</div>
+<div id="ref-sb253" class="csl-entry" role="listitem">
+California State Legislature. 2023. <em>Climate Corporate Data Accountability Act (<span>SB</span> 253)</em>. <a href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB253">https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB253</a>.
+</div>
+<div id="ref-denain2026final" class="csl-entry" role="listitem">
+Denain, and Wu. 2026. <em>Final Training Runs Account for a Minority of <span>R&amp;D</span> Compute Spending</em>. Epoch AI. <a href="https://epoch.ai/gradient-updates/r-and-d-vs-training-compute">https://epoch.ai/gradient-updates/r-and-d-vs-training-compute</a>.
+</div>
+<div id="ref-elsworth2025google" class="csl-entry" role="listitem">
+<span class="nocase">Elsworth, Cooper et al.</span> 2025. <em>Measuring the Environmental Impact of Delivering <span>AI</span> at <span>Google</span> Scale</em>. <a href="https://arxiv.org/abs/2508.15734">https://arxiv.org/abs/2508.15734</a>.
+</div>
+<div id="ref-emberson2026spending" class="csl-entry" role="listitem">
+Emberson, and Edelman. 2026. <em>Compute Accounts for the Majority of Expenses of <span>AI</span> Companies</em>. Epoch AI. <a href="https://epoch.ai/data-insights/company-spending-breakdown">https://epoch.ai/data-insights/company-spending-breakdown</a>.
+</div>
+<div id="ref-epoch2026models" class="csl-entry" role="listitem">
+Epoch AI. 2026. <em>Data on <span>AI</span> Models</em>. <a href="https://epoch.ai/data/ai-models">https://epoch.ai/data/ai-models</a>.
+</div>
+<div id="ref-eugpaicode2025" class="csl-entry" role="listitem">
+European Commission. 2025. <em>General-Purpose <span>AI</span> Code of Practice</em>. <a href="https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai">https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai</a>.
+</div>
+<div id="ref-euaiact2024" class="csl-entry" role="listitem">
+European Union. 2024. <em>Regulation (<span>EU</span>) 2024/1689 (Artificial Intelligence Act), Article 53 and Annex <span>XI</span></em>. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">https://eur-lex.europa.eu/eli/reg/2024/1689/oj</a>.
+</div>
+<div id="ref-favaro2026pace" class="csl-entry" role="listitem">
+Favaro, Marina, and Phillie Wright. 2026. <em>Measuring the Pace of <span>AI</span> Development</em>. Anthropic. <a href="https://www.anthropic.com/institute/measuring-pace-of-ai-development">https://www.anthropic.com/institute/measuring-pace-of-ai-development</a>.
+</div>
+<div id="ref-saig2026caiec" class="csl-entry" role="listitem">
+Gamazaychikov, Boris, Nidhal Jegham, and Sasha Luccioni. 2026. <em>Closed <span>AI</span> Emissions Calculation: Converting <span>CLEER</span> Accelerator Energy into Greenhouse Gas Emissions for Enterprise Use of Closed <span>AI</span> Models</em>. Sustainable AI Group. <a href="https://reports.sustainableaigroup.com/ai-emissions/">https://reports.sustainableaigroup.com/ai-emissions/</a>.
+</div>
+<div id="ref-ibm2026granitespeech" class="csl-entry" role="listitem">
+IBM. 2026. <em>Granite Speech 5.0 2B Model Card</em>. Hugging Face. <a href="https://huggingface.co/ibm-granite/granite-speech-5.0-2b">https://huggingface.co/ibm-granite/granite-speech-5.0-2b</a>.
+</div>
+<div id="ref-jackson2026realtime" class="csl-entry" role="listitem">
+Jackson, Trapani, Wang, and Zhu. 2026. <em>Real-Time <span>RL</span> for <span>Composer</span></em>. Cursor. <a href="https://cursor.com/blog/real-time-rl-for-composer">https://cursor.com/blog/real-time-rl-for-composer</a>.
+</div>
+<div id="ref-lopezrauhut2026moshi" class="csl-entry" role="listitem">
+López-Rauhut, Landrieu, Aubry, and Ligozat. 2026. <em>Environmental Footprint of <span>GenAI</span> Research: Insights from the <span>Moshi</span> Foundation Model</em>. <a href="https://arxiv.org/abs/2604.11154">https://arxiv.org/abs/2604.11154</a>.
+</div>
+<div id="ref-luccioni2025omission" class="csl-entry" role="listitem">
+<span class="nocase">Luccioni, Alexandra Sasha, Boris Gamazaychikov, et al.</span> 2025. <em>Misinformation by Omission: The Need for More Environmental Transparency in <span>AI</span></em>. <a href="https://arxiv.org/abs/2506.15572">https://arxiv.org/abs/2506.15572</a>.
+</div>
+<div id="ref-luccioni2024power" class="csl-entry" role="listitem">
+Luccioni, Alexandra Sasha, Yacine Jernite, and Emma Strubell. 2024. <span>“Power Hungry Processing: Watts Driving the Cost of <span>AI</span> Deployment?”</span> <em>Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT)</em>. <a href="https://arxiv.org/abs/2311.16863">https://arxiv.org/abs/2311.16863</a>.
+</div>
+<div id="ref-luccioni2022bloom" class="csl-entry" role="listitem">
+Luccioni, Alexandra Sasha, Sylvain Viguier, and Anne-Laure Ligozat. 2022. <em>Estimating the Carbon Footprint of <span>BLOOM</span>, a 176B Parameter Language Model</em>. <a href="https://arxiv.org/abs/2211.02001">https://arxiv.org/abs/2211.02001</a>.
+</div>
+<div id="ref-ma2026altman" class="csl-entry" role="listitem">
+Ma, Jason. 2026. <em>Sam <span>Altman</span> Confirms <span>OpenAI</span> Won’t Go Public This Year, Saying an <span>IPO</span> Now Would Come at an <span>“Ill-Advised Moment”</span> Given <span>AI</span> Safety Concerns</em>. Fortune. <a href="https://fortune.com/2026/09/12/sam-altman-openai-ipo-delay-ill-advised-moment-safety-concerns/">https://fortune.com/2026/09/12/sam-altman-openai-ipo-delay-ill-advised-moment-safety-concerns/</a>.
+</div>
+<div id="ref-meta2024llama31card" class="csl-entry" role="listitem">
+Meta. 2024a. <em>Llama 3.1 Model Card</em>. GitHub. <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md">https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md</a>.
+</div>
+<div id="ref-meta2024llama33card" class="csl-entry" role="listitem">
+Meta. 2024b. <em>Llama 3.3 Model Card</em>. GitHub. <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md">https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/MODEL_CARD.md</a>.
+</div>
+<div id="ref-mistral2025contribution" class="csl-entry" role="listitem">
+Mistral AI. 2025. <em>Our Contribution to a Global Environmental Standard for <span>AI</span></em>. <a href="https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/">https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai/</a>.
+</div>
+<div id="ref-morrison2025holistic" class="csl-entry" role="listitem">
+<span class="nocase">Morrison, Jacob et al.</span> 2025. <span>“Holistically Evaluating the Environmental Impact of Creating Language Models.”</span> <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/b76105b94a8c1286c860ad885ec588f1-Paper-Conference.pdf">https://proceedings.iclr.cc/paper_files/paper/2025/file/b76105b94a8c1286c860ad885ec588f1-Paper-Conference.pdf</a>.
+</div>
+<div id="ref-morrison2026hidden" class="csl-entry" role="listitem">
+Morrison, Smith, and Strubell. 2026. <em>The Hidden Cost of Thinking: Energy Use and Environmental Impact of <span>LMs</span> Beyond Pretraining</em>. <a href="https://arxiv.org/abs/2605.01158">https://arxiv.org/abs/2605.01158</a>.
+</div>
+<div id="ref-openai2026sol" class="csl-entry" role="listitem">
+OpenAI. 2026. <em>Previewing <span>GPT-5.6 Sol</span></em>. <a href="https://openai.com/index/previewing-gpt-5-6-sol/">https://openai.com/index/previewing-gpt-5-6-sol/</a>.
+</div>
+<div id="ref-patterson2022plateau" class="csl-entry" role="listitem">
+<span class="nocase">Patterson, David et al.</span> 2022. <em>The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink</em>. <a href="https://arxiv.org/abs/2204.05149">https://arxiv.org/abs/2204.05149</a>.
+</div>
+<div id="ref-patterson2021carbon" class="csl-entry" role="listitem">
+Patterson, David, Joseph Gonzalez, Quoc Le, et al. 2021. <em>Carbon Emissions and Large Neural Network Training</em>. <a href="https://arxiv.org/abs/2104.10350">https://arxiv.org/abs/2104.10350</a>.
+</div>
+<div id="ref-robinson2026composer" class="csl-entry" role="listitem">
+Robinson, Lee. 2026. <em>Post on <span>X</span> about the <span>Composer</span> 2 Base Model</em>. <a href="https://x.com/leerob/status/2035035355364081694">https://x.com/leerob/status/2035035355364081694</a>.
+</div>
+<div id="ref-senat2026empreinte" class="csl-entry" role="listitem">
+Sénat. 2026. <em>L’empreinte Environnementale de l’<span>IA</span></em>. <a href="https://www.senat.fr/rap/r25-949/r25-9498.html">https://www.senat.fr/rap/r25-949/r25-9498.html</a>.
+</div>
+<div id="ref-stability2022sdv14" class="csl-entry" role="listitem">
+Stability AI, and CompVis. 2022. <em>Stable Diffusion V1-4 Model Card</em>. Hugging Face. <a href="https://huggingface.co/CompVis/stable-diffusion-v1-4">https://huggingface.co/CompVis/stable-diffusion-v1-4</a>.
+</div>
+<div id="ref-strubell2019energy" class="csl-entry" role="listitem">
+Strubell, Emma, Ananya Ganesh, and Andrew McCallum. 2019. <span>“Energy and Policy Considerations for Deep Learning in <span>NLP</span>.”</span> <em>Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics</em>. <a href="https://arxiv.org/abs/1906.02243">https://arxiv.org/abs/1906.02243</a>.
+</div>
+<div id="ref-wu2021sustainable" class="csl-entry" role="listitem">
+<span class="nocase">Wu, Carole-Jean et al.</span> 2021. <em>Sustainable <span>AI</span>: Environmental Implications, Challenges and Opportunities</em>. <a href="https://arxiv.org/abs/2111.00364">https://arxiv.org/abs/2111.00364</a>.
+</div>
+<div id="ref-xie2026semianalysis" class="csl-entry" role="listitem">
+<span class="nocase">Xie et al.</span> 2026. <em>Long Live the Short King: Why 4-Hi <span>HBM</span> Wins</em>. SemiAnalysis. <a href="https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi">https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi</a>.
+</div>
+<div id="ref-you2025openai" class="csl-entry" role="listitem">
+You. 2025. <em>Most of <span>OpenAI</span>’s 2024 Compute Went to Experiments</em>. Epoch AI. <a href="https://epoch.ai/data-insights/openai-compute-spend">https://epoch.ai/data-insights/openai-compute-spend</a>.
+</div>
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>The calculation assumes that each A100-equivalent GPU-hour draws the chip’s full rated power, and average US grid emissions intensity, therefore providing an upper-bound estimate.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="#appendix-a">Appendix A</a> compares the data requirements, coverage and limitations of the 4 approaches.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script src="report-polish.js"></script>
+<script src="/beyond-inference/version-banner.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
