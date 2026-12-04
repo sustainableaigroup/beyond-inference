@@ -1,0 +1,50 @@
+name: Freeze version
+
+# Run once per release, after the release content is deployed and before the
+# GitHub Release is published (so the Zenodo deposit includes the archive):
+# Actions > Freeze version > Run workflow, with the version code (e.g. 1226).
+# Renders the tagged-to-be source, takes the PDF from the live site, writes
+# archive/<code>/ with SHA256SUMS (scripts/freeze-version.sh) and commits it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Version code to freeze, e.g. 1226"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+
+      - name: Download the published PDF
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "${RUNNER_TEMP}/published.pdf" \
+            "https://reports.sustainableaigroup.com/beyond-inference/BI-${{ inputs.code }}.pdf"
+          file "${RUNNER_TEMP}/published.pdf" | grep -q PDF
+
+      - name: Freeze
+        run: bash scripts/freeze-version.sh "${{ inputs.code }}" "${RUNNER_TEMP}/published.pdf"
+
+      - name: Commit archive
+        run: |
+          set -euo pipefail
+          git config user.name "bgamazay"
+          git config user.email "bgamazay@gmail.com"
+          git add "archive/${{ inputs.code }}"
+          git commit -m "Freeze BI-${{ inputs.code }} into archive/${{ inputs.code }}"
+          git push origin HEAD:main
